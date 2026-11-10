@@ -593,6 +593,27 @@ def test_build_frontend_platform_mismatch(
         options.build_options(identifier=None)
 
 
+def test_override_unknown_option_raises(tmp_path: Path) -> None:
+    # an unknown option name inside an override used to be silently ignored by
+    # the cascade; it must error like an unknown top-level key does
+    args = CommandLineArguments.defaults()
+    args.package_dir = tmp_path
+
+    pyproject_toml: Path = tmp_path / "pyproject.toml"
+    pyproject_toml.write_text(
+        textwrap.dedent(
+            """            [[tool.cibuildwheel.overrides]]
+            select = "cp37*"
+            test-requirments = "pytest"
+            """
+        ),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(errors.ConfigurationError, match="Perhaps you meant 'test-requires'"):
+        Options(platform="linux", command_line_arguments=args, env={})
+
+
 @pytest.mark.parametrize("config_file_name", CONFIG_FILE_NAMES)
 def test_override_inherit_environment(tmp_path: Path, config_file_name: str) -> None:
     args = CommandLineArguments.defaults()
@@ -1251,3 +1272,25 @@ def test_dedicated_config_file_without_pyproject(tmp_path: Path, config_file_nam
 
     assert options.build_options(identifier=None).test_command == "dedicated"
     assert options.package_requires_python_str is None
+
+
+def test_override_platform_suffixed_key_raises(tmp_path: Path) -> None:
+    # the cascade reads override options by their base name only, so
+    # platform-suffixed keys can never take effect there; pin the rejection
+    args = CommandLineArguments.defaults()
+    args.package_dir = tmp_path
+
+    pyproject_toml: Path = tmp_path / "pyproject.toml"
+    pyproject_toml.write_text(
+        textwrap.dedent(
+            """\
+            [[tool.cibuildwheel.overrides]]
+            select = "cp37*"
+            test-command-linux = "echo hi"
+            """
+        ),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(errors.ConfigurationError, match="Perhaps you meant 'test-command'"):
+        Options(platform="linux", command_line_arguments=args, env={})
