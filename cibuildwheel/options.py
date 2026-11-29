@@ -619,6 +619,22 @@ class OptionsReader:
         global_options = config.get("tool", {}).get("cibuildwheel", {})
         platform_options = global_options.get(self.platform, {})
 
+        # A dedicated config file that has content but no [tool.cibuildwheel]
+        # table would otherwise be silently ignored in its entirety - other
+        # tools' dedicated config files (ruff.toml and friends) use top-level
+        # keys, so this is an easy mistake to make.
+        if (
+            filename.name in ("cibuildwheel.toml", ".cibuildwheel.toml")
+            and config
+            and "cibuildwheel" not in config.get("tool", {})
+        ):
+            msg = (
+                f"{filename.name}: no [tool.cibuildwheel] table found. "
+                "Dedicated config files use the same [tool.cibuildwheel] "
+                "layout as pyproject.toml - top-level keys are not read."
+            )
+            raise OptionsReaderError(msg)
+
         return global_options, platform_options
 
     def _parse_overrides(self) -> list[Override]:
