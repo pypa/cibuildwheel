@@ -222,6 +222,10 @@ def setup_target_python(config: PythonConfiguration, build_path: Path) -> Path:
     python_dir = build_path / "python"
     python_dir.mkdir()
     shutil.unpack_archive(python_tgz, python_dir)
+
+    # Use a mirror to avoid Maven Central enforcing rate limits against GitHub Actions.
+    call("patch", "-p1", "-i", RESOURCES_ANDROID / "maven_mirror.patch", cwd=python_dir)
+
     return python_dir
 
 

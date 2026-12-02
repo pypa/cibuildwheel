@@ -353,7 +353,9 @@ class CPythonVersions:
 
 
 class MavenVersions:
-    MAVEN_URL = "https://repo.maven.apache.org/maven2/com/chaquo/python/python"
+    MAVEN_URL = (
+        "https://maven-central.storage-download.googleapis.com/maven2/com/chaquo/python/python"
+    )
 
     def __init__(self) -> None:
         response = requests.get(f"{self.MAVEN_URL}/maven-metadata.xml")
