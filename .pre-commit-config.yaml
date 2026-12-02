@@ -15,7 +15,7 @@ repos:
     exclude: (cibuildwheel/resources/pinned_docker_images.cfg)|(.svg$)
   - id: mixed-line-ending
   - id: trailing-whitespace
-    exclude: ^cibuildwheel/resources/android/android.patch$
+    exclude: ^cibuildwheel/resources/.*\.patch$
 
 - repo: https://github.com/astral-sh/ruff-pre-commit
   rev: 25bcf95026b96e2dd3c0aec3090c3d6ef6ca2e6c  # frozen: v0.17.3
