@@ -29,7 +29,7 @@ Part of the enjoyment in open source is getting to know people, helping somebody
 
 1. Issues and PRs should not consist of entirely AI-generated text. Write issue and PR titles yourself. Include at least one sentence in your own words explaining why you’re opening the issue or proposing the change.
 2. AI text in issue/PR descriptions and comments **should be disclosed**.  AI text can be very insightful, we can include it! But make sure it's marked clearly. Use a separator `:robot: _AI text below_ :robot:` for short sections, or a `<details>` tag with a summary that includes the `:robot:` emoji. e.g. `<summary>:robot: More about the build failure :robot:</summary>​`.
-3. Code reviews are a social, interactive process. If you submit a pull request, we expect you to engage with reviewers and learn from the review. Don't simply feed the feedback into an LLM and regenerate the code.
+3. Code reviews are a social, interactive process. If you submit a pull request, we expect you to engage with reviewers and learn from the review. Don't simply feed the feedback into an LLM and have it comment.
 
 AI can be used for proofreading & translation. Translated text does not need a disclosure, where the exact sentiments are human.
 

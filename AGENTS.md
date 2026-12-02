@@ -1,8 +1,7 @@
 # cibuildwheel — Agent Notes
 
 ## Always run
-
-- `prek -a` should be run after changes to reformat, lint, and type check
+- `prek -a --quiet` should be run after changes to reformat, lint, and type check
 
 ## Developer commands
 - `uv run pytest unit_test` — Quick run for unit tests
@@ -39,8 +38,8 @@
 - iOS/Android/pyodide tests have dedicated pytest marks (`ios`, `android`, `pyodide`) and need platform-specific runners/simulators.
 
 ## Lint / typecheck
-- Ruff (lint + format) and mypy run via pre-commit. Pylint runs separately via `nox -s pylint`.
-- Mypy is strict (`strict = true`) and targets Python 3.11 for the package, 3.14 for a second check in pre-commit.
+- Ruff (lint + format) and mypy run via prek. Pylint runs separately via `nox -s pylint`.
+- Mypy is strict (`strict = true`) and targets Python 3.11 for the package, 3.14 for a second check in prek.
 - Ruff config in `pyproject.toml` (`line-length = 100`).
 - Python 3.11 is the minimum supported version for the package itself.
 
@@ -55,3 +54,6 @@
 - The release workflow uses `hynek/build-and-inspect-python-package` for dist building.
 - `test.yml` skips unrelated paths to avoid burning CI time on docs-only changes.
 - A sample project artifact is built once and downloaded by downstream test jobs to avoid redundant work.
+
+## Making a PR
+- See `AI_POLICY.md`: human driven, AI text clearly indicated, no fully unsupervised PRs.
