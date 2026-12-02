@@ -28,7 +28,7 @@ click==8.1.8
     #   pyodide-cli
 distlib==0.4.4
     # via virtualenv
-filelock==4.3.0
+filelock==4.3.2
     # via
     #   python-discovery
     #   virtualenv
@@ -40,7 +40,7 @@ markdown-it-py==4.3.0
     # via rich
 mdurl==0.1.2
     # via markdown-it-py
-packaging==26.3
+packaging==26.4
     # via
     #   auditwheel-emscripten
     #   build
@@ -49,7 +49,7 @@ packaging==26.3
     #   wheel
 pip==26.3
     # via -r .nox/update_constraints/tmp/constraints-pyodide.in
-platformdirs==4.14.8
+platformdirs==4.14.9
     # via
     #   pyodide-build
     #   virtualenv
@@ -65,7 +65,7 @@ pyodide-lock==0.2.1
     # via pyodide-build
 pyproject-hooks==1.3.3
     # via build
-python-discovery==1.9.6
+python-discovery==1.9.9
     # via virtualenv
 requests==2.34.2
     # via pyodide-build
@@ -79,7 +79,7 @@ typing-extensions==4.16.0
     # via cattrs
 urllib3==2.8.0
     # via requests
-virtualenv==21.15.12
+virtualenv==21.15.14
     # via
     #   build
     #   pyodide-build
