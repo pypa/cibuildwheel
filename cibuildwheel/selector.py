@@ -46,7 +46,7 @@ class EnableGroup(StrEnum):
 
     @classmethod
     def all_groups(cls) -> frozenset[Self]:
-        return frozenset(cls)
+        return frozenset(set(cls) - {cls.PyodidePrerelease})
 
     @classmethod
     def parse_option_value(cls, value: str) -> frozenset[Self]:

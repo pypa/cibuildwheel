@@ -627,6 +627,31 @@ def test_enable_all(
     assert enable_groups == EnableGroup.all_groups()
 
 
+@pytest.mark.usefixtures("platform", "intercepted_build_args")
+def test_pyodide_prerelease_warning(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setenv("CIBW_ENABLE", "pyodide-prerelease")
+
+    main()
+
+    _, err = capsys.readouterr()
+    assert "'pyodide-prerelease' enable is deprecated" in err
+
+
+@pytest.mark.usefixtures("platform", "intercepted_build_args")
+@pytest.mark.parametrize("enable", ["", "pyodide-eol", "all"])
+def test_pyodide_prerelease_no_warning(
+    enable: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setenv("CIBW_ENABLE", enable)
+
+    main()
+
+    _, err = capsys.readouterr()
+    assert "'pyodide-prerelease' enable is deprecated" not in err
+
+
 def test_enable_arg_inherits(
     intercepted_build_args: ArgsInterceptor, monkeypatch: pytest.MonkeyPatch
 ) -> None:
