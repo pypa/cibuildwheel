@@ -65,7 +65,7 @@ jobs:
 
   windows:
     machine:
-      image: windows-default
+      image: windows-server-2022-gui:current
     resource_class: windows.medium
     environment:
       # Temporarily restrict the tests that are run on CircleCI to prevent

@@ -51,7 +51,7 @@ jobs:
 
   windows-wheels:
     machine:
-      image: windows-default
+      image: windows-server-2022-gui:current
     resource_class: windows.medium
     steps:
       - checkout
