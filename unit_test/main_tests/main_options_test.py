@@ -637,6 +637,7 @@ def test_pyodide_prerelease_warning(
 
     _, err = capsys.readouterr()
     assert "'pyodide-prerelease' enable is deprecated" in err
+    assert "'cpython-prerelease' instead" in err
 
 
 @pytest.mark.usefixtures("platform", "intercepted_build_args")

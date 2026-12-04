@@ -508,6 +508,7 @@ def detect_warnings(*, options: Options) -> Generator[str, None, None]:
     if EnableGroup.PyodidePrerelease in build_selector.enable:
         yield (
             "'pyodide-prerelease' enable is deprecated and will be removed in a future version. "
+            "Pyodide builds for a beta version of CPython are enabled by 'cpython-prerelease' instead. "
             "It should be removed from tool.cibuildwheel.enable in pyproject.toml "
             "or CIBW_ENABLE environment variable."
         )
