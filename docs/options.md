@@ -1001,6 +1001,9 @@ The command is run on each built wheel (except for pure Python ones) before test
 !!! note
     Since cibuildwheel 4.0, `delvewheel` is the default `repair-wheel-command` on Windows, so extension-module DLLs are bundled automatically. If a wheel has a platform tag but contains no extension module (for example, a package that sets a platform tag but ships a pre-built DLL itself), `delvewheel` may error. In that case, set `repair-wheel-command = ""` to skip the repair step.
 
+!!! note
+    For wheels with [implicit namespace packages](https://peps.python.org/pep-0420/), the default repair can add an `__init__.py` that hides portions of the namespace installed by other distributions. Use `--namespace-pkg` to preserve the namespace. Replace `mypackage` in the example below with your namespace package name.
+
 The following placeholders must be used inside the command and will be replaced by cibuildwheel:
 
 - `{wheel}` for the absolute path to the built wheel
@@ -1023,6 +1026,10 @@ Platform-specific environment variables are also available:<br/>
     # Don't repair Windows wheels
     [tool.cibuildwheel.windows]
     repair-wheel-command = ""
+
+    # Preserve implicit namespace packages when repairing Windows wheels
+    [tool.cibuildwheel.windows]
+    repair-wheel-command = "delvewheel repair --namespace-pkg mypackage -w {dest_dir} -v {wheel}"
 
     # Don't repair macOS wheels
     [tool.cibuildwheel.macos]
