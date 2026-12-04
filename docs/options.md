@@ -360,7 +360,7 @@ values are:
 
 - `cpython-prerelease`: Enables beta versions of Pythons if any are available
   (May-July, approximately). This also covers Pyodide versions built against a
-  beta CPython, which is the case for the current Pyodide prerelease.
+  beta CPython.
 - `pypy`: Enable PyPy.
 - `pypy-eol`: Enable PyPy versions that have passed end of life (if still available).
 - `graalpy`: Enable GraalPy.
@@ -1354,7 +1354,7 @@ The available Pyodide versions are determined by the version of `pyodide-build` 
     This option is considered experimental, and might be converted to a more general mechanism in a future minor cibuildwheel release.
 
 !!! warning
-    Make sure to scope it to one specific pyodide identifier with overrides if using the `pyodide-prerelease` enable.
+    Make sure to scope it to one specific Pyodide identifier with overrides if you build for more than one Pyodide version.
 
 #### Examples
 
