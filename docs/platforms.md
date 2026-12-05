@@ -158,6 +158,30 @@ Because the builds are happening without full isolation, there might be some dif
 
 In order to speed-up builds, cibuildwheel will cache the tools it needs to be reused for future builds. The folder used for caching is system/user dependent and is reported in the printed preamble of each run (e.g. `Cache folder: C:\Users\Matt\AppData\Local\pypa\cibuildwheel\Cache`). You can override the cache folder using the ``CIBW_CACHE_PATH`` environment variable.
 
+### Compiler setup {: #windows-compilers}
+
+`setuptools` and `scikit-build-core` automatically locate the installed MSVC
+toolchain on Windows. However, some build backends and tools (such as classic
+`scikit-build`, CMake with the `Ninja` generator, or custom build scripts)
+require the MSVC developer environment (`vcvarsall.bat`) to be activated before
+running `cibuildwheel`.
+
+On GitHub Actions, you can activate the MSVC environment in a step before
+running `cibuildwheel` using [ilammy/msvc-dev-cmd](https://github.com/ilammy/msvc-dev-cmd)
+or [TheMrMilchmann/setup-msvc-dev](https://github.com/TheMrMilchmann/setup-msvc-dev):
+
+```yaml
+- name: Enable Developer Command Prompt
+  uses: ilammy/msvc-dev-cmd@v1
+```
+
+If CMake with `Ninja` still runs into compiler detection issues (for example,
+mixing MSVC with `gfortran.exe`), explicitly select a Visual Studio generator
+via CMake arguments (e.g., `-G "Visual Studio 17 2022"`).
+
+For Meson-Python builds on Windows, see the
+[Meson-Python FAQ entry](faq.md#building-with-meson-python-on-windows).
+
 ### Windows ARM64 builds {: #windows-arm64}
 
 `cibuildwheel` supports cross-compiling `ARM64` wheels on all Windows runners, but a native `ARM64` runner is required for testing. On non-native runners, tests for `ARM64` wheels will be automatically skipped with a warning. Add `"*-win_arm64"` to your `test-skip` setting to suppress the warning.
