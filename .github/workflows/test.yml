@@ -50,7 +50,7 @@ jobs:
       with:
         python-version: "3.x"
     - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-    - uses: j178/prek-action@7b101f8338a08d2bd6fdb3625e4e7692428763a3 # v3.1.1
+    - uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
     - name: PyLint checks
       run: uvx nox -s pylint -- --output-format=github
 
