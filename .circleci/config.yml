@@ -76,22 +76,25 @@ jobs:
       - run:
           name: Prepare the environment.
           command: |
+            set -o errexit
+            set -o xtrace
             python --version
             python -m venv venv
-            venv\Scripts\python -m pip install -U pip
-            venv\Scripts\python -m pip install -e . --group test
-            venv\Scripts\python -m pip freeze
-            venv\Scripts\python --version
+            venv/Scripts/python -m pip install -U pip
+            venv/Scripts/python -m pip install -e . --group test
+            venv/Scripts/python -m pip freeze
+            venv/Scripts/python --version
       - run:
           name: Test
           command: |
-            if ($env:CIRCLE_BRANCH -eq "main") {
-              Write-Host "INFO: Exporting CIBW_ENABLE=all for main branch test run."
-              $env:CIBW_ENABLE = "all"
-            } else {
-              Write-Host "INFO: CIBW_ENABLE not set for this branch test run."
-            }
-            venv\Scripts\python ./bin/run_tests.py
+            if [ "${CIRCLE_BRANCH}" == "main" ]; then
+              echo "INFO: Exporting CIBW_ENABLE=all for main branch test run."
+              export CIBW_ENABLE=all
+            else
+              echo "INFO: CIBW_ENABLE not set for this branch test run."
+            fi
+
+            venv/Scripts/python ./bin/run_tests.py
           no_output_timeout: 30m
 
 workflows:
