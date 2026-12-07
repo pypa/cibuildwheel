@@ -102,6 +102,20 @@ Meson generally works well with cibuildwheel, but there are a few things to be a
 
 -   If you need to build 32-bit Windows wheels, you need to activate a 32-bit compiler toolchain before starting cibuildwheel. Many users use [ilammy/msvc-dev-cmd](https://github.com/ilammy/msvc-dev-cmd) for this purpose.
 
+### Build backend cannot find MSVC compilers on Windows
+
+Modern build backends like `setuptools` and `scikit-build-core` (and `meson-python` with `--vsenv`) handle MSVC toolchain selection automatically.
+
+If you are using an older backend (such as classic `scikit-build`) or a custom build script that fails to locate MSVC and you cannot get it to work otherwise, you can activate the MSVC developer environment before running `cibuildwheel` using [ilammy/msvc-dev-cmd](https://github.com/ilammy/msvc-dev-cmd) or [TheMrMilchmann/setup-msvc-dev](https://github.com/TheMrMilchmann/setup-msvc-dev):
+
+```yaml
+- name: Enable Developer Command Prompt
+  uses: ilammy/msvc-dev-cmd@v1
+```
+
+!!! warning
+    Activating the MSVC environment before `cibuildwheel` locks the environment to a single target architecture (e.g., `x64`). If you build multiple Windows architectures (such as `AMD64` and `x86`, or `ARM64` cross-compilation) in the same `cibuildwheel` run, the other builds may pick the wrong toolchain unless you split them into separate CI jobs.
+
 ### Caching cibuildwheel's downloaded tools {: #caching}
 
 To speed up builds, cibuildwheel caches the tools it downloads — CPython/PyPy installers, [`virtualenv`][virtualenv], [python-build-standalone][pbs] archives used on Android/iOS, etc. The active cache folder is printed in the preamble of every run:
