@@ -1,1 +1,2 @@
-default = { version = "21.15.12", url = "https://github.com/pypa/get-virtualenv/releases/download/21.15.12/virtualenv.pyz", sha256 = "48e3804febb7efab16db9a24a0cc4603eb4d9d9daa4a08140b5c10676374fbde" }
+py39 = { version = "21.15.14", url = "https://github.com/pypa/get-virtualenv/releases/download/21.15.14/virtualenv.pyz", sha256 = "e8da0c57cbfad27446e5f7b6c6304d2ca1612bd556a2cec4792881e3db00dbdd" }
+default = { version = "21.16.0", url = "https://github.com/pypa/get-virtualenv/releases/download/21.16.0/virtualenv.pyz", sha256 = "ff261c75a833f81f75eddaba971742645a168b8c0faf520e50f92f209ea3071e" }
