@@ -341,11 +341,31 @@ Sometimes a build will fail due to a missing dependency.
 
 This is particularly an issue on macOS, where de facto package manager Homebrew will install libraries that are compiled for the specific version of macOS that the build machine is running, rendering the wheels useless for any previous version. And brew will not install the right arch for cross compilation of Apple Silicon wheels.
 
-For these reasons, it's strongly recommended to not use brew for native library dependencies. Instead, we recommend compiling the library yourself. If you compile in the [`before-all`](options.md#before-all) step, cibuildwheel will have already set the appropriate `MACOSX_DEPLOYMENT_TARGET` env var, so the library will target the correct version of macOS.
+For these reasons, we recommend building native library dependencies from source. On macOS, [`before-all`](options.md#before-all) runs once for the whole cibuildwheel invocation. Set the library's target architectures explicitly. Set [`MACOSX_DEPLOYMENT_TARGET`](platforms.md#macos-version-compatibility) explicitly for the dependency and the extension so that both support the oldest macOS version you intend to support.
+
+For example, to target macOS 11.0 with a `universal2` wheel, set `MACOSX_DEPLOYMENT_TARGET=11.0` for the macOS job and run these commands from your project root in `before-all`. This example assumes you have CMake and a macOS SDK and have placed the [zlib sources](https://github.com/madler/zlib/tree/v1.3.2) in `third_party/zlib`.
+
+```sh
+set -e
+prefix="$PWD/build/zlib-universal2-install"
+cmake -S third_party/zlib -B build/zlib-universal2 \
+    -DCMAKE_OSX_ARCHITECTURES='x86_64;arm64' \
+    -DCMAKE_OSX_DEPLOYMENT_TARGET="$MACOSX_DEPLOYMENT_TARGET" \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DZLIB_BUILD_TESTING=OFF \
+    -DZLIB_BUILD_STATIC=OFF \
+    -DCMAKE_INSTALL_PREFIX="$prefix"
+cmake --build build/zlib-universal2 --config Release
+cmake --install build/zlib-universal2 --config Release
+lipo "$prefix/lib/libz.dylib" -verify_arch x86_64 arm64
+```
+
+Point your extension build at that install prefix. If the extension uses CMake, add the prefix to `CMAKE_PREFIX_PATH`, use `find_package(ZLIB CONFIG REQUIRED COMPONENTS shared)`, and link against `ZLIB::ZLIB`. For a single-architecture wheel, pass just its target architecture to [`CMAKE_OSX_ARCHITECTURES`][cmake architectures] and use a separate build directory and install prefix for each architecture.
 
 !!! tip
     For build steps, Homebrew is still a great resource - you can [look up the build formula](https://formulae.brew.sh/) and use that as a starting point.
 
+[cmake architectures]: https://cmake.org/cmake/help/latest/variable/CMAKE_OSX_ARCHITECTURES.html
 [delvewheel]: https://github.com/adang1345/delvewheel
 [repair step]: options.md#repair-wheel-command
 [Homebrew]: https://brew.sh/
