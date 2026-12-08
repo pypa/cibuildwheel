@@ -17,6 +17,15 @@ def test_basic_parsing() -> None:
     assert environment_dict == {"VAR": "1", "VBR": "2"}
 
 
+@pytest.mark.parametrize("ending", ["", "\n"], ids=["no-trailing-newline", "trailing-newline"])
+def test_newline_separated(ending: str) -> None:
+    environment_recipe = parse_environment(f"VAR=1\nVBR=2\n\nVCR='a b'{ending}")
+
+    environment_dict = environment_recipe.as_dictionary(prev_environment={})
+
+    assert environment_dict == {"VAR": "1", "VBR": "2", "VCR": "a b"}
+
+
 def test_quotes() -> None:
     environment_recipe = parse_environment("A=1 VAR=\"1 NOT_A_VAR=2\" VBR='vbr'")
 
