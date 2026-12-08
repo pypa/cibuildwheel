@@ -1299,40 +1299,33 @@ def test_override_platform_suffixed_key_raises(tmp_path: Path) -> None:
         Options(platform="linux", command_line_arguments=args, env={})
 
 
-@pytest.mark.parametrize("config_file_name", ["cibuildwheel.toml", ".cibuildwheel.toml"])
-def test_dedicated_config_toplevel_keys_rejected(tmp_path: Path, config_file_name: str) -> None:
-    # a dedicated config file with top-level keys (like ruff.toml uses) has no
-    # [tool.cibuildwheel] table: it must error instead of being silently
-    # ignored in its entirety
+@pytest.mark.parametrize(
+    "config_file_name", ["cibuildwheel.toml", ".cibuildwheel.toml", "custom.toml"]
+)
+@pytest.mark.parametrize(
+    "contents",
+    ['build = ["cp39-*"]\n', "", 'tool = "invalid"\n', '[tool]\ncibuildwheel = "invalid"\n'],
+)
+def test_dedicated_config_requires_table(
+    tmp_path: Path, config_file_name: str, contents: str
+) -> None:
     args = CommandLineArguments.defaults()
     args.package_dir = tmp_path
+    if config_file_name == "custom.toml":
+        args.config_file = "{package}/custom.toml"
 
-    (tmp_path / "pyproject.toml").write_text(
-        '[project]\nname = "x"\nversion = "1"\n',
-        encoding="utf-8",
-    )
-    dedicated = tmp_path / config_file_name
-    dedicated.write_text(
-        textwrap.dedent(
-            """\
-            build = ["cp39-*"]
-            enable = ["cpython-prerelease"]
-            """
-        ),
-        encoding="utf-8",
-    )
+    tmp_path.joinpath(config_file_name).write_text(contents, encoding="utf-8")
 
     with pytest.raises(errors.ConfigurationError, match=r"no \[tool\.cibuildwheel\] table"):
         Options(platform="linux", command_line_arguments=args, env={})
 
 
-def test_dedicated_config_empty_ok(tmp_path: Path) -> None:
-    # an empty dedicated file is odd but harmless
+def test_pyproject_config_without_table(tmp_path: Path) -> None:
     args = CommandLineArguments.defaults()
     args.package_dir = tmp_path
+    args.config_file = "{package}/pyproject.toml"
 
-    (tmp_path / "cibuildwheel.toml").write_text("", encoding="utf-8")
+    tmp_path.joinpath("pyproject.toml").write_text('[project]\nrequires-python = ">=3.12"\n')
 
     options = Options(platform="linux", command_line_arguments=args, env={})
-    build_options = options.build_options(identifier=None)
-    assert build_options.globals.build_selector is not None
+    assert options.package_requires_python_str == ">=3.12"
