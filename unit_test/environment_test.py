@@ -1,6 +1,8 @@
 import os
 import sys
 
+import pytest
+
 from cibuildwheel.environment import parse_environment
 
 # this command is equivalent to Unix 'echo', but works on Windows too
@@ -15,8 +17,9 @@ def test_basic_parsing() -> None:
     assert environment_dict == {"VAR": "1", "VBR": "2"}
 
 
-def test_newline_separated() -> None:
-    environment_recipe = parse_environment("VAR=1\nVBR=2\n\nVCR='a b'\n")
+@pytest.mark.parametrize("ending", ["", "\n"], ids=["no-trailing-newline", "trailing-newline"])
+def test_newline_separated(ending: str) -> None:
+    environment_recipe = parse_environment(f"VAR=1\nVBR=2\n\nVCR='a b'{ending}")
 
     environment_dict = environment_recipe.as_dictionary(prev_environment={})
 
