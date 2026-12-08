@@ -607,9 +607,11 @@ class OptionsReader:
             with filename.open("rb") as f:
                 config = tomllib.load(f)
         except OSError as e:
-            raise OptionsReaderError(f"Could not read config file {filename}: {e}") from e
+            msg = f"Could not read config file {filename}: {e}"
+            raise OptionsReaderError(msg) from e
         except tomllib.TOMLDecodeError as e:
-            raise OptionsReaderError(f"Invalid TOML in {filename}: {e}") from e
+            msg = f"Invalid TOML in {filename}: {e}"
+            raise OptionsReaderError(msg) from e
 
         global_options = config.get("tool", {}).get("cibuildwheel", {})
         platform_options = global_options.get(self.platform, {})
