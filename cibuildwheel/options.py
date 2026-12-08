@@ -624,8 +624,15 @@ class OptionsReader:
         """
         Load a toml file, returns global and platform as separate dicts.
         """
-        with filename.open("rb") as f:
-            config = tomllib.load(f)
+        try:
+            with filename.open("rb") as f:
+                config = tomllib.load(f)
+        except OSError as e:
+            msg = f"Could not read config file {filename}: {e}"
+            raise OptionsReaderError(msg) from e
+        except tomllib.TOMLDecodeError as e:
+            msg = f"Invalid TOML in {filename}: {e}"
+            raise OptionsReaderError(msg) from e
 
         global_options = config.get("tool", {}).get("cibuildwheel", {})
         platform_options = global_options.get(self.platform, {})
