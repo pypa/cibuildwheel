@@ -634,9 +634,15 @@ class OptionsReader:
             msg = f"Invalid TOML in {filename}: {e}"
             raise OptionsReaderError(msg) from e
 
-        global_options = config.get("tool", {}).get("cibuildwheel", {})
-        platform_options = global_options.get(self.platform, {})
+        tool = config.get("tool", {})
+        if filename.name != "pyproject.toml" and not (
+            isinstance(tool, dict) and isinstance(tool.get("cibuildwheel"), dict)
+        ):
+            msg = f"{filename.name}: no [tool.cibuildwheel] table found."
+            raise OptionsReaderError(msg)
 
+        global_options = tool.get("cibuildwheel", {})
+        platform_options = global_options.get(self.platform, {})
         return global_options, platform_options
 
     def _parse_overrides(self) -> list[Override]:
