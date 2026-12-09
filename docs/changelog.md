@@ -5,6 +5,27 @@ ref: changelog
 
 # Changelog
 
+### v4.4.0
+
+_9 December 2026_
+
+- ✨ Updates PyPy 3.12 to 8.1.1. The build identifiers have not changed, but extension wheels now use the `pypy312_pp81` ABI tag. Use cibuildwheel v4.3.5 if you still want to support PyPy 8.0. (#3078)
+- ✨ Adds automatic discovery of [dedicated configuration files](https://cibuildwheel.pypa.io/en/stable/configuration/#configuration-file). Unless you pass `--config-file`, cibuildwheel now reads the first of `cibuildwheel.toml` or `.cibuildwheel.toml`, before `pyproject.toml` in the package directory. Dedicated files use the same `[tool.cibuildwheel]` table. (#3026, #3076)
+- ✨ Adds a `package` input to the GitHub Action for a project directory or source distribution. Existing workflows can keep using `package-dir`. (#3061)
+- 🐛 Fixes `uv` builds on macOS and Windows so dependencies installed by [`before-build`](https://cibuildwheel.pypa.io/en/stable/options/#before-build) are available when build isolation is disabled. Android builds also use the build environment's Python even when the project's `.python-version` selects another interpreter. (#3051, #3071)
+- 🐛 Reads assignments on every line of a multiline [`environment`](https://cibuildwheel.pypa.io/en/stable/options/#environment) value and reports unsupported shell expansions such as `${VAR:-default}` that previously produced an empty string (#3038, #3042)
+- 🐛 Accepts flags without a value in [`config-settings`](https://cibuildwheel.pypa.io/en/stable/options/#config-settings) across all build frontends, including pip and uv (#3047)
+- 🐛 Rejects misspelled option names in overrides and Linux container image options in Android, iOS, and Pyodide configuration sections (#3043, #3066)
+- 🐛 Reports configuration errors for unreadable or invalid TOML files and missing frontend or container engine names (#3044, #3070)
+- 🐛 Handles unrecognized host architectures without a traceback when selecting the build architectures automatically (#3049)
+- 🐛 Uses Google's Maven Central mirror for Android builds to avoid download failures caused by rate limiting (#3081)
+- ⚠️ Deprecates the `pyodide-prerelease` [`enable` group](https://cibuildwheel.pypa.io/en/stable/options/#enable). To build Pyodide wheels for a beta version of CPython, use `cpython-prerelease`. (#3082)
+- 🛠 The GitHub Action now pins its own dependencies by default and accepts a `constraints-file` input to override those pins. The action now requires pip 26.2 or newer in the Python installation that runs the action. Check the pip version on self-hosted runners. (#3032)
+- 🛠 Updates GraalPy to 25.2.4 for Python 3.12 and 25.6.5 for Python 3.13 on Windows and Apple Silicon, preserving the existing ABI tags and fixing Meson builds on Windows for GraalPy 3.13 (#3045, #3089)
+- 🛠 Updates Pyodide to 314.0.8 and 315.0.0a3, and pyodide-build to 0.39.4 so build backends can find Python through `pkg-config` when cross-compiling (#3056, #3080)
+- 🛠 Updates CPython to 3.14.11 and 3.15.3, refreshes the manylinux and musllinux images and build tool pins (#3033, #3062, #3090, #3095)
+- 📚 Documents MSVC setup and how to preserve implicit namespace packages when repairing Windows wheels with delvewheel (#3083, #3088)
+
 ### v4.3.5
 
 _27 October 2026_
