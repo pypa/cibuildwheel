@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import io
 import sys
+import tarfile
 import tomllib
 from fnmatch import fnmatch
 from pathlib import Path
@@ -724,3 +726,62 @@ def test_config_file_in_preamble(
     main()
 
     assert f"Config file: {expected}" in capsys.readouterr().out
+
+
+@pytest.mark.usefixtures("platform")
+def test_sdist_relative_config_file(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    intercepted_build_args: ArgsInterceptor,
+) -> None:
+    monkeypatch.chdir(tmp_path)
+
+    sdist_path = tmp_path / "pkg-0.1.tar.gz"
+    with tarfile.open(sdist_path, "w:gz") as tar:
+        data = b"[project]\nname = 'pkg'\nversion = '0.1'\n"
+        info = tarfile.TarInfo("pkg-0.1/pyproject.toml")
+        info.size = len(data)
+        tar.addfile(info, io.BytesIO(data))
+
+    config_file = tmp_path / "custom.toml"
+    config_file.write_text('[tool.cibuildwheel]\nbefore-all = "echo from-relative-config"\n')
+
+    monkeypatch.setattr(
+        sys, "argv", ["cibuildwheel", "--config-file", "custom.toml", "pkg-0.1.tar.gz"]
+    )
+    main()
+
+    options = intercepted_build_args.args[0]
+    assert options.config_file_path == config_file.resolve()
+    assert options.build_options(None).before_all == "echo from-relative-config"
+
+
+@pytest.mark.usefixtures("platform")
+def test_sdist_package_placeholder_config_file(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    intercepted_build_args: ArgsInterceptor,
+) -> None:
+    monkeypatch.chdir(tmp_path)
+
+    sdist_path = tmp_path / "pkg-0.1.tar.gz"
+    with tarfile.open(sdist_path, "w:gz") as tar:
+        pyproject_data = b"[project]\nname = 'pkg'\nversion = '0.1'\n"
+        pyproject_info = tarfile.TarInfo("pkg-0.1/pyproject.toml")
+        pyproject_info.size = len(pyproject_data)
+        tar.addfile(pyproject_info, io.BytesIO(pyproject_data))
+
+        cfg_data = b'[tool.cibuildwheel]\nbefore-all = "echo from-internal-config"\n'
+        cfg_info = tarfile.TarInfo("pkg-0.1/internal.toml")
+        cfg_info.size = len(cfg_data)
+        tar.addfile(cfg_info, io.BytesIO(cfg_data))
+
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["cibuildwheel", "--config-file", "{package}/internal.toml", "pkg-0.1.tar.gz"],
+    )
+    main()
+
+    options = intercepted_build_args.args[0]
+    assert options.build_options(None).before_all == "echo from-internal-config"
