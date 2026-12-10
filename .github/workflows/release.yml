@@ -18,6 +18,21 @@ jobs:
         persist-credentials: false
 
     - uses: hynek/build-and-inspect-python-package@67230f7b8410ae0052b39c1efc89d89fff43ff10 # v3.0.2
+      id: packages
+
+    - name: Smoke-test the wheel built from the sdist
+      shell: bash
+      env:
+        DIST_DIR: ${{ steps.packages.outputs.dist }}
+      run: |
+        workdir=$(mktemp -d "$RUNNER_TEMP/cibuildwheel-smoke.XXXXXX")
+        cd "$workdir"
+        uv venv .venv
+        uv pip install --python .venv/bin/python "$DIST_DIR"/cibuildwheel-*.whl
+
+        touch pyproject.toml
+        identifiers=$(.venv/bin/cibuildwheel --only cp314-manylinux_x86_64 --print-build-identifiers)
+        test "$identifiers" = cp314-manylinux_x86_64
 
   publish:
     needs: [dist]
