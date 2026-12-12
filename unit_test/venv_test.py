@@ -71,7 +71,10 @@ def test_virtualenv_no_base_python_bin_dir_on_windows(
 
 @pytest.mark.skipif(find_uv() is None, reason="requires uv")
 @pytest.mark.parametrize(("version", "expected"), [("3.9", True), ("3.10", False)])
-def test_virtualenv_pip_cert(tmp_path: Path, version: str, *, expected: bool) -> None:
+def test_virtualenv_pip_cert(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, version: str, *, expected: bool
+) -> None:
+    monkeypatch.delenv("SSL_CERT_FILE", raising=False)
     env = virtualenv(
         version, Path(sys.executable), tmp_path / "venv", None, use_uv=True, env={"PATH": ""}
     )
@@ -81,8 +84,9 @@ def test_virtualenv_pip_cert(tmp_path: Path, version: str, *, expected: bool) ->
 
 
 @pytest.mark.skipif(find_uv() is None, reason="requires uv")
-def test_virtualenv_pip_cert_graalpy(tmp_path: Path) -> None:
+def test_virtualenv_pip_cert_graalpy(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     # truststore is not supported on GraalPy, so pip uses its bundled certifi
+    monkeypatch.delenv("SSL_CERT_FILE", raising=False)
     env = virtualenv(
         "3.12",
         Path(sys.executable),
@@ -140,6 +144,7 @@ def test_virtualenv_host_call_ignores_target_env(
         cibuildwheel.venv, "_ensure_virtualenv", lambda _: (tmp_path / "v.pyz", Version("21.0"))
     )
     monkeypatch.setattr(cibuildwheel.venv, "call", lambda *_, env=None: calls.append(env))
+    monkeypatch.delenv("SSL_CERT_FILE", raising=False)
 
     venv_env = virtualenv(
         "3.9",
