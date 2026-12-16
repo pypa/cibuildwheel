@@ -268,8 +268,10 @@ def main_inner(global_options: GlobalOptions) -> None:
 
     args.package_dir = args.package_dir.resolve()
 
-    # This are always relative to the base directory, even in SDist builds
+    # These are always relative to the base directory, even in SDist builds
     args.output_dir = args.output_dir.resolve()
+    if args.config_file and "{package}" not in args.config_file:
+        args.config_file = str(Path(args.config_file).resolve())
 
     # Standard builds if a directory or non-existent path is given
     if not args.package_dir.is_file() and not args.package_dir.name.endswith("tar.gz"):
