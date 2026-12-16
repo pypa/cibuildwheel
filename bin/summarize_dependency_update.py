@@ -19,6 +19,7 @@ import re
 import subprocess
 import tomllib
 from pathlib import Path
+from typing import NamedTuple
 
 TYPE_CHECKING = False
 if TYPE_CHECKING:
@@ -27,7 +28,26 @@ if TYPE_CHECKING:
 RESOURCES = "cibuildwheel/resources"
 PIN_RE = re.compile(r"^([A-Za-z0-9][A-Za-z0-9._-]*)==([^\s;\\]+)", re.MULTILINE)
 
-Changes = dict[str, set[tuple[str | None, str | None]]]
+
+class Key(NamedTuple):
+    name: str  # shown in the summary
+    detail: str = ""  # keeps entries with the same name apart
+
+
+class Change(NamedTuple):
+    old: str | None
+    new: str | None
+
+    def fmt(self) -> str:
+        if self.old is None:
+            return f"added `{self.new}`"
+        if self.new is None:
+            return f"removed `{self.old}`"
+        return f"`{self.old}` → `{self.new}`"
+
+
+Parsed = dict[Key, str]
+Changes = dict[str, set[Change]]
 
 
 def read_old(ref: str, path: str) -> str | None:
@@ -49,81 +69,73 @@ def changed_files(ref: str) -> list[str]:
     return out.splitlines()
 
 
-def compare(changes: Changes, old: dict[str, str], new: dict[str, str]) -> None:
+def compare(changes: Changes, old: Parsed, new: Parsed) -> None:
     for key in old.keys() | new.keys():
         if old.get(key) != new.get(key):
-            # Keys may carry a "|detail" suffix to keep entries unique while parsing
-            changes.setdefault(key.split("|")[0], set()).add((old.get(key), new.get(key)))
-
-
-def fmt_pair(old: str | None, new: str | None) -> str:
-    if old is None:
-        return f"added `{new}`"
-    if new is None:
-        return f"removed `{old}`"
-    return f"`{old}` → `{new}`"
+            changes.setdefault(key.name, set()).add(Change(old.get(key), new.get(key)))
 
 
 def fmt_changes(changes: Changes) -> list[str]:
+    # repr gives an order for values that can be None
     return [
-        f"- {name}: {', '.join(fmt_pair(*p) for p in sorted(pairs, key=str))}"
-        for name, pairs in sorted(changes.items())
+        f"- {name}: {', '.join(c.fmt() for c in sorted(found, key=repr))}"
+        for name, found in sorted(changes.items())
     ]
 
 
-def group_by_pair(changes: Changes) -> list[str]:
+def group_by_change(changes: Changes) -> list[str]:
     """Collapse many keys with the same change into one line."""
-    grouped: dict[tuple[str | None, str | None], list[str]] = {}
-    for name, pairs in changes.items():
-        for pair in pairs:
-            grouped.setdefault(pair, []).append(name)
-    lines = [(", ".join(sorted(names)), fmt_pair(*pair)) for pair, names in grouped.items()]
-    return [f"- {names}: {pair}" for names, pair in sorted(lines)]
+    grouped: dict[Change, list[str]] = {}
+    for name, found in changes.items():
+        for change in found:
+            grouped.setdefault(change, []).append(name)
+    lines = [(", ".join(sorted(names)), change.fmt()) for change, names in grouped.items()]
+    return [f"- {names}: {text}" for names, text in sorted(lines)]
 
 
-def parse_pins(text: str) -> dict[str, str]:
-    return {name.lower().replace("_", "-"): ver for name, ver in PIN_RE.findall(text)}
+def parse_pins(text: str) -> Parsed:
+    return {Key(name.lower().replace("_", "-")): ver for name, ver in PIN_RE.findall(text)}
 
 
-def parse_build_platforms(text: str) -> dict[str, str]:
+def parse_build_platforms(text: str) -> Parsed:
     data = tomllib.loads(text)
     result = {}
     for platform, info in data.items():
         for config in info["python_configurations"]:
             url = config.get("url")
             value = url.rsplit("/", 1)[-1] if url else config["version"]
-            result[f"{platform}|{config['identifier']}"] = value
+            result[Key(platform, config["identifier"])] = value
     return result
 
 
-def parse_docker(text: str) -> dict[str, str]:
+def parse_docker(text: str) -> Parsed:
     parser = configparser.ConfigParser()
     parser.read_string(text)
     result = {}
     for section in parser.sections():
-        for key, value in parser.items(section):
-            result[f"{key}|{section}"] = value.partition("#")[2].strip()
+        for image, value in parser.items(section):
+            result[Key(image, section)] = value.partition("#")[2].strip()
     return result
 
 
-def parse_virtualenv(text: str) -> dict[str, str]:
-    return {k: v["version"] for k, v in tomllib.loads(text).items()}
+def parse_virtualenv(text: str) -> Parsed:
+    return {Key(k): v["version"] for k, v in tomllib.loads(text).items()}
 
 
-def parse_nodejs(text: str) -> dict[str, str]:
-    return {k: v for k, v in tomllib.loads(text).items() if k != "url"}
+def parse_nodejs(text: str) -> Parsed:
+    return {Key(k): v for k, v in tomllib.loads(text).items() if k != "url"}
 
 
-def parse_standalone(text: str) -> dict[str, str]:
-    return {"python-build-standalone": json.loads(text)["releases"][0]["tag"]}
+def parse_standalone(text: str) -> Parsed:
+    return {Key("python-build-standalone"): json.loads(text)["releases"][0]["tag"]}
 
 
 def section(
     title: str,
     paths: Iterable[str],
-    parse: Callable[[str], dict[str, str]],
+    parse: Callable[[str], Parsed],
     ref: str,
-    fmt: Callable[[Changes], list[str]] = group_by_pair,
+    fmt: Callable[[Changes], list[str]] = group_by_change,
 ) -> list[str]:
     changes: Changes = {}
     try:
