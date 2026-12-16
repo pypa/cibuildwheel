@@ -47,6 +47,13 @@ class Change:
             return f"removed `{self.old}`"
         return f"`{self.old}` → `{self.new}`"
 
+    def __lt__(self, other: Change) -> bool:
+        return self._order() < other._order()
+
+    def _order(self) -> tuple[bool, str, bool, str]:
+        # None goes last
+        return (self.old is None, self.old or "", self.new is None, self.new or "")
+
 
 Parsed = dict[Key, str]
 Changes = dict[str, set[Change]]
@@ -78,9 +85,8 @@ def compare(changes: Changes, old: Parsed, new: Parsed) -> None:
 
 
 def fmt_changes(changes: Changes) -> list[str]:
-    # repr gives an order for values that can be None
     return [
-        f"- {name}: {', '.join(c.fmt() for c in sorted(found, key=repr))}"
+        f"- {name}: {', '.join(c.fmt() for c in sorted(found))}"
         for name, found in sorted(changes.items())
     ]
 
