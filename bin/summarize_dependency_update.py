@@ -18,7 +18,6 @@ import json
 import re
 import subprocess
 import tomllib
-from collections import defaultdict
 from pathlib import Path
 
 TYPE_CHECKING = False
@@ -54,7 +53,7 @@ def compare(changes: Changes, old: dict[str, str], new: dict[str, str]) -> None:
     for key in old.keys() | new.keys():
         if old.get(key) != new.get(key):
             # Keys may carry a "|detail" suffix to keep entries unique while parsing
-            changes[key.split("|")[0]].add((old.get(key), new.get(key)))
+            changes.setdefault(key.split("|")[0], set()).add((old.get(key), new.get(key)))
 
 
 def fmt_pair(old: str | None, new: str | None) -> str:
@@ -74,10 +73,10 @@ def fmt_changes(changes: Changes) -> list[str]:
 
 def group_by_pair(changes: Changes) -> list[str]:
     """Collapse many keys with the same change into one line."""
-    grouped: dict[tuple[str | None, str | None], list[str]] = defaultdict(list)
+    grouped: dict[tuple[str | None, str | None], list[str]] = {}
     for name, pairs in changes.items():
         for pair in pairs:
-            grouped[pair].append(name)
+            grouped.setdefault(pair, []).append(name)
     lines = [(", ".join(sorted(names)), fmt_pair(*pair)) for pair, names in grouped.items()]
     return [f"- {names}: {pair}" for names, pair in sorted(lines)]
 
@@ -126,7 +125,7 @@ def section(
     ref: str,
     fmt: Callable[[Changes], list[str]] = group_by_pair,
 ) -> list[str]:
-    changes: Changes = defaultdict(set)
+    changes: Changes = {}
     try:
         for path in paths:
             old, new = read_old(ref, path), read_new(path)
