@@ -18,8 +18,8 @@ import json
 import re
 import subprocess
 import tomllib
+from dataclasses import dataclass
 from pathlib import Path
-from typing import NamedTuple
 
 TYPE_CHECKING = False
 if TYPE_CHECKING:
@@ -29,12 +29,14 @@ RESOURCES = "cibuildwheel/resources"
 PIN_RE = re.compile(r"^([A-Za-z0-9][A-Za-z0-9._-]*)==([^\s;\\]+)", re.MULTILINE)
 
 
-class Key(NamedTuple):
+@dataclass(frozen=True)
+class Key:
     name: str  # shown in the summary
     detail: str = ""  # keeps entries with the same name apart
 
 
-class Change(NamedTuple):
+@dataclass(frozen=True)
+class Change:
     old: str | None
     new: str | None
 
