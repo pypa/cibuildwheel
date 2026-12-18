@@ -25,14 +25,14 @@ basic_project_files = {
 import platform
 from unittest import TestCase
 
-from other import sample
+import other
 
 class TestPlatform(TestCase):
     def test_platform(self) -> None:
         self.assertEqual(platform.machine(), "{platform.machine()}")
 
     def test_app_sources(self) -> None:
-        self.assertEqual(sample.double(2), 4)
+        self.assertEqual(other.double(2), 4)
 
 """,
     "other.py": """
