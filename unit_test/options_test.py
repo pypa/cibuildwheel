@@ -1357,3 +1357,203 @@ def test_pyproject_config_without_table(tmp_path: Path) -> None:
 
     options = Options(platform="linux", command_line_arguments=args, env={})
     assert options.package_requires_python_str == ">=3.12"
+
+
+@pytest.mark.parametrize(
+    ("platform", "select_toml", "identifiers"),
+    [
+        ("windows", 'select = ["*-win*"]', ["cp314-win32", "cp314-win_amd64"]),
+        ("windows", 'select = ["*-win_*"]', ["cp314-win_amd64", "cp314-win_arm64"]),
+        ("windows", 'select = ["*-win_*"]', ["cp314-win_amd64"]),
+        ("macos", 'select = ["*-macosx_*"]', ["cp314-macosx_x86_64", "cp314-macosx_arm64"]),
+        (
+            "ios",
+            'select = ["*-ios_*"]',
+            ["cp314-ios_arm64_iphoneos", "cp314-ios_arm64_iphonesimulator"],
+        ),
+        (
+            "android",
+            'select = ["*-android_*"]',
+            ["cp314-android_arm64_v8a", "cp314-android_x86_64"],
+        ),
+        (
+            "pyodide",
+            'select = ["*-pyodide_*"]',
+            ["cp313-pyodide_wasm32", "cp314-pyodide_wasm32"],
+        ),
+    ],
+)
+def test_check_before_all_uniform_override_allowed(
+    tmp_path: Path,
+    platform: PlatformName,
+    select_toml: str,
+    identifiers: list[str],
+) -> None:
+    tmp_path.joinpath("pyproject.toml").write_text(
+        textwrap.dedent(
+            f"""\
+            [[tool.cibuildwheel.overrides]]
+            {select_toml}
+            before-all = "echo setup"
+            """
+        ),
+        encoding="utf-8",
+    )
+    args = CommandLineArguments.defaults()
+    args.package_dir = tmp_path
+
+    options = Options(platform=platform, command_line_arguments=args, env={})
+    options.check_for_invalid_configuration(identifiers)
+    assert [options.build_options(i).before_all for i in identifiers] == ["echo setup"] * len(
+        identifiers
+    )
+
+
+@pytest.mark.parametrize(
+    ("platform", "pretty_name", "select", "identifiers", "expected_summary"),
+    [
+        (
+            "macos",
+            "macOS",
+            "*-macosx_arm64",
+            ["cp314-macosx_x86_64", "cp314-macosx_arm64"],
+            "'' (cp314-macosx_x86_64); 'echo custom' (cp314-macosx_arm64)",
+        ),
+        (
+            "windows",
+            "Windows",
+            "*-win_*",
+            ["cp313-win32", "cp313-win_amd64", "cp314-win32", "cp314-win_amd64"],
+            "'' (cp313-win32, cp314-win32); 'echo custom' (cp313-win_amd64, cp314-win_amd64)",
+        ),
+        (
+            "ios",
+            "iOS",
+            "*-ios_arm64_iphoneos",
+            ["cp314-ios_arm64_iphoneos", "cp314-ios_arm64_iphonesimulator"],
+            "'echo custom' (cp314-ios_arm64_iphoneos); '' (cp314-ios_arm64_iphonesimulator)",
+        ),
+        (
+            "android",
+            "Android",
+            "*-android_arm64_v8a",
+            ["cp314-android_arm64_v8a", "cp314-android_x86_64"],
+            "'echo custom' (cp314-android_arm64_v8a); '' (cp314-android_x86_64)",
+        ),
+        (
+            "pyodide",
+            "Pyodide",
+            "cp314-*",
+            ["cp313-pyodide_wasm32", "cp314-pyodide_wasm32"],
+            "'' (cp313-pyodide_wasm32); 'echo custom' (cp314-pyodide_wasm32)",
+        ),
+    ],
+)
+def test_check_before_all_conflicting_override_all_non_linux_platforms(
+    tmp_path: Path,
+    platform: PlatformName,
+    pretty_name: str,
+    select: str,
+    identifiers: list[str],
+    expected_summary: str,
+) -> None:
+    tmp_path.joinpath("pyproject.toml").write_text(
+        textwrap.dedent(
+            f"""\
+            [[tool.cibuildwheel.overrides]]
+            select = "{select}"
+            before-all = "echo custom"
+            """
+        ),
+        encoding="utf-8",
+    )
+    args = CommandLineArguments.defaults()
+    args.package_dir = tmp_path
+
+    options = Options(platform=platform, command_line_arguments=args, env={})
+    with pytest.raises(
+        ValueError,
+        match=(
+            rf"before_all cannot be set to multiple values\. "
+            rf"On {pretty_name}, before_all is only run once, at the start of the build\."
+        ),
+    ) as exc_info:
+        options.check_for_invalid_configuration(identifiers)
+
+    message = str(exc_info.value)
+    assert "\n" not in message
+    assert f"Conflicting values: {expected_summary}." in message
+    assert f"[tool.cibuildwheel.{platform}]" in message
+
+
+def test_check_before_all_conflicting_multiline_and_non_empty_base(tmp_path: Path) -> None:
+    tmp_path.joinpath("pyproject.toml").write_text(
+        textwrap.dedent(
+            '''\
+            [tool.cibuildwheel.windows]
+            before-all = """
+            echo base1
+            echo base2"""
+
+            [[tool.cibuildwheel.overrides]]
+            select = "*-win_amd64"
+            before-all = """
+            echo amd64_1
+            echo amd64_2"""
+            '''
+        ),
+        encoding="utf-8",
+    )
+    args = CommandLineArguments.defaults()
+    args.package_dir = tmp_path
+
+    options = Options(platform="windows", command_line_arguments=args, env={})
+    with pytest.raises(ValueError, match=r"before_all cannot be set to multiple values\.") as exc:
+        options.check_for_invalid_configuration(["cp314-win32", "cp314-win_amd64"])
+
+    message = str(exc.value)
+    assert "\n" not in message
+    assert (
+        "Conflicting values: 'echo base1\\necho base2' (cp314-win32); "
+        "'echo amd64_1\\necho amd64_2' (cp314-win_amd64)."
+    ) in message
+
+
+def test_check_before_all_conflicting_override_allowed_on_linux(tmp_path: Path) -> None:
+    tmp_path.joinpath("pyproject.toml").write_text(
+        textwrap.dedent(
+            """\
+            [[tool.cibuildwheel.overrides]]
+            select = "*-musllinux_*"
+            before-all = "apk add clang-dev"
+            """
+        ),
+        encoding="utf-8",
+    )
+    args = CommandLineArguments.defaults()
+    args.package_dir = tmp_path
+
+    options = Options(platform="linux", command_line_arguments=args, env={})
+    identifiers = ["cp314-manylinux_x86_64", "cp314-musllinux_x86_64"]
+    options.check_for_invalid_configuration(identifiers)
+    assert options.build_options("cp314-manylinux_x86_64").before_all == ""
+    assert options.build_options("cp314-musllinux_x86_64").before_all == "apk add clang-dev"
+
+
+def test_check_before_all_empty_identifiers(tmp_path: Path) -> None:
+    tmp_path.joinpath("pyproject.toml").write_text(
+        textwrap.dedent(
+            """\
+            [[tool.cibuildwheel.overrides]]
+            select = "*-win_*"
+            before-all = "echo custom"
+            """
+        ),
+        encoding="utf-8",
+    )
+    args = CommandLineArguments.defaults()
+    args.package_dir = tmp_path
+    options = Options(platform="windows", command_line_arguments=args, env={})
+    options.check_for_invalid_configuration([])
+    with pytest.raises(ValueError, match=r"before_all cannot be set to multiple values\."):
+        options.check_for_invalid_configuration(["cp314-win32", "cp314-win_amd64"])

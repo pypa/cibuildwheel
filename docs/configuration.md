@@ -118,9 +118,11 @@ matches overriding earlier ones if multiple selectors match. Environment
 variables always override static configuration.
 
 A few of the options below have special handling in overrides. A different
-`before-all` will trigger a new container to launch on Linux, and cannot be
-overridden on macOS or Windows.  Overriding the image on linux will also
-trigger new containers, one per image.
+`before-all` triggers a new container to launch on Linux; on other platforms,
+`before-all` runs only once per invocation, so all selected builds must resolve
+to the same value (use `[tool.cibuildwheel.<platform>]` for platform-wide
+configuration). Overriding the image on Linux also triggers new containers, one
+per image.
 
 !!! note "Some commands are not supported"
 
