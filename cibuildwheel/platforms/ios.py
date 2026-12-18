@@ -666,6 +666,15 @@ def build(options: Options, tmp_path: Path) -> None:
                         env=test_env,
                     )
 
+                    # Temp fix: Replace the testbed bootstrap code with a version
+                    # that will include the `app` folder on sys.path.
+                    # Refs #3108, python/cpython#163947. This can be removed when
+                    # 3.15.4 is released.
+                    shutil.copy(
+                        resources.IOS_SUPPORT_FILES / "TestbedTests.m",
+                        testbed_path / "TestbedTests/TestbedTests.m",
+                    )
+
                     testbed_app_path = testbed_path / "iOSTestbed" / "app"
 
                     # Copy the test sources to the testbed app
