@@ -492,6 +492,18 @@ def setup_rust(config: PythonConfiguration, python_dir: Path, env: dict[str, str
     # CC has already been set by calling android.py (it calls android-env.sh)
     env[cargo_target_linker_env_name] = env["CC"]
 
+    # Cargo doesn't use LDFLAGS, so pass on the linker options from android-env.sh. This
+    # includes -Wl,-z,max-page-size=16384, which is required to support 16 KB page sizes
+    # with NDK r27 and older (https://developer.android.com/guide/practices/page-sizes).
+    # Any existing value comes last, so the user can override these options.
+    cargo_target_rustflags_env_name = (
+        f"CARGO_TARGET_{cargo_target.upper().replace('-', '_')}_RUSTFLAGS"
+    )
+    rustflags = [f"-C link-arg={arg}" for arg in env["LDFLAGS"].split() if arg.startswith("-Wl,")]
+    if cargo_target_rustflags_env_name in env:
+        rustflags.append(env[cargo_target_rustflags_env_name])
+    env[cargo_target_rustflags_env_name] = " ".join(rustflags)
+
     # All Python extension modules must be explicitly linked against libpython3.x.so when building for Android.
     # See: https://peps.python.org/pep-0738/#linkage
     # For projects using PyO3, this requires setting PYO3_CROSS_LIB_DIR to the directory containing libpython3.x.so.
