@@ -25,11 +25,20 @@ basic_project_files = {
 import platform
 from unittest import TestCase
 
+from other import sample
+
 class TestPlatform(TestCase):
     def test_platform(self) -> None:
         self.assertEqual(platform.machine(), "{platform.machine()}")
 
-"""
+    def test_app_sources(self) -> None:
+        self.assertEqual(sample.double(2), 4)
+
+""",
+    "other.py": """
+def double(value):
+    return value * 2
+""",
 }
 
 
@@ -97,7 +106,7 @@ def test_ios_platforms(
         add_env={
             "CIBW_BEFORE_BUILD": "does-exist",
             "CIBW_XBUILD_TOOLS": "does-exist",
-            "CIBW_TEST_SOURCES": "tests",
+            "CIBW_TEST_SOURCES": "tests other.py",
             "CIBW_TEST_COMMAND": "python -m this && python -m unittest discover tests test_platform.py",
             "CIBW_BUILD_VERBOSITY": "1",
             **build_config,
@@ -190,7 +199,7 @@ def test_ios_test_command_short_circuit(tmp_path: Path, capfd: pytest.CaptureFix
             add_env={
                 "CIBW_PLATFORM": "ios",
                 "CIBW_XBUILD_TOOLS": "",
-                "CIBW_TEST_SOURCES": "tests",
+                "CIBW_TEST_SOURCES": "tests other.py",
                 "CIBW_TEST_COMMAND": "python -m not_a_module && python -m this",
                 "CIBW_BUILD_VERBOSITY": "1",
             },
