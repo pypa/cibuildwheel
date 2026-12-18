@@ -756,6 +756,49 @@ def test_sdist_relative_config_file(
     assert options.build_options(None).before_all == "echo from-relative-config"
 
 
+def test_before_all_override_windows_cli(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    intercepted_build_args: ArgsInterceptor,
+) -> None:
+    monkeypatch.setenv("CIBW_PLATFORM", "windows")
+    monkeypatch.setenv("CIBW_ARCHS", "all")
+    monkeypatch.setenv("CIBW_BUILD", "cp314-*")
+    monkeypatch.setenv("CIBW_SKIP", "*-win_arm64")
+
+    config_file = MOCK_PACKAGE_DIR / "cibuildwheel.toml"
+    config_file.write_text(
+        '[[tool.cibuildwheel.overrides]]\nselect = ["*-win_*"]\n'
+        'before-all = "choco install llvm --yes --no-progress"\n',
+        encoding="utf-8",
+    )
+
+    with pytest.raises(SystemExit) as exc_info:
+        main()
+
+    assert exc_info.value.code == 4
+    err = capsys.readouterr().err
+    assert "On Windows, before_all is only run once" in err
+    assert "  '': cp314-win32\n" in err
+    assert "  'choco install llvm --yes --no-progress': cp314-win_amd64\n" in err
+    assert "[tool.cibuildwheel.windows]" in err
+
+    # Matching all selected Windows identifiers (including win32) succeeds.
+    config_file.write_text(
+        '[[tool.cibuildwheel.overrides]]\nselect = ["*-win*"]\n'
+        'before-all = "choco install llvm --yes --no-progress"\n',
+        encoding="utf-8",
+    )
+    main()
+    options = intercepted_build_args.args[0]
+    assert options.build_options("cp314-win32").before_all == (
+        "choco install llvm --yes --no-progress"
+    )
+    assert options.build_options("cp314-win_amd64").before_all == (
+        "choco install llvm --yes --no-progress"
+    )
+
+
 @pytest.mark.usefixtures("platform")
 def test_sdist_package_placeholder_config_file(
     tmp_path: Path,
