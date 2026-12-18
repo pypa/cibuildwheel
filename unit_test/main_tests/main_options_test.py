@@ -761,6 +761,8 @@ def test_before_all_override_windows_cli(
     capsys: pytest.CaptureFixture[str],
     intercepted_build_args: ArgsInterceptor,
 ) -> None:
+    monkeypatch.delenv("CIBW_BEFORE_ALL", raising=False)
+    monkeypatch.delenv("CIBW_BEFORE_ALL_WINDOWS", raising=False)
     monkeypatch.setenv("CIBW_PLATFORM", "windows")
     monkeypatch.setenv("CIBW_ARCHS", "all")
     monkeypatch.setenv("CIBW_BUILD", "cp314-*")
@@ -778,10 +780,14 @@ def test_before_all_override_windows_cli(
 
     assert exc_info.value.code == 4
     err = capsys.readouterr().err
-    assert "On Windows, before_all is only run once" in err
-    assert "  '': cp314-win32\n" in err
-    assert "  'choco install llvm --yes --no-progress': cp314-win_amd64\n" in err
-    assert "[tool.cibuildwheel.windows]" in err
+    error_lines = [line for line in err.splitlines() if line.strip()]
+    assert len(error_lines) == 1
+    assert "On Windows, before_all is only run once" in error_lines[0]
+    assert (
+        "Conflicting values: '' (cp314-win32); "
+        "'choco install llvm --yes --no-progress' (cp314-win_amd64)."
+    ) in error_lines[0]
+    assert "[tool.cibuildwheel.windows]" in error_lines[0]
 
     # Matching all selected Windows identifiers (including win32) succeeds.
     config_file.write_text(

@@ -1179,15 +1179,13 @@ class Options:
                 before_all_by_value[self.build_options(identifier).before_all].append(identifier)
 
             if len(before_all_by_value) > 1:
-                values_summary = "\n".join(
-                    f"  {value!r}: {', '.join(ids)}" for value, ids in before_all_by_value.items()
+                values_summary = "; ".join(
+                    f"{value!r} ({', '.join(ids)})" for value, ids in before_all_by_value.items()
                 )
                 msg = (
                     "before_all cannot be set to multiple values. "
                     f"On {PRETTY_NAMES[self.platform]}, before_all is only run once, "
-                    "at the start of the build.\n"
-                    "Conflicting values:\n"
-                    f"{values_summary}\n"
+                    f"at the start of the build. Conflicting values: {values_summary}. "
                     f"Set `before-all` in `[tool.cibuildwheel.{self.platform}]` instead, "
                     "or ensure any matching overrides select all builds for this run."
                 )
