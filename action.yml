@@ -31,7 +31,7 @@ inputs:
   python-path:
     description: >-
       Python interpreter used to install cibuildwheel. If unset, uses
-      actions/setup-python on X64/ARM64, and "python3" on other architectures.
+      actions/setup-python on X64/ARM64/RISCV64, and "python3" on other architectures.
     required: false
     default: ''
 branding:
@@ -44,11 +44,13 @@ runs:
     - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       id: python
       # Only use setup-python when no interpreter was supplied and the
-      # runner architecture is supported.
-      if: inputs.python-path == '' && (runner.arch == 'X64' || runner.arch == 'ARM64')
+      # runner architecture is supported. For RISCV64, use the RISE project's
+      # python-versions mirror which provides Ubuntu 24.04 riscv64 builds.
+      if: inputs.python-path == '' && (runner.arch == 'X64' || runner.arch == 'ARM64' || runner.arch == 'RISCV64')
       with:
         python-version: "3.11 - 3.15"
         update-environment: false
+        mirror: ${{ runner.arch == 'RISCV64' && 'https://raw.githubusercontent.com/riseproject-dev/python-versions/refs/heads/main/' || 'https://raw.githubusercontent.com/actions/python-versions/main' }}
 
     - id: cibw
       run: |
