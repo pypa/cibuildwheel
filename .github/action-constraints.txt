@@ -6,13 +6,13 @@ bashlex==0.18 \
     # via
     #   -r .github/action-requirements.txt
     #   cibuildwheel (pyproject.toml)
-bracex==3.2.4 \
+bracex==3.2.4 ; python_full_version < '3.11.5' \
     --hash=sha256:82e9e738b63fca213c33211d30b0b1ca330896a1091736e78da2c1bcda93ab30 \
     --hash=sha256:c1e67eb59f81445dee15b2c588b7c81352b697cfbd6c4931a2943ea6b71eb5ea
     # via
     #   -r .github/action-requirements.txt
     #   cibuildwheel (pyproject.toml)
-bracex==3.4 \
+bracex==3.4 ; python_full_version >= '3.11.5' \
     --hash=sha256:75f1957b8ce1f673f3d39adcf2706436a8e8a380b631fdf3f4485fe25623f86f \
     --hash=sha256:97b698bd66691da354db9b8886070376ca7d42b104de2b520c67d251eeffbff8
     # via
@@ -30,7 +30,7 @@ certifi==2026.11.20 \
     # via
     #   -r .github/action-requirements.txt
     #   cibuildwheel (pyproject.toml)
-colorama==0.4.6 \
+colorama==0.4.6 ; os_name == 'nt' \
     --hash=sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44 \
     --hash=sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6
     # via build
