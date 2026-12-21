@@ -1,1007 +1,1007 @@
 {
   "releases": [
     {
-      "tag": "20261211",
+      "tag": "20261215",
       "assets": [
         {
-          "name": "cpython-3.11.18+20261211-aarch64-apple-darwin-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.11.18%2B20261211-aarch64-apple-darwin-install_only.tar.gz",
-          "sha256": "48080797d7a1e33414cf6f2304012a527b3f342f4ad386e09db4650deec9f5f2"
+          "name": "cpython-3.11.18+20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.11.18%2B20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "sha256": "d9fcb9ccd4e3bc66bc775bdf595789bc5bd1a12716d2742a0f071e7f8502446f"
         },
         {
-          "name": "cpython-3.11.18+20261211-aarch64-pc-windows-msvc-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.11.18%2B20261211-aarch64-pc-windows-msvc-install_only.tar.gz",
-          "sha256": "1efc6291bb7d7dc0658dc43fcddd4612ecd6e6bd8e8db56c7df1301609995e1c"
+          "name": "cpython-3.11.18+20261215-aarch64-pc-windows-msvc-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.11.18%2B20261215-aarch64-pc-windows-msvc-install_only.tar.gz",
+          "sha256": "602f6cc250c8378b4cf9a28f9a85bbad05d16485121551c5ebbd1648f123f20a"
         },
         {
-          "name": "cpython-3.11.18+20261211-aarch64-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.11.18%2B20261211-aarch64-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "d512bbc51fe09c339a74b9212812f16dc96b9c182599cbe1b9342f1c378778b8"
+          "name": "cpython-3.11.18+20261215-aarch64-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.11.18%2B20261215-aarch64-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "5600ee81f8844e91c346836cacb9bfd25fb049a1c7c39441388cb3db1040f442"
         },
         {
-          "name": "cpython-3.11.18+20261211-aarch64-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.11.18%2B20261211-aarch64-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "3dbecd978abc78e9eb16bcd72e9b14309757dfdca6fcfd393ccb4cd146991598"
+          "name": "cpython-3.11.18+20261215-aarch64-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.11.18%2B20261215-aarch64-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "8f60a59d70aaebc796ee8a6302c9dbba94838f10e3e162d06502431cd0032a88"
         },
         {
-          "name": "cpython-3.11.18+20261211-armv7-unknown-linux-gnueabi-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.11.18%2B20261211-armv7-unknown-linux-gnueabi-install_only.tar.gz",
-          "sha256": "4b54d0cb804248a054da90c841653206dcda6ee6dfdb81cf7a72202de38fd116"
+          "name": "cpython-3.11.18+20261215-armv7-unknown-linux-gnueabi-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.11.18%2B20261215-armv7-unknown-linux-gnueabi-install_only.tar.gz",
+          "sha256": "fcdde59e519f4401d714364bd126955e57352f7aede329f33523c2e65a6efb61"
         },
         {
-          "name": "cpython-3.11.18+20261211-armv7-unknown-linux-gnueabihf-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.11.18%2B20261211-armv7-unknown-linux-gnueabihf-install_only.tar.gz",
-          "sha256": "a817aff48c759becd18430f5c00b699fe569e6dce21d7b8fc9ddbce68b42678b"
+          "name": "cpython-3.11.18+20261215-armv7-unknown-linux-gnueabihf-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.11.18%2B20261215-armv7-unknown-linux-gnueabihf-install_only.tar.gz",
+          "sha256": "d6ebce8f0869b7047c95538a7cd736a46cc42b0db0d1c2cff1237af8da0677ba"
         },
         {
-          "name": "cpython-3.11.18+20261211-i686-pc-windows-msvc-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.11.18%2B20261211-i686-pc-windows-msvc-install_only.tar.gz",
-          "sha256": "c24d08d00ff92be9f6f6fbea5fd120dcae83d85a37356ea1752faa530bd0055d"
+          "name": "cpython-3.11.18+20261215-i686-pc-windows-msvc-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.11.18%2B20261215-i686-pc-windows-msvc-install_only.tar.gz",
+          "sha256": "e47dda72620526ba9d3abc9004d7949573c16fb45189942693e47563bf4d8a5a"
         },
         {
-          "name": "cpython-3.11.18+20261211-ppc64le-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.11.18%2B20261211-ppc64le-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "980fd90aaf5b46de7092b4e672dcc82d9500299a6d6ae7abd256d32b01324ff5"
+          "name": "cpython-3.11.18+20261215-ppc64le-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.11.18%2B20261215-ppc64le-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "324cdbaf16fc63b9ed1935588f8e6387cdb63bac524643bf54269b4666e62372"
         },
         {
-          "name": "cpython-3.11.18+20261211-riscv64-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.11.18%2B20261211-riscv64-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "5b7a3cce60c82f9f28a9b3d6a6b6ba7e90bd410bc75709d080530c2bf6d6d2b5"
+          "name": "cpython-3.11.18+20261215-riscv64-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.11.18%2B20261215-riscv64-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "a388adb085c029666836e9c69d4aeb13444916733cbda5771e1c05a6d7617136"
         },
         {
-          "name": "cpython-3.11.18+20261211-s390x-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.11.18%2B20261211-s390x-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "bfbe86590d073095871805393f23b068f4ea6267cda443b60495cd50c32017fd"
+          "name": "cpython-3.11.18+20261215-s390x-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.11.18%2B20261215-s390x-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "efd20b3bbf16dac93e46bd979b68672c08255e005b44aafa5455d548be82d5e7"
         },
         {
-          "name": "cpython-3.11.18+20261211-x86_64-apple-darwin-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.11.18%2B20261211-x86_64-apple-darwin-install_only.tar.gz",
-          "sha256": "b84fdba7b84c9fa79eccfe839374367f5767a13b19633fc6a893841f701baa62"
+          "name": "cpython-3.11.18+20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.11.18%2B20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "sha256": "7131faaefc67e6ac91fe6358c332997b1978e8bffc4d7f876f6c4cc9405b9be3"
         },
         {
-          "name": "cpython-3.11.18+20261211-x86_64-pc-windows-msvc-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.11.18%2B20261211-x86_64-pc-windows-msvc-install_only.tar.gz",
-          "sha256": "8b5c2975a210b47741382af0ed9d9308e7bb019600132b9eb6486d261f3fdd13"
+          "name": "cpython-3.11.18+20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.11.18%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "sha256": "5a58e2f6b1dae96d8c6494b9d6452ef428498a6513a6097a157a6569f7aeb489"
         },
         {
-          "name": "cpython-3.11.18+20261211-x86_64-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.11.18%2B20261211-x86_64-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "e038c7241118a5a659c95520bd342a455268e2b4e1c59c0e03ff2dca98177e45"
+          "name": "cpython-3.11.18+20261215-x86_64-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.11.18%2B20261215-x86_64-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "ef9f5f57239a37e2b2cb0d8b46224e0d42726a6cf052eb66031674138bc35388"
         },
         {
-          "name": "cpython-3.11.18+20261211-x86_64-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.11.18%2B20261211-x86_64-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "6af1fe7dc20584835a2a6d81a3fa75af645d4f3b6b0dec0999ec1f18606d78f4"
+          "name": "cpython-3.11.18+20261215-x86_64-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.11.18%2B20261215-x86_64-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "1890fe9e4ad924076ee0afcf386ec0180e9c19a907481836ef7c7b0800ecefdd"
         },
         {
-          "name": "cpython-3.11.18+20261211-x86_64_v2-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.11.18%2B20261211-x86_64_v2-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "19d16c663317785883a5b4e2222eda968aa83e9c5dd35dcfa3fac1cc80f26ac3"
+          "name": "cpython-3.11.18+20261215-x86_64_v2-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.11.18%2B20261215-x86_64_v2-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "305e5f957b284e60c2df511c0a2559f60c1c486d7796b42b61e5f53b4097a2ca"
         },
         {
-          "name": "cpython-3.11.18+20261211-x86_64_v2-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.11.18%2B20261211-x86_64_v2-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "2494038daadbde36b57745449ac1b7e2880e14abb813b206540fd0fa325085ff"
+          "name": "cpython-3.11.18+20261215-x86_64_v2-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.11.18%2B20261215-x86_64_v2-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "dbf6dfde1635e5ffacdd1f60858b9a33a321480e3598538adafc53e87623e6e7"
         },
         {
-          "name": "cpython-3.11.18+20261211-x86_64_v3-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.11.18%2B20261211-x86_64_v3-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "1f5a02a4b0d18c7420715367d3c3f9def44e9138ecb178d9af79d4929d89e1e6"
+          "name": "cpython-3.11.18+20261215-x86_64_v3-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.11.18%2B20261215-x86_64_v3-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "6055d2d07c40a71304de7b41fe1abbe5f053eca1d0f7a4810bf67727af5fbaea"
         },
         {
-          "name": "cpython-3.11.18+20261211-x86_64_v3-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.11.18%2B20261211-x86_64_v3-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "b423ed8a7b86e69a1370af8d21b7b82639c92e1e8e7f458db8a2e566591f5bc2"
+          "name": "cpython-3.11.18+20261215-x86_64_v3-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.11.18%2B20261215-x86_64_v3-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "4ad5c42397239d82ab7b3106da942b7c7d47d44298b279a4b00ae3eda5c32914"
         },
         {
-          "name": "cpython-3.11.18+20261211-x86_64_v4-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.11.18%2B20261211-x86_64_v4-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "7b0de3b09a16395620cd6748ad4407619b47011bf3288e5b06d5967b72ee2312"
+          "name": "cpython-3.11.18+20261215-x86_64_v4-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.11.18%2B20261215-x86_64_v4-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "5fa197434ab4fee6c0b23eccd83757790dd484220f6578ad1ba0956141f38efc"
         },
         {
-          "name": "cpython-3.11.18+20261211-x86_64_v4-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.11.18%2B20261211-x86_64_v4-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "31f80ae4f735975de4afae97290e066ce36c988a685f61aff8adf64ed6dbb7dd"
+          "name": "cpython-3.11.18+20261215-x86_64_v4-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.11.18%2B20261215-x86_64_v4-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "ed5c0c7fdaf93f0401f1ebebf07debc9911830c013749a2a442467d636c9ae7b"
         },
         {
-          "name": "cpython-3.12.16+20261211-aarch64-apple-darwin-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.12.16%2B20261211-aarch64-apple-darwin-install_only.tar.gz",
-          "sha256": "d23c2f686408b109ed02e3ad3aa23cbd7dcc2da2cc98b52a7992f1b368a74d97"
+          "name": "cpython-3.12.16+20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "sha256": "8f49cf65aeaf5f9e412ba809c8fd298bdd062e51995dcbe68fc566d70495ead4"
         },
         {
-          "name": "cpython-3.12.16+20261211-aarch64-pc-windows-msvc-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.12.16%2B20261211-aarch64-pc-windows-msvc-install_only.tar.gz",
-          "sha256": "4b3ad08eb81c6a92a6f2311f2acaf9c38f00e2c73c87c7985c4a42d6062bfc2c"
+          "name": "cpython-3.12.16+20261215-aarch64-pc-windows-msvc-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-pc-windows-msvc-install_only.tar.gz",
+          "sha256": "a842b95eceea309be6ab2bafc75c53babf777b8a587ea77d972bca227305e64c"
         },
         {
-          "name": "cpython-3.12.16+20261211-aarch64-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.12.16%2B20261211-aarch64-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "8a128b065cf47c8bc1a1d2174b590e5a0243f0d9fb70387b006d78129f4934a1"
+          "name": "cpython-3.12.16+20261215-aarch64-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "71bdb4f0109369e12e46517eaf12b0b665164afa7742845e7bca9344ae66e7ae"
         },
         {
-          "name": "cpython-3.12.16+20261211-aarch64-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.12.16%2B20261211-aarch64-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "6587142013707bdb5b4096543860e3d70006c9dc6c11eb88396ab89784118838"
+          "name": "cpython-3.12.16+20261215-aarch64-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "7d177d3924a79f5f5c72492d6834991f8a99b793e721761adfb5b189bc38c9ea"
         },
         {
-          "name": "cpython-3.12.16+20261211-armv7-unknown-linux-gnueabi-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.12.16%2B20261211-armv7-unknown-linux-gnueabi-install_only.tar.gz",
-          "sha256": "8c09793512fdb2146bd3c5da5b430d7cd56271e77b0c01fb9f80d194f68604be"
+          "name": "cpython-3.12.16+20261215-armv7-unknown-linux-gnueabi-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-armv7-unknown-linux-gnueabi-install_only.tar.gz",
+          "sha256": "4dc14858610600cf793ae1858ed913f287630569ca7ee9942653b49213de1913"
         },
         {
-          "name": "cpython-3.12.16+20261211-armv7-unknown-linux-gnueabihf-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.12.16%2B20261211-armv7-unknown-linux-gnueabihf-install_only.tar.gz",
-          "sha256": "6da6d8cec2161b35a8d0614241dd0e48e2d8d9f8fedf69b5c5ad82d3dfb53a09"
+          "name": "cpython-3.12.16+20261215-armv7-unknown-linux-gnueabihf-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-armv7-unknown-linux-gnueabihf-install_only.tar.gz",
+          "sha256": "dfc6007b03c52eba8f6b094c6249aa1bdfa1b6ed1409bdaab57aefbf26d32c86"
         },
         {
-          "name": "cpython-3.12.16+20261211-i686-pc-windows-msvc-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.12.16%2B20261211-i686-pc-windows-msvc-install_only.tar.gz",
-          "sha256": "8bac51ff79edc1a372c949a2cdedfa9cc936573c373c0abc59bb67b6232da373"
+          "name": "cpython-3.12.16+20261215-i686-pc-windows-msvc-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-i686-pc-windows-msvc-install_only.tar.gz",
+          "sha256": "d5b599096a225fe733044024252666f7d9767e2ccda04b185c1a6284c7edbfa2"
         },
         {
-          "name": "cpython-3.12.16+20261211-ppc64le-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.12.16%2B20261211-ppc64le-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "c3fb0a9eb474851725b6f5383eb2cff33a775f3e1cd0f112cadd343e12736eb7"
+          "name": "cpython-3.12.16+20261215-ppc64le-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-ppc64le-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "79fd6de7342a6f109401a7068fdbac39c447f90a3ed6da92ae580d38bada6ba3"
         },
         {
-          "name": "cpython-3.12.16+20261211-riscv64-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.12.16%2B20261211-riscv64-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "d0d30b4b7ecdfbbab29c8f4a4ff745a2b2f21501549c921ff71f8df22e75a95e"
+          "name": "cpython-3.12.16+20261215-riscv64-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-riscv64-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "f65e15e0b1dfd6eb2027497271c668e2da6880ef579793b889fd8aaccfbb8a8e"
         },
         {
-          "name": "cpython-3.12.16+20261211-s390x-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.12.16%2B20261211-s390x-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "443d347a6fd72f4603cc334152a484466b8d799f0a98511092ee353430260b1b"
+          "name": "cpython-3.12.16+20261215-s390x-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-s390x-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "91c44bbc890c5253dfa421f57838fa83bb99ece2e076f5f4a2696d051eab875b"
         },
         {
-          "name": "cpython-3.12.16+20261211-x86_64-apple-darwin-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.12.16%2B20261211-x86_64-apple-darwin-install_only.tar.gz",
-          "sha256": "d642d077d284f2cb95c9ddef23f186257f3383ea6a8d249c54cb4129f6f0a88e"
+          "name": "cpython-3.12.16+20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "sha256": "b97d29d167d50b9e266b853edfcf8a2ff7923fb063cdf72c7e8f62e4ea9fc2f6"
         },
         {
-          "name": "cpython-3.12.16+20261211-x86_64-pc-windows-msvc-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.12.16%2B20261211-x86_64-pc-windows-msvc-install_only.tar.gz",
-          "sha256": "f9dad5bbd14035202bf9598e2032ac15d3036b6ab3e1acaaa13d3f9986168b82"
+          "name": "cpython-3.12.16+20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "sha256": "b5bd28026facbca690b9bd546d98e638a1fa9351298de0896f0d31073c4e7a81"
         },
         {
-          "name": "cpython-3.12.16+20261211-x86_64-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.12.16%2B20261211-x86_64-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "cd959f38722c05b785b263c2514ef9fae32ee0f216de415986e673d6af73dda7"
+          "name": "cpython-3.12.16+20261215-x86_64-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "bcf13b51a5db1de95ae4e72498c0d46f14dd79a7fee55b58cb7f4166687b9093"
         },
         {
-          "name": "cpython-3.12.16+20261211-x86_64-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.12.16%2B20261211-x86_64-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "6ed06a1ece893533f0481dfbce894b35438f4576b2dc3dd30f6e229d93d0de3d"
+          "name": "cpython-3.12.16+20261215-x86_64-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "a336aa50368c0a4c151775a551ed176e0b84c793908a2e7d99effd24da89a67f"
         },
         {
-          "name": "cpython-3.12.16+20261211-x86_64_v2-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.12.16%2B20261211-x86_64_v2-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "57a9d7cfdf78179fd11f93f43c0ceedd80a1ba30aee6be46e6a9fb35ff268f34"
+          "name": "cpython-3.12.16+20261215-x86_64_v2-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64_v2-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "83295179d7c083fe42383bc9d97e1df6b32c03851ce896b90251847d276ef9df"
         },
         {
-          "name": "cpython-3.12.16+20261211-x86_64_v2-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.12.16%2B20261211-x86_64_v2-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "98eccbba0351a110bac7c4acb0f3cda16ecfec6548051a2ce7751392a446d7f6"
+          "name": "cpython-3.12.16+20261215-x86_64_v2-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64_v2-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "78176098f9532baac6da52447a8aa99f941a24ea0d26dd749991a3fcf899a7ee"
         },
         {
-          "name": "cpython-3.12.16+20261211-x86_64_v3-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.12.16%2B20261211-x86_64_v3-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "3a588832ab189d0a06b525a64551255b6e6b5b1eb8972bd5c283f71f0598453c"
+          "name": "cpython-3.12.16+20261215-x86_64_v3-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64_v3-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "8e5baee2e8a7545d53a7b27cd43f5acdb0edab9f859da830bf66dcb35835216a"
         },
         {
-          "name": "cpython-3.12.16+20261211-x86_64_v3-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.12.16%2B20261211-x86_64_v3-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "f647afeb2701ab70a8131c2b622c5df2e231f59ded5350a33c90951fd306b548"
+          "name": "cpython-3.12.16+20261215-x86_64_v3-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64_v3-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "cacfe26879729ec16d517e41dfd136fdcc1537c8707978d47b912a0d43206961"
         },
         {
-          "name": "cpython-3.12.16+20261211-x86_64_v4-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.12.16%2B20261211-x86_64_v4-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "ee03742b163a7e45c04fec6faa692037a8b0ac4fff9624ddb16b83cf0a775ebb"
+          "name": "cpython-3.12.16+20261215-x86_64_v4-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64_v4-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "6545f8a36a39ed5623f0227813867a8bbb9bb10f4346e6d78c05d8e5c584621d"
         },
         {
-          "name": "cpython-3.12.16+20261211-x86_64_v4-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.12.16%2B20261211-x86_64_v4-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "ac80b423f653f000692f407a63ec22c49f4a0a73cf03e81cbe36692c4b9d9c55"
+          "name": "cpython-3.12.16+20261215-x86_64_v4-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64_v4-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "70b9e1ae6a124a2e60d6870191f5bafcda7a36d1acc66f4d873ccd8224629fb1"
         },
         {
-          "name": "cpython-3.13.18+20261211-aarch64-apple-darwin-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-aarch64-apple-darwin-freethreaded-install_only.tar.gz",
-          "sha256": "7458649044bf0098c24176288ace38a462f9c70deebe979778c6c2571b16816b"
+          "name": "cpython-3.13.18+20261215-aarch64-apple-darwin-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-aarch64-apple-darwin-freethreaded-install_only.tar.gz",
+          "sha256": "f194bca32d507ebaa32b13944d4a4f87aa2077ca47a610f343c7af54050f054b"
         },
         {
-          "name": "cpython-3.13.18+20261211-aarch64-apple-darwin-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-aarch64-apple-darwin-install_only.tar.gz",
-          "sha256": "137a78fae17e63f1e099bb4efb721bcdd71325ad56bb2d548611a641e794f26f"
+          "name": "cpython-3.13.18+20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "sha256": "181427362c2020b901e316118aecf7f1c8960a5cba34981c597e2dde35b01793"
         },
         {
-          "name": "cpython-3.13.18+20261211-aarch64-pc-windows-msvc-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-aarch64-pc-windows-msvc-freethreaded-install_only.tar.gz",
-          "sha256": "30ba9b22075cc9cd0e33bafe97ae5b8dee3000c0c2511a279ae132804a2f8c79"
+          "name": "cpython-3.13.18+20261215-aarch64-pc-windows-msvc-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-aarch64-pc-windows-msvc-freethreaded-install_only.tar.gz",
+          "sha256": "775ea09c6e256e61b918cdab81244f9bf4e9c00c7bcc4cf3f413fdb101bdbd1d"
         },
         {
-          "name": "cpython-3.13.18+20261211-aarch64-pc-windows-msvc-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-aarch64-pc-windows-msvc-install_only.tar.gz",
-          "sha256": "a489701a8a51e443cff2c6251f2d56c12b443703d80c132ac340bc284b28bb72"
+          "name": "cpython-3.13.18+20261215-aarch64-pc-windows-msvc-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-aarch64-pc-windows-msvc-install_only.tar.gz",
+          "sha256": "e36888ad39fc06a8ef6f4b1920aae0efd90a75ce189c8e4b60c7d9c90d78c0a9"
         },
         {
-          "name": "cpython-3.13.18+20261211-aarch64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-aarch64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "71e79eff6c5ebd00cf3aebb4a74d3cf8a073ff7849ecd138651038e54e02265b"
+          "name": "cpython-3.13.18+20261215-aarch64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-aarch64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "a6482954e91ab126ba005060f60d7d38c04eac2eca69ba339c11c68e852562f8"
         },
         {
-          "name": "cpython-3.13.18+20261211-aarch64-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-aarch64-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "59aac76a6fee75a5f3cfc02176f345cd1b92c2efface53d172c44844cb698d7a"
+          "name": "cpython-3.13.18+20261215-aarch64-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-aarch64-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "afa942232391bfac4d2be350fc27cb5d9cff324ec3f1e6c512d7d3d9d59d8737"
         },
         {
-          "name": "cpython-3.13.18+20261211-aarch64-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-aarch64-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "sha256": "dbafecb454c145b51c0a4ac5561f34c7e8e992517508e713ee07d1917e9edd86"
+          "name": "cpython-3.13.18+20261215-aarch64-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-aarch64-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "sha256": "e8d173d93257cfa273c456e8357c18b0e2cd2396ebc83cd66976abb537135466"
         },
         {
-          "name": "cpython-3.13.18+20261211-aarch64-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-aarch64-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "e19e6a80d4e7c53465998148874b95bf93aab84bbf68d24b4353ff89e83d034d"
+          "name": "cpython-3.13.18+20261215-aarch64-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-aarch64-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "53f76acc21552fd4d0476ed83d72d8bb515f2a741ca5af8ede22673e0d75a55f"
         },
         {
-          "name": "cpython-3.13.18+20261211-armv7-unknown-linux-gnueabi-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-armv7-unknown-linux-gnueabi-freethreaded-install_only.tar.gz",
-          "sha256": "0e59d243c00fbc5cd65565a1e43611c4352e722d8281ff3c061db212f1c8e419"
+          "name": "cpython-3.13.18+20261215-armv7-unknown-linux-gnueabi-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-armv7-unknown-linux-gnueabi-freethreaded-install_only.tar.gz",
+          "sha256": "4f589f6927c453442d50282447b6b8b6078d63b361bc679bb3064c7ba700a52b"
         },
         {
-          "name": "cpython-3.13.18+20261211-armv7-unknown-linux-gnueabi-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-armv7-unknown-linux-gnueabi-install_only.tar.gz",
-          "sha256": "1ad7e97ada216ad68f3e25445bb6f2b7f344ea870de025b742a8339133362655"
+          "name": "cpython-3.13.18+20261215-armv7-unknown-linux-gnueabi-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-armv7-unknown-linux-gnueabi-install_only.tar.gz",
+          "sha256": "463740c6f37b3268ea87eb6ee743852602a1f2b63198e5f37ffe40cab636904f"
         },
         {
-          "name": "cpython-3.13.18+20261211-armv7-unknown-linux-gnueabihf-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-armv7-unknown-linux-gnueabihf-freethreaded-install_only.tar.gz",
-          "sha256": "a799bb45c0b2344da9b333b81bb8c0dd2622193695bc8001101cdc6be5afa464"
+          "name": "cpython-3.13.18+20261215-armv7-unknown-linux-gnueabihf-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-armv7-unknown-linux-gnueabihf-freethreaded-install_only.tar.gz",
+          "sha256": "82e46b4c8c340d821597d9675e86869b8a37bc0efe193c83f6a97aa22f917c45"
         },
         {
-          "name": "cpython-3.13.18+20261211-armv7-unknown-linux-gnueabihf-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-armv7-unknown-linux-gnueabihf-install_only.tar.gz",
-          "sha256": "ab519e5b71c2e39b6b162ad7bd490d80a71a2488aa1d3e308ae640913eaa6570"
+          "name": "cpython-3.13.18+20261215-armv7-unknown-linux-gnueabihf-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-armv7-unknown-linux-gnueabihf-install_only.tar.gz",
+          "sha256": "df3d76c44340608df1693853e90b61bd7163259aac3714b187cc96d2da9c1e8c"
         },
         {
-          "name": "cpython-3.13.18+20261211-i686-pc-windows-msvc-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-i686-pc-windows-msvc-freethreaded-install_only.tar.gz",
-          "sha256": "2c3a900a23c00443bd7216190e678f0e216565dc6a6bfeebe43e559724e56abf"
+          "name": "cpython-3.13.18+20261215-i686-pc-windows-msvc-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-i686-pc-windows-msvc-freethreaded-install_only.tar.gz",
+          "sha256": "82ab904bc83023f74a25a6cedb88f18bcedaf78b137baa5e4d5489cef801643b"
         },
         {
-          "name": "cpython-3.13.18+20261211-i686-pc-windows-msvc-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-i686-pc-windows-msvc-install_only.tar.gz",
-          "sha256": "57090757037adf1dc3bb937cad3a55cedea4531629b962360b3957c0e1b9b05d"
+          "name": "cpython-3.13.18+20261215-i686-pc-windows-msvc-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-i686-pc-windows-msvc-install_only.tar.gz",
+          "sha256": "664d2035d0275597a23497de48174ad8d3dd637e340092a0e7c26aaee86c2bc0"
         },
         {
-          "name": "cpython-3.13.18+20261211-ppc64le-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-ppc64le-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "89fb8e6a1e9a4c688fb4e10b29df15b0c71d1e54a52db07d29d738b2b889558a"
+          "name": "cpython-3.13.18+20261215-ppc64le-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-ppc64le-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "b8bfe914ea68b58ceb564fac385ff1f904db955c112534ea724914d95129689f"
         },
         {
-          "name": "cpython-3.13.18+20261211-ppc64le-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-ppc64le-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "5c71cdf5ce8eb43e63cfc2c5667038ceedf35a1f7bab065309bd30cd5a0d86db"
+          "name": "cpython-3.13.18+20261215-ppc64le-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-ppc64le-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "0a8ff73737f381fcf9e231893742771a4d90a45d6e062538684298210360723e"
         },
         {
-          "name": "cpython-3.13.18+20261211-riscv64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-riscv64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "73e52dec6e822d91a0cd9a78ebe17511cf8de391d0bfec164c3c81a6071a1ace"
+          "name": "cpython-3.13.18+20261215-riscv64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-riscv64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "b3edcf4a712a9b6dc4a6c085dcebb0538a47f3efc0381729ad171951d595499e"
         },
         {
-          "name": "cpython-3.13.18+20261211-riscv64-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-riscv64-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "b592cb8b9ec053cbb1c44764dc98eccdfb4f911a5d81a1e5a24c403482605690"
+          "name": "cpython-3.13.18+20261215-riscv64-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-riscv64-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "adad1b578ca5d47fae3a69038e86460c8189d4a3ac6067e2fda8c7f505cd1ebe"
         },
         {
-          "name": "cpython-3.13.18+20261211-s390x-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-s390x-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "f930afbc36d4fc1830380d06dd558bd1d665564555ae9b5653c2f10cd734f458"
+          "name": "cpython-3.13.18+20261215-s390x-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-s390x-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "4264718a865b0dea4ddeb801680321052d333a7bfc1515df3fb5023c64d88808"
         },
         {
-          "name": "cpython-3.13.18+20261211-s390x-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-s390x-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "0519c8f1666fb01b3075d75544e304bb5df65f5660a06c80743f9271a7d4036a"
+          "name": "cpython-3.13.18+20261215-s390x-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-s390x-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "9d161385efb97488049cd79deba910ab1465d27997eef3b6c2dcbbefd1c2010a"
         },
         {
-          "name": "cpython-3.13.18+20261211-x86_64-apple-darwin-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-x86_64-apple-darwin-freethreaded-install_only.tar.gz",
-          "sha256": "a491460adea2111d36841a5595968b64051e4dc67f7a2ccda629219afb05d490"
+          "name": "cpython-3.13.18+20261215-x86_64-apple-darwin-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-x86_64-apple-darwin-freethreaded-install_only.tar.gz",
+          "sha256": "a9fb331f49c7b86cc3c54d73b30b8f99ecf962549bb9c1506344f14f02f8fd6c"
         },
         {
-          "name": "cpython-3.13.18+20261211-x86_64-apple-darwin-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-x86_64-apple-darwin-install_only.tar.gz",
-          "sha256": "12948b9d71fc1e7818bb5087dd17a0a04fd8e293eab2d9a6603ad97c557c1430"
+          "name": "cpython-3.13.18+20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "sha256": "7acd7e68e2acfc14a3ef90b9b542083a098cd2a34372827cc3169482b7516391"
         },
         {
-          "name": "cpython-3.13.18+20261211-x86_64-pc-windows-msvc-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-x86_64-pc-windows-msvc-freethreaded-install_only.tar.gz",
-          "sha256": "6fa5e20b1797eefab3b673a75ddafd4cfe273de9e9b4291b5fa0c089f3c6c1ea"
+          "name": "cpython-3.13.18+20261215-x86_64-pc-windows-msvc-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-x86_64-pc-windows-msvc-freethreaded-install_only.tar.gz",
+          "sha256": "1d610393e1701e01ffa12ee3d7916c370973768cffe5b07abcee33df6f963828"
         },
         {
-          "name": "cpython-3.13.18+20261211-x86_64-pc-windows-msvc-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-x86_64-pc-windows-msvc-install_only.tar.gz",
-          "sha256": "b2beeb6595d743546592a04c476f80b0f840073c04f281993b07499f7c80fa9e"
+          "name": "cpython-3.13.18+20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "sha256": "92289fa6f7d1a60d0f2d16518af4e18061a6a2f9408876ff8b74a7c7e87c212b"
         },
         {
-          "name": "cpython-3.13.18+20261211-x86_64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-x86_64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "2870b08dfefd725e2f90e6df065a8b948703843701a018d9e93b59a367bea708"
+          "name": "cpython-3.13.18+20261215-x86_64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-x86_64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "733dbf3381773021e6d658851866e26fe07f8d36192e7e8ba2e42484f82eb00e"
         },
         {
-          "name": "cpython-3.13.18+20261211-x86_64-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-x86_64-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "edb354775570823a7f1e9beb417e53fa74463e194540178808eb6392bce02277"
+          "name": "cpython-3.13.18+20261215-x86_64-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-x86_64-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "f047c0214cc4e037b2189b0d48be9e499bb51d8342fe981d4584b2e1414f9740"
         },
         {
-          "name": "cpython-3.13.18+20261211-x86_64-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-x86_64-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "sha256": "53d498abc8979974dfe099871187c3306a11adb4424b9adfea81836e8512e664"
+          "name": "cpython-3.13.18+20261215-x86_64-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-x86_64-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "sha256": "0a09995fab20d72da11137f5512749073e7dc8f4a8d25dca827c6f7c90645de7"
         },
         {
-          "name": "cpython-3.13.18+20261211-x86_64-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-x86_64-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "c718504d795e0f23115ae15f98af3c8867e7b326c392e7818d9c86a18bd923e2"
+          "name": "cpython-3.13.18+20261215-x86_64-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-x86_64-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "f7290615c5abda1ee1f8a17867354bbc81d9cf4db021d02b3e7c600f88529c3a"
         },
         {
-          "name": "cpython-3.13.18+20261211-x86_64_v2-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-x86_64_v2-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "94890f204cf5fe656ff11a512c4b417ab8fbc7fbdb3c69321f4a7c07e2acdcf2"
+          "name": "cpython-3.13.18+20261215-x86_64_v2-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-x86_64_v2-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "a46747b96aade64d48665df675f8e0be11a231101457753334ff20af54eb5d17"
         },
         {
-          "name": "cpython-3.13.18+20261211-x86_64_v2-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-x86_64_v2-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "6ac1eaa4240513fe9059ad2d7ba8bec58825284a967c9a77741258ddefff3ac6"
+          "name": "cpython-3.13.18+20261215-x86_64_v2-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-x86_64_v2-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "d6feba0900d00b97b65770aaa7da8824db9ea8a6e2369cd6d819aaddfc5cf865"
         },
         {
-          "name": "cpython-3.13.18+20261211-x86_64_v2-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-x86_64_v2-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "sha256": "f28a868c0bf56425c7afd4bf091880293bed487c22f788fc1968194f544ad507"
+          "name": "cpython-3.13.18+20261215-x86_64_v2-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-x86_64_v2-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "sha256": "b95ebc78c35396c089c004c307073b2ecf2f456c71b930ea1ad597a88c221fc3"
         },
         {
-          "name": "cpython-3.13.18+20261211-x86_64_v2-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-x86_64_v2-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "38ace7e3da93e8618da8134bbc7688182c97ab2b7be5e83329906f6a4c6c014f"
+          "name": "cpython-3.13.18+20261215-x86_64_v2-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-x86_64_v2-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "5866333710ba62aa2e1a3c58e9991e597ad69d66dabc8427e3c0edc24cb5da80"
         },
         {
-          "name": "cpython-3.13.18+20261211-x86_64_v3-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-x86_64_v3-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "7f89fc0153c008b246d226465e7e8c9f53c1d3a621aee459105da04c00675e87"
+          "name": "cpython-3.13.18+20261215-x86_64_v3-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-x86_64_v3-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "f4f924fdaa2e17697cd5c2d057a4128bc2ec7bb6195f47696a1cbdad239bdecd"
         },
         {
-          "name": "cpython-3.13.18+20261211-x86_64_v3-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-x86_64_v3-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "f60233a791a6c3f733d73aa4645f957d9af1f6c2eb9b80a4c24283d7ed9396c1"
+          "name": "cpython-3.13.18+20261215-x86_64_v3-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-x86_64_v3-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "53b1fd7d0163661b18ae731da1b96ac3a8ea680ed4150cff4e58f22fdc4083fd"
         },
         {
-          "name": "cpython-3.13.18+20261211-x86_64_v3-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-x86_64_v3-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "sha256": "ff7942e6d156d229b1ffa0482903d1fdd6b29080715173cf4b1449ec96bcf696"
+          "name": "cpython-3.13.18+20261215-x86_64_v3-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-x86_64_v3-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "sha256": "f8c38de025fe7ef4e9fe56efd34714edb120cad8b1d7801d60440908013924ce"
         },
         {
-          "name": "cpython-3.13.18+20261211-x86_64_v3-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-x86_64_v3-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "c6e402a16c4ba31e0585717e8b6adddae25ca6f11611899c1d06db389f98a7e6"
+          "name": "cpython-3.13.18+20261215-x86_64_v3-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-x86_64_v3-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "e68c1f86a516d0210a5eddddca513b082c9100fc092e70bf4920fd2751bf9e8a"
         },
         {
-          "name": "cpython-3.13.18+20261211-x86_64_v4-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-x86_64_v4-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "fb0d68ee0a34700917d6d85aa46baf5a5df8dbed1cd0159a7bde0ce0a05df453"
+          "name": "cpython-3.13.18+20261215-x86_64_v4-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-x86_64_v4-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "0ff0d0c3c7547c11bb41514e0802a23ad75a0ccb5fdb017bcfb25172f364028c"
         },
         {
-          "name": "cpython-3.13.18+20261211-x86_64_v4-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-x86_64_v4-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "a92ceb7acf6a118789e1d2c2a3be0ecbe96a8e60f65911c037258ab7a76e0bd3"
+          "name": "cpython-3.13.18+20261215-x86_64_v4-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-x86_64_v4-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "16c56a42ce7b167d15c942cd90e2781d0b8f2dd417b3ac1fdaaff85363f17fef"
         },
         {
-          "name": "cpython-3.13.18+20261211-x86_64_v4-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-x86_64_v4-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "sha256": "18e80fb823c02b04a68b6f4b3a901dec9cd1b2eb034419b615b7b9dd7803f368"
+          "name": "cpython-3.13.18+20261215-x86_64_v4-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-x86_64_v4-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "sha256": "2516a2ce36b2579902a0f22d9dc79810bf9d06847c598b585c653a8445669e56"
         },
         {
-          "name": "cpython-3.13.18+20261211-x86_64_v4-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-x86_64_v4-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "4cfcf0ba59ba1cae03e2880edcbeb92fe92675fa404b49577c38f271e846233f"
+          "name": "cpython-3.13.18+20261215-x86_64_v4-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-x86_64_v4-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "65a4da04cf4c1c245608e98a1f2cb672c48d34ad4c51cbef008a42be2d1e0282"
         },
         {
-          "name": "cpython-3.14.11+20261211-aarch64-apple-darwin-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-aarch64-apple-darwin-freethreaded-install_only.tar.gz",
-          "sha256": "86bc30d1cf63f4dbb353601649b1cc54805fbcbf6f047d400b0e08c3c0dda474"
+          "name": "cpython-3.14.11+20261215-aarch64-apple-darwin-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-aarch64-apple-darwin-freethreaded-install_only.tar.gz",
+          "sha256": "0b00f9ec68a6da4605af497373d177a2b868ab37f9a2710524ef704b210348b9"
         },
         {
-          "name": "cpython-3.14.11+20261211-aarch64-apple-darwin-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-aarch64-apple-darwin-install_only.tar.gz",
-          "sha256": "a1dc7f402ad6c4939b080bf2d63ba9cd2b1a47d33d21402cec1f97c58a5d89f6"
+          "name": "cpython-3.14.11+20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "sha256": "1484d8e95022ead98930a7adb668a33f318c23e99ac148b416d8b9c31f37fcd9"
         },
         {
-          "name": "cpython-3.14.11+20261211-aarch64-pc-windows-msvc-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-aarch64-pc-windows-msvc-freethreaded-install_only.tar.gz",
-          "sha256": "f90f44ee7f84a1b058c5a8204fef5affdb6bdd20448cf662fa0be2ac37dc222e"
+          "name": "cpython-3.14.11+20261215-aarch64-pc-windows-msvc-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-aarch64-pc-windows-msvc-freethreaded-install_only.tar.gz",
+          "sha256": "9294191b63818c857fd14927f635b26db7665c137f6715b66792a8b8e9cc4212"
         },
         {
-          "name": "cpython-3.14.11+20261211-aarch64-pc-windows-msvc-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-aarch64-pc-windows-msvc-install_only.tar.gz",
-          "sha256": "ca97f606df150dedfc764afa338b9fef856d8e8e7a129c437a11e299f2f26305"
+          "name": "cpython-3.14.11+20261215-aarch64-pc-windows-msvc-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-aarch64-pc-windows-msvc-install_only.tar.gz",
+          "sha256": "8f505d6ca82f9bc283618d0fc59978c6f0f3b3f7251f2e5ac30b6bc039c7b65f"
         },
         {
-          "name": "cpython-3.14.11+20261211-aarch64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-aarch64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "69a2d0b6b6d36860dec2502920e12a6692a5cb4ec893940cd212150baa5ae21b"
+          "name": "cpython-3.14.11+20261215-aarch64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-aarch64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "6b8f075846fa8e3a2f49cce0df6aad57bd5abd2eeded20e4fe6868633847123e"
         },
         {
-          "name": "cpython-3.14.11+20261211-aarch64-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-aarch64-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "5416bb5c6e1cb853ef869b20773c46a42ae5b89c32b3d5290b2b897d908311b1"
+          "name": "cpython-3.14.11+20261215-aarch64-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-aarch64-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "5426f31ae33f3ace9fed4fea4a381ba8d2592792778933de9e44ca20e2a1805c"
         },
         {
-          "name": "cpython-3.14.11+20261211-aarch64-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-aarch64-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "sha256": "e6497bb14d2b6856e3c2961a8a349de5d52e362c4044645d750ba72fdbfa8b5c"
+          "name": "cpython-3.14.11+20261215-aarch64-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-aarch64-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "sha256": "6b6fe867271b53a1df0be5d611a9762a37af1db9bb7342a1b7fc23abbc0c688f"
         },
         {
-          "name": "cpython-3.14.11+20261211-aarch64-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-aarch64-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "fb1d45cfb5511abfe62ba2ea3f9888bb35950d2b6bee9f257630b6282fa0ca73"
+          "name": "cpython-3.14.11+20261215-aarch64-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-aarch64-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "ed48a504a0c4ae1b21494241477c3986744f1260912239980108dba33a84c43b"
         },
         {
-          "name": "cpython-3.14.11+20261211-armv7-unknown-linux-gnueabi-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-armv7-unknown-linux-gnueabi-freethreaded-install_only.tar.gz",
-          "sha256": "351f6525f31ec59bfc5d0defe9cc5c20369ad290dba8e056f5b77d16e210e7e6"
+          "name": "cpython-3.14.11+20261215-armv7-unknown-linux-gnueabi-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-armv7-unknown-linux-gnueabi-freethreaded-install_only.tar.gz",
+          "sha256": "7d971d614b611a1d39a83b4752e7b8767bb3ae37ab5a6d254d10d103468ba313"
         },
         {
-          "name": "cpython-3.14.11+20261211-armv7-unknown-linux-gnueabi-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-armv7-unknown-linux-gnueabi-install_only.tar.gz",
-          "sha256": "ebcf278e8d8672f23653e0ac129c6dd73dec703da308724e586a4c949a04eda0"
+          "name": "cpython-3.14.11+20261215-armv7-unknown-linux-gnueabi-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-armv7-unknown-linux-gnueabi-install_only.tar.gz",
+          "sha256": "b5429bca93adff4ce5e967a4a9438102f78fbc05fb6134c29b05ab1ced3454af"
         },
         {
-          "name": "cpython-3.14.11+20261211-armv7-unknown-linux-gnueabihf-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-armv7-unknown-linux-gnueabihf-freethreaded-install_only.tar.gz",
-          "sha256": "d1255ce4ee37135642fbeb25a128a391994eb48f14b70b1461f12aecd9e0555f"
+          "name": "cpython-3.14.11+20261215-armv7-unknown-linux-gnueabihf-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-armv7-unknown-linux-gnueabihf-freethreaded-install_only.tar.gz",
+          "sha256": "be551a938ba9a55d3de049082a335b4912da2e7bca843caf760136e3e44cb4c0"
         },
         {
-          "name": "cpython-3.14.11+20261211-armv7-unknown-linux-gnueabihf-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-armv7-unknown-linux-gnueabihf-install_only.tar.gz",
-          "sha256": "9b037a41061ad7f6f006392d5fe2d9d27237bb561e6f2ae601958bc256fd1454"
+          "name": "cpython-3.14.11+20261215-armv7-unknown-linux-gnueabihf-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-armv7-unknown-linux-gnueabihf-install_only.tar.gz",
+          "sha256": "5ee069f9fa250ce04900e7ab365b6ab23501adbfa826a2d2b44e60b1ceef1589"
         },
         {
-          "name": "cpython-3.14.11+20261211-i686-pc-windows-msvc-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-i686-pc-windows-msvc-freethreaded-install_only.tar.gz",
-          "sha256": "1535d87d1eb8307dd5a8e175e07662e5d6437295765f953b7bffa69697da7252"
+          "name": "cpython-3.14.11+20261215-i686-pc-windows-msvc-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-i686-pc-windows-msvc-freethreaded-install_only.tar.gz",
+          "sha256": "a5a59231dd8b4df868ccc47709a6e1a50c660ee107323a9c51bd20bc5f80d71f"
         },
         {
-          "name": "cpython-3.14.11+20261211-i686-pc-windows-msvc-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-i686-pc-windows-msvc-install_only.tar.gz",
-          "sha256": "500e801d19f77f359bc494d350ea5d4905b6f628cbd06773fe353b910e0f4bd7"
+          "name": "cpython-3.14.11+20261215-i686-pc-windows-msvc-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-i686-pc-windows-msvc-install_only.tar.gz",
+          "sha256": "be6dd5c059b1376d5d11309f8fc10d4f3459f252056e23b5750dd103e4bc2752"
         },
         {
-          "name": "cpython-3.14.11+20261211-ppc64le-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-ppc64le-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "2d3ffc45d5eaf800b1a795b42255b32242d1d98f0736c98b7e52aece066dd5a4"
+          "name": "cpython-3.14.11+20261215-ppc64le-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-ppc64le-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "5a4ac934086f8bc60741fe4ff745368e326fa332e1fefe60fb8671285da9851c"
         },
         {
-          "name": "cpython-3.14.11+20261211-ppc64le-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-ppc64le-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "94ff522d4b429a2734fe95d6f553ef336fdbc70ae15c92862a4438b8808d7ca1"
+          "name": "cpython-3.14.11+20261215-ppc64le-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-ppc64le-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "db63c956a748bf5e4b99df687dcaae7f513c3eb868a619591be17804ef517402"
         },
         {
-          "name": "cpython-3.14.11+20261211-riscv64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-riscv64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "4806cabfefdddabca1d6ce8e84136c55728ec2f7911e0c59881a45a67c4ee8fa"
+          "name": "cpython-3.14.11+20261215-riscv64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-riscv64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "8e813eef7e9733c4506abd3a1bb714d364b40289caa5203f5b666a9d0cec099c"
         },
         {
-          "name": "cpython-3.14.11+20261211-riscv64-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-riscv64-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "066fa29a3df185948450bde13da10aef4820cb86e63aa29ad154eb4d1aa2aecd"
+          "name": "cpython-3.14.11+20261215-riscv64-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-riscv64-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "32c6411491c01d565d2b8cbd55b03efa559d7189e1f665288eede87bc4e1f6f2"
         },
         {
-          "name": "cpython-3.14.11+20261211-s390x-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-s390x-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "d54db0fdc42a5e28f11d5dbac2638fbafc8a0014a87f8fe6dc0a2e5a3826dbc7"
+          "name": "cpython-3.14.11+20261215-s390x-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-s390x-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "09b74f18bccdd12c3d05158f30cd8ea5ed09e734b4161199bf3d57e286f1d164"
         },
         {
-          "name": "cpython-3.14.11+20261211-s390x-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-s390x-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "803d017f5445772336b7aecc5609917936e87d3ad41280e8e38d6ed947f97fcc"
+          "name": "cpython-3.14.11+20261215-s390x-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-s390x-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "a5dc947d873726bdc25c52bddda434574be1ec6995a0209a8af299f916c16a5c"
         },
         {
-          "name": "cpython-3.14.11+20261211-x86_64-apple-darwin-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-x86_64-apple-darwin-freethreaded-install_only.tar.gz",
-          "sha256": "b2df48fb1c848b2c0d0927529496360a58e3dcd9a41bb267ca1e73a404d1b4c9"
+          "name": "cpython-3.14.11+20261215-x86_64-apple-darwin-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64-apple-darwin-freethreaded-install_only.tar.gz",
+          "sha256": "79e266356bc2823f569a38766489d4d34d13f9bda1e754d99df914412425a863"
         },
         {
-          "name": "cpython-3.14.11+20261211-x86_64-apple-darwin-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-x86_64-apple-darwin-install_only.tar.gz",
-          "sha256": "067abf4b71995b7f00f86039caffad7e6cdf7589ab30d70a08aecde139b218bd"
+          "name": "cpython-3.14.11+20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "sha256": "addf05290dabf0e21a07d7e623529e5beda6df65d1e7b8d3118a04e5862be4c4"
         },
         {
-          "name": "cpython-3.14.11+20261211-x86_64-pc-windows-msvc-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-x86_64-pc-windows-msvc-freethreaded-install_only.tar.gz",
-          "sha256": "d0715c9d6a6ed9e01e6f37c20cc45afd9eedf5057d2831bad57f9c6ed4b9c258"
+          "name": "cpython-3.14.11+20261215-x86_64-pc-windows-msvc-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64-pc-windows-msvc-freethreaded-install_only.tar.gz",
+          "sha256": "814a370b6586bfe2c4da9c9ce9f6d085121889079891692100ada18773a5c4c4"
         },
         {
-          "name": "cpython-3.14.11+20261211-x86_64-pc-windows-msvc-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-x86_64-pc-windows-msvc-install_only.tar.gz",
-          "sha256": "521fdd74ef79bf764ac0c58ab1873bfb1953b9605e6c4f6f4253122970876dfa"
+          "name": "cpython-3.14.11+20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "sha256": "39653187e85c3a2adb2367e20129da5f8a643625ff2d4b39296d865d9ce088e9"
         },
         {
-          "name": "cpython-3.14.11+20261211-x86_64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-x86_64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "648fb3daf37b78c8bf6966b217af78cd6d0b1368024daf3bedfbb34363968a67"
+          "name": "cpython-3.14.11+20261215-x86_64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "791b4de41848a45550bc4d1456e94070d45294be64ac956bd79835ea81d009e9"
         },
         {
-          "name": "cpython-3.14.11+20261211-x86_64-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-x86_64-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "f6950575f0de7fd0ef59a93842fbaa104d1261b72c5264e03ca36bd5ffb08b09"
+          "name": "cpython-3.14.11+20261215-x86_64-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "a4077fcbc4043af06bde0e6739bacc660dcbacb52d39d0f69287031f6113d018"
         },
         {
-          "name": "cpython-3.14.11+20261211-x86_64-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-x86_64-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "sha256": "0d18b5aa08612729405cd0d024a6009028f1626741f00d13a39ab153d3511779"
+          "name": "cpython-3.14.11+20261215-x86_64-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "sha256": "5869aaeafff1a718fb79e4c6d987e737248fcdf13a1a11b1e726a44f19e94841"
         },
         {
-          "name": "cpython-3.14.11+20261211-x86_64-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-x86_64-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "b9716cedd3f4ccd8c27267a9d4942dfa16286e088ec9424d6fb896c64fb304a7"
+          "name": "cpython-3.14.11+20261215-x86_64-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "cc90615e281b504769bb75513f70ef9be199a5bfe66abd21300475c7ddf255f5"
         },
         {
-          "name": "cpython-3.14.11+20261211-x86_64_v2-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-x86_64_v2-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "2fab5be58856ff0f579b363c2c817b0b40aecc3fa1525479773694f9f8f9d59e"
+          "name": "cpython-3.14.11+20261215-x86_64_v2-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64_v2-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "aea92719b7e85b5755210cfbf8739c2bcfaf3d2c7d78664d5202d3f565eaa5d4"
         },
         {
-          "name": "cpython-3.14.11+20261211-x86_64_v2-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-x86_64_v2-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "0481abd0b48653f867abb580055955d8abca041da3cfa47544fbf3084ee92c82"
+          "name": "cpython-3.14.11+20261215-x86_64_v2-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64_v2-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "83b8a73399248b7e40f3aba173952361084536b664a6efe4e672d68c5190cdbb"
         },
         {
-          "name": "cpython-3.14.11+20261211-x86_64_v2-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-x86_64_v2-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "sha256": "7a3accf5219e855b471e3eea5a921ddf8f706851a8aa3ac1acd5b69ccddd014b"
+          "name": "cpython-3.14.11+20261215-x86_64_v2-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64_v2-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "sha256": "7e0891bfa2d19f230296d2712785f579b9bd088f7717cda84ff63acdf5fd74af"
         },
         {
-          "name": "cpython-3.14.11+20261211-x86_64_v2-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-x86_64_v2-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "af2ef18a8b3f37c5aa0dec27a33772d5689f7c579204cb2691c7755a8068009f"
+          "name": "cpython-3.14.11+20261215-x86_64_v2-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64_v2-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "84411f555490517b653968d6d52d8a9d8ffe16045435c4c746c4175fb6b6186a"
         },
         {
-          "name": "cpython-3.14.11+20261211-x86_64_v3-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-x86_64_v3-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "e1d8c86501eea3db317227d252951f4a8ba719e600c7ff02e8ae6e1a48218434"
+          "name": "cpython-3.14.11+20261215-x86_64_v3-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64_v3-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "209ad257efea76db91198cb39adb1875610993eee1ed67e4fece05067086782d"
         },
         {
-          "name": "cpython-3.14.11+20261211-x86_64_v3-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-x86_64_v3-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "82866380d632de956c6397405660b761216f24a3b42cc5c7add7b0d20c95562d"
+          "name": "cpython-3.14.11+20261215-x86_64_v3-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64_v3-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "0ecf517c2f34ea45d1c6dd0d06d44316bc3cef0e4823a88826c08bfbc0d358bf"
         },
         {
-          "name": "cpython-3.14.11+20261211-x86_64_v3-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-x86_64_v3-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "sha256": "f571dcf888d4b1d79ca3e6b6d0bcefb80fa30fc826f02049d655b953f7959645"
+          "name": "cpython-3.14.11+20261215-x86_64_v3-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64_v3-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "sha256": "56831d3757d22e252ab264a63620f607d6e447686851476dc2544b89c372fd4b"
         },
         {
-          "name": "cpython-3.14.11+20261211-x86_64_v3-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-x86_64_v3-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "36c4071353cc765451e2d65da3ac01b7ce1a10446b9c97dc533300f45a1dbbfe"
+          "name": "cpython-3.14.11+20261215-x86_64_v3-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64_v3-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "074cbf24ce3fea2356a8771525427546fab7145939cc0776d946bae3dcea25e7"
         },
         {
-          "name": "cpython-3.14.11+20261211-x86_64_v4-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-x86_64_v4-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "d85a9c0b3f9d2de0b000c59d8089f503c4982f3afee15f810bc0a9f2d5c9c9fb"
+          "name": "cpython-3.14.11+20261215-x86_64_v4-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64_v4-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "35b31d417d1bfdeed3dcb79948164ec94daaffbb2002ec2987183b9c65ceae49"
         },
         {
-          "name": "cpython-3.14.11+20261211-x86_64_v4-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-x86_64_v4-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "f66800b0fa13a594ac9f27aca15429d7ae0db431b3bf0896d0fa4fbb2473bac1"
+          "name": "cpython-3.14.11+20261215-x86_64_v4-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64_v4-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "3340662530bab11ff695f02fbcf1848547847cc7653b10be44ce1250df37990b"
         },
         {
-          "name": "cpython-3.14.11+20261211-x86_64_v4-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-x86_64_v4-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "sha256": "ca25856fa920288f93f07c97c61ace325533783c510124b6924e49b9358cfb5b"
+          "name": "cpython-3.14.11+20261215-x86_64_v4-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64_v4-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "sha256": "558c7e867f8f66a5ac6050bd78ae59666163ed5b3ebdb1ff2bb4f03910df2fa1"
         },
         {
-          "name": "cpython-3.14.11+20261211-x86_64_v4-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-x86_64_v4-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "682dd70c76f64a45ae6a4befb2ada7a5d37976b4a3d38dcadafdbfd65cd117bb"
+          "name": "cpython-3.14.11+20261215-x86_64_v4-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64_v4-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "515b33b18e8c58e69ead7901f7dc69172f75ba755b0d0c2034ca4d244e589b46"
         },
         {
-          "name": "cpython-3.15.3+20261211-aarch64-apple-darwin-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-aarch64-apple-darwin-freethreaded-install_only.tar.gz",
-          "sha256": "d001d7a4879e0f022d101507130b3aeed4ef580ac80fd204846f51814c63f6a2"
+          "name": "cpython-3.15.3+20261215-aarch64-apple-darwin-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-aarch64-apple-darwin-freethreaded-install_only.tar.gz",
+          "sha256": "c53d4faffc9779abb72dacad68643549e485eddf1c008829b6760749a6e06724"
         },
         {
-          "name": "cpython-3.15.3+20261211-aarch64-apple-darwin-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-aarch64-apple-darwin-install_only.tar.gz",
-          "sha256": "6481800a99099ac2ec9fb995eb5ac4e44fd978d810219dfcce38a44e1cf20927"
+          "name": "cpython-3.15.3+20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "sha256": "9c1903c3ab5bfc0af38a946b434b03e85c5a531f4ca1d13271f599e606a52536"
         },
         {
-          "name": "cpython-3.15.3+20261211-aarch64-pc-windows-msvc-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-aarch64-pc-windows-msvc-freethreaded-install_only.tar.gz",
-          "sha256": "cbe92ba354e217d33c6bccfe0520d63823da6fa53fddef7ee279875f54cdc83c"
+          "name": "cpython-3.15.3+20261215-aarch64-pc-windows-msvc-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-aarch64-pc-windows-msvc-freethreaded-install_only.tar.gz",
+          "sha256": "34092d85108533adf09b428f378edab04f78fb4d59c8925f87846080e8ed4681"
         },
         {
-          "name": "cpython-3.15.3+20261211-aarch64-pc-windows-msvc-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-aarch64-pc-windows-msvc-install_only.tar.gz",
-          "sha256": "7f85009dc27c2520152cfbf876c476b56f8d0bce34700cbe05863d451b968ff9"
+          "name": "cpython-3.15.3+20261215-aarch64-pc-windows-msvc-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-aarch64-pc-windows-msvc-install_only.tar.gz",
+          "sha256": "24d3be2f2ca08f6e05ff33de6dcd51a6123d3fa7ec40daa4a388046b52670bf2"
         },
         {
-          "name": "cpython-3.15.3+20261211-aarch64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-aarch64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "f1aef3304ab89e27fbd6064b06e3bf5306170729f8812d89e9dbe76a2141c9fb"
+          "name": "cpython-3.15.3+20261215-aarch64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-aarch64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "afd0a0a2aa525db2912327848ca9080a00277c625dfc6cd64912de5aa5e572a0"
         },
         {
-          "name": "cpython-3.15.3+20261211-aarch64-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-aarch64-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "786cb313810cb278545221609c69a71f199291d39e3ffa34101d6d739fb9ac31"
+          "name": "cpython-3.15.3+20261215-aarch64-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-aarch64-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "0d8b85bd41118a9fcb280fd246473671ed0ff97549cdc01908709ccb2f00ba6b"
         },
         {
-          "name": "cpython-3.15.3+20261211-aarch64-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-aarch64-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "sha256": "4c61e18e8a7ed38211362e7e1fddf151afe574e137f1c4db7d28a50ed6d92881"
+          "name": "cpython-3.15.3+20261215-aarch64-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-aarch64-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "sha256": "5004ee6747f78e07e3bcebad0418ef24d17e91a63898236e7fdb3ad00831cf1f"
         },
         {
-          "name": "cpython-3.15.3+20261211-aarch64-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-aarch64-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "5217309a77ec823854498a7946547d7c0a056d997af908c0ce17a72c8572e8ff"
+          "name": "cpython-3.15.3+20261215-aarch64-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-aarch64-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "725dc1da3160975b7d13028e99ae633a12b4baa117244182c023fef8606e0880"
         },
         {
-          "name": "cpython-3.15.3+20261211-armv7-unknown-linux-gnueabi-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-armv7-unknown-linux-gnueabi-freethreaded-install_only.tar.gz",
-          "sha256": "55a8895ade5da3dcf3b949a16e4925d53d2c53dd930448e064b05096aed0cf49"
+          "name": "cpython-3.15.3+20261215-armv7-unknown-linux-gnueabi-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-armv7-unknown-linux-gnueabi-freethreaded-install_only.tar.gz",
+          "sha256": "03a564f4c3e67cacbe2a5f8c1e00b0c3f5cdf8a1e49408095a25f31df9ae0dac"
         },
         {
-          "name": "cpython-3.15.3+20261211-armv7-unknown-linux-gnueabi-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-armv7-unknown-linux-gnueabi-install_only.tar.gz",
-          "sha256": "c601eded1f0ac9d6c2bb660aefaa8e5d1941c590e9f376db26bfcce7b68809f3"
+          "name": "cpython-3.15.3+20261215-armv7-unknown-linux-gnueabi-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-armv7-unknown-linux-gnueabi-install_only.tar.gz",
+          "sha256": "743ea4f7fb87b3f6a723b705a2a26b84e5848db3089e64f69739eb71093e3b97"
         },
         {
-          "name": "cpython-3.15.3+20261211-armv7-unknown-linux-gnueabihf-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-armv7-unknown-linux-gnueabihf-freethreaded-install_only.tar.gz",
-          "sha256": "5d462b5fb5d031ec98cdc6ee89df662ebac1b9859cc44429eece2cf48f8bd85b"
+          "name": "cpython-3.15.3+20261215-armv7-unknown-linux-gnueabihf-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-armv7-unknown-linux-gnueabihf-freethreaded-install_only.tar.gz",
+          "sha256": "a8c0a79ef073bc45fe086f48c7113bfceba2e54295ecad178417ad06124afbfd"
         },
         {
-          "name": "cpython-3.15.3+20261211-armv7-unknown-linux-gnueabihf-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-armv7-unknown-linux-gnueabihf-install_only.tar.gz",
-          "sha256": "6064eb0702f9940f23865e10460660c9c60b4eb68fe874c39d9eb27eef623071"
+          "name": "cpython-3.15.3+20261215-armv7-unknown-linux-gnueabihf-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-armv7-unknown-linux-gnueabihf-install_only.tar.gz",
+          "sha256": "59b8f2ae37a6a709da3ae870a40fa1ef1d0d29d95a7e396b926718e4260e4bbd"
         },
         {
-          "name": "cpython-3.15.3+20261211-i686-pc-windows-msvc-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-i686-pc-windows-msvc-freethreaded-install_only.tar.gz",
-          "sha256": "42b09929c4af58c26d15d9a572192246c0b667d2f18c9effc9b375564a17a86e"
+          "name": "cpython-3.15.3+20261215-i686-pc-windows-msvc-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-i686-pc-windows-msvc-freethreaded-install_only.tar.gz",
+          "sha256": "fe04db0697eccb169baf5cee98e3c52c5e4d7c75aebbebd673343b258a13f954"
         },
         {
-          "name": "cpython-3.15.3+20261211-i686-pc-windows-msvc-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-i686-pc-windows-msvc-install_only.tar.gz",
-          "sha256": "ff8fb24a1ceb6a59e0068e2ab094908c7c38ce90510aca02d4d8a334115f4b46"
+          "name": "cpython-3.15.3+20261215-i686-pc-windows-msvc-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-i686-pc-windows-msvc-install_only.tar.gz",
+          "sha256": "4a7ed8d505b3206b5c522571911d3671fe3a0b7cba6f4030ddcaf52b419f6d64"
         },
         {
-          "name": "cpython-3.15.3+20261211-ppc64le-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-ppc64le-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "bcdc8ce06714b769f183273019421d4fcec700d87017b172eca866026ff02408"
+          "name": "cpython-3.15.3+20261215-ppc64le-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-ppc64le-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "6a489c313b4bc2da23162a397bf7d9a429fb1bf0f9e6aeb5552181407b1d4ffb"
         },
         {
-          "name": "cpython-3.15.3+20261211-ppc64le-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-ppc64le-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "620343f3392573ebefefc98465d21236b92bae9e067f55822ae74059d598e538"
+          "name": "cpython-3.15.3+20261215-ppc64le-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-ppc64le-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "39b38baf06fdb425fc0bdf2d1064186628af19cf167c51cc3ff377a18b71ccaf"
         },
         {
-          "name": "cpython-3.15.3+20261211-riscv64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-riscv64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "770d5023b65d09fa13ceba8028f468f733266b7a3f6737f839c9e66e5fc87b08"
+          "name": "cpython-3.15.3+20261215-riscv64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-riscv64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "ba7d4870ba48f34aaa9ce3befae137117a02b71b3b2cf62f08c961835bdcbd24"
         },
         {
-          "name": "cpython-3.15.3+20261211-riscv64-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-riscv64-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "dc419954d28fdf3ba4d0c6dd235ac7aae3146b8724b14ca4f168ce79ca1c432a"
+          "name": "cpython-3.15.3+20261215-riscv64-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-riscv64-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "0b2baeb0fbce7d37570b5c1620f0b9b6a8e54ffbe2591c91668ed3d29ac2a4d4"
         },
         {
-          "name": "cpython-3.15.3+20261211-s390x-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-s390x-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "d190e9b351c63a10956698cc818e0d9a68585d18251fb4c50e072b11751b631c"
+          "name": "cpython-3.15.3+20261215-s390x-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-s390x-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "bc7d107060581cbde08256d328dacb4f53cd9e0e08fba62d8d23008c217df585"
         },
         {
-          "name": "cpython-3.15.3+20261211-s390x-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-s390x-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "d78e0e3a875c04d7ad4b7f30f12bf94492f23c945d43db0752127890388885c0"
+          "name": "cpython-3.15.3+20261215-s390x-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-s390x-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "19f6387b7c46d59e03c9df3d94c1984fd87d59cd0a967011aad3a7653af5b0e7"
         },
         {
-          "name": "cpython-3.15.3+20261211-x86_64-apple-darwin-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-x86_64-apple-darwin-freethreaded-install_only.tar.gz",
-          "sha256": "e7115120a2b3922f17fd0703f9f75fc6f0b4dc861a4d663654bd7e2cea42b423"
+          "name": "cpython-3.15.3+20261215-x86_64-apple-darwin-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64-apple-darwin-freethreaded-install_only.tar.gz",
+          "sha256": "56d78564574048997a4f2b41a60a8861dd579985adc2d562e479a36b03a9a53e"
         },
         {
-          "name": "cpython-3.15.3+20261211-x86_64-apple-darwin-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-x86_64-apple-darwin-install_only.tar.gz",
-          "sha256": "8605476470d3fedd34330aa4f4180aed2a4202357148b50feb7827382e574c1f"
+          "name": "cpython-3.15.3+20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "sha256": "dac94977ad1c1cbf87f2fea190eae3bc088bc5bafb424db33914640a887304e9"
         },
         {
-          "name": "cpython-3.15.3+20261211-x86_64-pc-windows-msvc-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-x86_64-pc-windows-msvc-freethreaded-install_only.tar.gz",
-          "sha256": "8f187c506de9ccdabf789cfacc5c8ddfe1b2fc26b5aec79a4ec0e2d69fb693b8"
+          "name": "cpython-3.15.3+20261215-x86_64-pc-windows-msvc-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64-pc-windows-msvc-freethreaded-install_only.tar.gz",
+          "sha256": "a4a26eb25ab14b9f419c72ef6fe8dff479aadd323dc9a6e94e8cfc9bfad70c4d"
         },
         {
-          "name": "cpython-3.15.3+20261211-x86_64-pc-windows-msvc-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-x86_64-pc-windows-msvc-install_only.tar.gz",
-          "sha256": "4566af6eac19d795c01edaec471969b99bf765ea7a25c15927c859ea62d9ee04"
+          "name": "cpython-3.15.3+20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "sha256": "99a8b2506ed3cf898e92b8eb1105dde2e86e22a22e107206c316edbe5082fa68"
         },
         {
-          "name": "cpython-3.15.3+20261211-x86_64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-x86_64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "725a4c8b47581474ac16815c95ecabc753ba6a532654d1f33f216d84541b2667"
+          "name": "cpython-3.15.3+20261215-x86_64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "5dc714ede24a3be5bd341d3bbc1f67824cd98b1fa994fea0b688dfbb0849615a"
         },
         {
-          "name": "cpython-3.15.3+20261211-x86_64-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-x86_64-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "26f40486b03841eb86fe056e5e8d264b6f54d9ce7f6159dd50f81e37b5a7684d"
+          "name": "cpython-3.15.3+20261215-x86_64-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "77d546b24ce1aa47a12680ce41ed6daab65f55777fe56de6592a1bab71dbe49f"
         },
         {
-          "name": "cpython-3.15.3+20261211-x86_64-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-x86_64-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "sha256": "58a194b1cae4b99d6ab1dd0c943e1cc3ba76aba4fb691dae26b195469b85657c"
+          "name": "cpython-3.15.3+20261215-x86_64-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "sha256": "1d9372a4b86b708665029056f05c06da9b18b4e45f775dcbc345ec104b6d0fb7"
         },
         {
-          "name": "cpython-3.15.3+20261211-x86_64-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-x86_64-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "7b94880054f0782e43cfa894706abc096d52657900e958c58687dd5539c4ce1d"
+          "name": "cpython-3.15.3+20261215-x86_64-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "8225857cc3c649972ba323e5afc995c08f2ba3484c227ba7e809e785d541e81a"
         },
         {
-          "name": "cpython-3.15.3+20261211-x86_64_v2-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-x86_64_v2-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "39320673f25716af630042c38b82ecb18263d5dfb60972bc8e4dfa4e40e7227c"
+          "name": "cpython-3.15.3+20261215-x86_64_v2-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64_v2-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "e507a1541df70c473740af7c88dd31ec9929a25ead667ba8e1fab19f0c274642"
         },
         {
-          "name": "cpython-3.15.3+20261211-x86_64_v2-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-x86_64_v2-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "177530142eaff28043109e52510f16b6fb577a0c1b52614ea88c1a58fcd2a8b4"
+          "name": "cpython-3.15.3+20261215-x86_64_v2-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64_v2-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "1875c81f01951a41957300420513a3d41cd66e7b008a6ba91bdb30ec4cef3f30"
         },
         {
-          "name": "cpython-3.15.3+20261211-x86_64_v2-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-x86_64_v2-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "sha256": "beaf72710ac1d8f2999078e75615c1973b8d60c8b6457e0de894e96972c45030"
+          "name": "cpython-3.15.3+20261215-x86_64_v2-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64_v2-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "sha256": "e978b624cd30ea6bcce1306d8ff0d1df8837fd477002c44a414d382e33a08e85"
         },
         {
-          "name": "cpython-3.15.3+20261211-x86_64_v2-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-x86_64_v2-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "759d5e37a9abe9f94adadcc41ea755098a237dc3769db05014d2af5256b677fa"
+          "name": "cpython-3.15.3+20261215-x86_64_v2-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64_v2-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "33c9a94832f0c18eabc6cf38a0291a2a992ffa870e5bee6d39bd8e12c45ccb48"
         },
         {
-          "name": "cpython-3.15.3+20261211-x86_64_v3-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-x86_64_v3-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "bee9090c60f36b94d3616628c7a71c52dab738ebbd399353cad48de8c6342c19"
+          "name": "cpython-3.15.3+20261215-x86_64_v3-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64_v3-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "8307d014a9f57324244e00a5e1dbd78ce3c888b627564c49ddd57429d22384d5"
         },
         {
-          "name": "cpython-3.15.3+20261211-x86_64_v3-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-x86_64_v3-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "6fc2e431c76f0b39bf99204bd8fe0c4ab582f24a535579fccc3b7d5ee148b4cf"
+          "name": "cpython-3.15.3+20261215-x86_64_v3-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64_v3-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "d4e2f1e768b41dc5dcf4cd58ffbb06b6a6d371cf3d2a825b52145eab26d76991"
         },
         {
-          "name": "cpython-3.15.3+20261211-x86_64_v3-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-x86_64_v3-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "sha256": "27c3defebcda870129d557479bf4b072b0244822d79fbc789ba04a905b0f9da5"
+          "name": "cpython-3.15.3+20261215-x86_64_v3-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64_v3-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "sha256": "06f8750d150ace818ad7634f21dfb4bcee545cfcbe35016759fcbd35096d4830"
         },
         {
-          "name": "cpython-3.15.3+20261211-x86_64_v3-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-x86_64_v3-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "f8ec6d39192d3ea5320117699bfb09abc1cbc291cddc2baa39c6452ec2288137"
+          "name": "cpython-3.15.3+20261215-x86_64_v3-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64_v3-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "6d7a6ecc46f36b0dc039a13dcf2b50ac071d76eb23b0c0f28dd434f1451b055e"
         },
         {
-          "name": "cpython-3.15.3+20261211-x86_64_v4-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-x86_64_v4-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "d31e8723cbd5e9b8cbf702fc23dc5cff0fc4539284a726404bb7573c1fbc916e"
+          "name": "cpython-3.15.3+20261215-x86_64_v4-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64_v4-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "3beba7d56cd280a8ca3d6e7a3c07b2a43e9d09d87819b50217c066cd0aa42371"
         },
         {
-          "name": "cpython-3.15.3+20261211-x86_64_v4-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-x86_64_v4-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "644c3f2dbc5e6e84c80f2f7dda9648fd2993ce913b2cd6d182fdba89e8952173"
+          "name": "cpython-3.15.3+20261215-x86_64_v4-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64_v4-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "c0b11a5c586982843d90787c4d9fa14cfabd44c0b0c869870531e798f1ac2ed8"
         },
         {
-          "name": "cpython-3.15.3+20261211-x86_64_v4-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-x86_64_v4-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "sha256": "a0dfe14967343930849c805e27de7312f1749ad46cbc32fef2eed9a5fcc21803"
+          "name": "cpython-3.15.3+20261215-x86_64_v4-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64_v4-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "sha256": "58a5dc61025bf4e3a0f94e55e1694aaf42081baed92e1c16da818cb3a7c022eb"
         },
         {
-          "name": "cpython-3.15.3+20261211-x86_64_v4-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-x86_64_v4-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "87b76f1123a510fc773b757c25284b9443f5c7a6bc20a21a8ba9471792bad123"
+          "name": "cpython-3.15.3+20261215-x86_64_v4-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64_v4-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "b0babc2c88272621f1c2a79b9a4ba54d115554eae87182474e6c9c122f6087ac"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-aarch64-apple-darwin-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-aarch64-apple-darwin-freethreaded-install_only.tar.gz",
-          "sha256": "57d75f8dc8c90440143dc8a3e6990047c1527774322d17913b280e8c07a74362"
+          "name": "cpython-3.16.0a3+20261215-aarch64-apple-darwin-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-aarch64-apple-darwin-freethreaded-install_only.tar.gz",
+          "sha256": "0a3722ec674c90fe4555351fdf842ebcb767531eaeb13adf66dc6723ae480142"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-aarch64-apple-darwin-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-aarch64-apple-darwin-install_only.tar.gz",
-          "sha256": "877f0a03ff019ac8a741f1b8e745519238217e78743b768c624ddb6f541784e0"
+          "name": "cpython-3.16.0a3+20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "sha256": "5fa4abb004200ff611fb9c1d7ddc0e2513e9731d7ef6698e80ced83c2dfde307"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-aarch64-pc-windows-msvc-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-aarch64-pc-windows-msvc-freethreaded-install_only.tar.gz",
-          "sha256": "5d561476b6d297811a39a223483f20f1720e3c38461e997d4b9ddeced2075613"
+          "name": "cpython-3.16.0a3+20261215-aarch64-pc-windows-msvc-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-aarch64-pc-windows-msvc-freethreaded-install_only.tar.gz",
+          "sha256": "c366d1cc8e8643262f24c131a334e6947d2928aaa148c739eb6945618f09371e"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-aarch64-pc-windows-msvc-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-aarch64-pc-windows-msvc-install_only.tar.gz",
-          "sha256": "e1fa8a9f1f034a5f572fe4597cc1ca28be786e5dcac2267a5c4be4f5d23bac61"
+          "name": "cpython-3.16.0a3+20261215-aarch64-pc-windows-msvc-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-aarch64-pc-windows-msvc-install_only.tar.gz",
+          "sha256": "d10b16eff1e7a3505bbaa566f76b58d6aad1b92aef7fae391a24d19978565b41"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-aarch64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-aarch64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "5212385ef5b3e1221d599455e8113f051d7fdf323fc0c489f7fdc2e32725e091"
+          "name": "cpython-3.16.0a3+20261215-aarch64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-aarch64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "a380185372b40d83916731f0b1416f472ee1ae1d025c7878c638284d8057d485"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-aarch64-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-aarch64-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "46c719176d545f34c5713fac43e97c19054c808bace7cbdd6cf03b039397f96d"
+          "name": "cpython-3.16.0a3+20261215-aarch64-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-aarch64-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "bc037a6a9bbc648eb3514eb6bc69e9f9cb565b5a6c3a58019e25d69be18d1c8a"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-aarch64-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-aarch64-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "sha256": "92c84da9ed6ce7e1458b021f2e0a9414a6e607fdc590217a5bb4cff0beead1af"
+          "name": "cpython-3.16.0a3+20261215-aarch64-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-aarch64-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "sha256": "af78e785749ac95ca5a2d22a46287aa679a37484b1e7d257d2bbac6323b96dfe"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-aarch64-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-aarch64-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "d85b05c91424feaecba003bd67ab7f93cb976a0b082c1797342c4d7373e7ab62"
+          "name": "cpython-3.16.0a3+20261215-aarch64-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-aarch64-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "d51a99b727b9a9d839c1506a3b762cec6ed12930a847e542066fdea2ac06922f"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-armv7-unknown-linux-gnueabi-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-armv7-unknown-linux-gnueabi-freethreaded-install_only.tar.gz",
-          "sha256": "46aa5816e8fb095deaa5efc5c1b10debc3619fffe6ccdb8d65de7ca22535cd5d"
+          "name": "cpython-3.16.0a3+20261215-armv7-unknown-linux-gnueabi-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-armv7-unknown-linux-gnueabi-freethreaded-install_only.tar.gz",
+          "sha256": "61f5ad870d16c62c181e1e3a7180ac2de6e0f8b84c61b0e03b5e5024c3fa6e89"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-armv7-unknown-linux-gnueabi-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-armv7-unknown-linux-gnueabi-install_only.tar.gz",
-          "sha256": "8292aa06e979c6926fbf86d7cfbf1b0cf16d05a2bee7d17e5f065cb3fc992d43"
+          "name": "cpython-3.16.0a3+20261215-armv7-unknown-linux-gnueabi-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-armv7-unknown-linux-gnueabi-install_only.tar.gz",
+          "sha256": "b8c58367cc5085246f7b1e5b9b5f738cc569def4bcbddabc162c8a7b9f246bfe"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-armv7-unknown-linux-gnueabihf-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-armv7-unknown-linux-gnueabihf-freethreaded-install_only.tar.gz",
-          "sha256": "3f2c583a1341fc3f9bca2d24385e6f12010a9b8da45b4033153c7b059c11a4ee"
+          "name": "cpython-3.16.0a3+20261215-armv7-unknown-linux-gnueabihf-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-armv7-unknown-linux-gnueabihf-freethreaded-install_only.tar.gz",
+          "sha256": "99156bf3018e82041ed1cdff9f262bdafd63efcc765e1181c9c506c930f2907c"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-armv7-unknown-linux-gnueabihf-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-armv7-unknown-linux-gnueabihf-install_only.tar.gz",
-          "sha256": "ba198695b7d2386a81a633f4f393e4a05ebbf6606fb220fd892634356a5ef7b0"
+          "name": "cpython-3.16.0a3+20261215-armv7-unknown-linux-gnueabihf-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-armv7-unknown-linux-gnueabihf-install_only.tar.gz",
+          "sha256": "cb869bcd57e1f0cb25df6f2c00a8fb0d71af064fc64bcb91478b8f8dfa9ef183"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-i686-pc-windows-msvc-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-i686-pc-windows-msvc-freethreaded-install_only.tar.gz",
-          "sha256": "0edc4086d4b5428d213484e567a45b2d0883f50ccc8e2fa923c1603d3bb1c009"
+          "name": "cpython-3.16.0a3+20261215-i686-pc-windows-msvc-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-i686-pc-windows-msvc-freethreaded-install_only.tar.gz",
+          "sha256": "4f665eaf29d066c77679e81251775ff030f0e0ee1773745952fd99aaf527c35c"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-i686-pc-windows-msvc-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-i686-pc-windows-msvc-install_only.tar.gz",
-          "sha256": "f3cc037a5592bbb012969da7c1e61fba86e8be9fece65f30f6f8434143c3239b"
+          "name": "cpython-3.16.0a3+20261215-i686-pc-windows-msvc-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-i686-pc-windows-msvc-install_only.tar.gz",
+          "sha256": "124ca36e82f68be227396cbda85eba90ef08869af7dbab8128e213fd335fe14e"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-ppc64le-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-ppc64le-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "dc56901bff0285c98b5302953518fa62615fd0e625afcea92a1fac9ff2f38695"
+          "name": "cpython-3.16.0a3+20261215-ppc64le-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-ppc64le-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "b53233e71dd2f86dc482192e3eab4b0d5653ec46729379a6141e08fd058a11e5"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-ppc64le-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-ppc64le-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "0e13542a00fdd5d6bb1edb16657e33087ada0e00f031f66b3bf974267ed8b0dc"
+          "name": "cpython-3.16.0a3+20261215-ppc64le-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-ppc64le-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "5cba8b7947a5cd6eee8e57446d35301769ebc0083004bb21232707424a9708e6"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-riscv64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-riscv64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "5c9d730f26d0230609ddd228ac5cb8286eb0b166b009e0d516ca2a0569f0df6d"
+          "name": "cpython-3.16.0a3+20261215-riscv64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-riscv64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "8e991971daefdc8e408782ce8675ec137f9a0185f074b41d49b28024323aee94"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-riscv64-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-riscv64-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "b90b17227aa82b8c585c2f6bcc2756db0dffc9262f66d07ae3912809dc899fc8"
+          "name": "cpython-3.16.0a3+20261215-riscv64-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-riscv64-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "c5417b9946bf0aef7b2fc7d2dfa94cd6afcd1595ec418f0c93b2126e34ab7b19"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-s390x-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-s390x-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "d37add7956df1f19e65f7e62e853ac2f04846c16b5d5e46ecccf03bbe5698ae4"
+          "name": "cpython-3.16.0a3+20261215-s390x-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-s390x-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "3f50db95c6a3a1e315576e6d847a9140346c2cc384f098c3b6cb7bbfa9ee948b"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-s390x-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-s390x-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "76e3d5981738df163c8279a8b645a5f8502caa220cac0ff632100b40b88d76d4"
+          "name": "cpython-3.16.0a3+20261215-s390x-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-s390x-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "3690fc57b9d774f5b31ba1edfe53ccb890c0ec5d5df0a4e0da2adddbb31b345f"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-x86_64-apple-darwin-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-x86_64-apple-darwin-freethreaded-install_only.tar.gz",
-          "sha256": "0a1fe87f821492284a438d07dfcd36ec06597840e036e9b8002341fad9bc849e"
+          "name": "cpython-3.16.0a3+20261215-x86_64-apple-darwin-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-x86_64-apple-darwin-freethreaded-install_only.tar.gz",
+          "sha256": "2c5b87109bcf153ed38b81426be0cd31a951082232132baa68c599220dcf37c9"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-x86_64-apple-darwin-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-x86_64-apple-darwin-install_only.tar.gz",
-          "sha256": "f6bc3481f63f3909b078befedd7c28191e633aa8203828ab26252b5b23430a2d"
+          "name": "cpython-3.16.0a3+20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "sha256": "178be8894b9f3610675aacdc766db6a064cb9e35173932151bac785115e5d0a6"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-x86_64-pc-windows-msvc-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-x86_64-pc-windows-msvc-freethreaded-install_only.tar.gz",
-          "sha256": "216bfc19ce56d5b1f611735b7ab269f0f6c8c4fe114d65dc3dedf0b60f3d8382"
+          "name": "cpython-3.16.0a3+20261215-x86_64-pc-windows-msvc-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-x86_64-pc-windows-msvc-freethreaded-install_only.tar.gz",
+          "sha256": "94bd8cacfc60b5461208844a964d5941ec4ce3d2198e1823a1a6aaecb5b42803"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-x86_64-pc-windows-msvc-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-x86_64-pc-windows-msvc-install_only.tar.gz",
-          "sha256": "9fda5abd821432afc9dca850599d6bfe016df44a30438162a8a77431db1f00f8"
+          "name": "cpython-3.16.0a3+20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "sha256": "ed23b22a4d9f4ef307f658fffd7a3b0e6fbb23dab273a724609ee88f679deb05"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-x86_64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-x86_64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "9158d9ffe24cd0553cff91641c3cb90243041072acc445b4686538ae03159530"
+          "name": "cpython-3.16.0a3+20261215-x86_64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-x86_64-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "306ffc3116b28ff30a8088a124459caf70eb239c016e9d789ba03faf1b859efb"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-x86_64-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-x86_64-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "f4e01ea633dbaf837fe55c8b025be61af7be8298dcefd221b1a8948c0cc9c5ea"
+          "name": "cpython-3.16.0a3+20261215-x86_64-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-x86_64-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "8f9f7e9d5f485c5143b2c5fdaa55bda40cc76e9f7102316451c3e1a42b3f3a1b"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-x86_64-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-x86_64-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "sha256": "7195c4bd2e7d7c148ee1be8aed011db304f7f1cca6325c191f14334b3472f37b"
+          "name": "cpython-3.16.0a3+20261215-x86_64-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-x86_64-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "sha256": "3fdc48e4ad508adee866be5f301bacd439cc98ad5941195f628ec384a5e45712"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-x86_64-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-x86_64-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "981b36ec79afd6872f6049f35f29926a282f3417fdc9d551e06fb7e877ece439"
+          "name": "cpython-3.16.0a3+20261215-x86_64-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-x86_64-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "b38bbf1fba6d94b45003150294a16f4c95d93e907c5721d702aaa45a5179869e"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-x86_64_v2-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-x86_64_v2-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "cad0a5610d79f08e9d11b7dd65c4ca65199c6db92c4ef74a107293a272b47761"
+          "name": "cpython-3.16.0a3+20261215-x86_64_v2-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-x86_64_v2-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "83f86ea005ec7b0b53a8939291fba955daab0853d6d4546df893b64f61c0ac32"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-x86_64_v2-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-x86_64_v2-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "4cbd7dd211b264b6ed08aefa08c5d703bf59ac05e52ddf9278d2401583e7b914"
+          "name": "cpython-3.16.0a3+20261215-x86_64_v2-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-x86_64_v2-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "2f7484bbeb38a338f57f3a1bed99d707cfd4f73af6e7ef36adb8fc38c6759497"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-x86_64_v2-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-x86_64_v2-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "sha256": "a01656a846907f6439eb12f56199542dd3aa78f2088cdf5b376641de09a5252a"
+          "name": "cpython-3.16.0a3+20261215-x86_64_v2-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-x86_64_v2-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "sha256": "d0946deb2138ff33fa1b8291f5c5f82ea91efef4b29fcb9b0cc1ac6f4a8c4f88"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-x86_64_v2-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-x86_64_v2-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "6b2c3909b8757c58abaf9ee0832ca316b63b335d1e822d0da0d4ef212fc25524"
+          "name": "cpython-3.16.0a3+20261215-x86_64_v2-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-x86_64_v2-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "3504ecc765ae8bfd84eb0a74fa319cbe1693fcf74d94bb5b272a19acc1f36f1e"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-x86_64_v3-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-x86_64_v3-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "04ee2719ad1cab00cb2ffe6cb1fb57b6f365b8acf4f12a1643a600270bd265d3"
+          "name": "cpython-3.16.0a3+20261215-x86_64_v3-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-x86_64_v3-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "26ea9354a9b03141417ac50169b4e4128b6abeb44b0f5cd19b36158781d8886f"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-x86_64_v3-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-x86_64_v3-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "8270a1105bb4d233a8cdb79285089eada941bbb68a4ee2a0fa09ee9e4619b171"
+          "name": "cpython-3.16.0a3+20261215-x86_64_v3-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-x86_64_v3-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "6a2acc3d0e85c34f48b2b04bec76e106e344ce1eceae67794791f0d4b5b847fd"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-x86_64_v3-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-x86_64_v3-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "sha256": "c3f1ff17b0fb38b4fa798dfbc4201588400c91a37422eabc113cfc2a6c2cc769"
+          "name": "cpython-3.16.0a3+20261215-x86_64_v3-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-x86_64_v3-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "sha256": "d7873174afc4e1ed3c42c0fcd50b05bafc042494de38502aa673b7e039e33983"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-x86_64_v3-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-x86_64_v3-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "6bb0b87473003057b70bfd15054b98ce4aea719508adca4ddbe7e0288885b5bb"
+          "name": "cpython-3.16.0a3+20261215-x86_64_v3-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-x86_64_v3-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "2db22d91265f48ad0a15fff74910e7806bee7c8d1d0214ebe63747a996c4a9cc"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-x86_64_v4-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-x86_64_v4-unknown-linux-gnu-freethreaded-install_only.tar.gz",
-          "sha256": "366a57e7de2418d582ea1ae5916cc6d50c3b84340b29d7d88a46b272307755db"
+          "name": "cpython-3.16.0a3+20261215-x86_64_v4-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-x86_64_v4-unknown-linux-gnu-freethreaded-install_only.tar.gz",
+          "sha256": "0bc9a919fe9242172acf66a146b89b8fc03a1f6d450ea13699d10d8a84082f9d"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-x86_64_v4-unknown-linux-gnu-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-x86_64_v4-unknown-linux-gnu-install_only.tar.gz",
-          "sha256": "a82b317c09256bc697b5871ad8b3fc5ac3d6392e1430c2a3562892eb2303a283"
+          "name": "cpython-3.16.0a3+20261215-x86_64_v4-unknown-linux-gnu-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-x86_64_v4-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "16a24883d9df080e22a72c84b891cee6e0eb35b9541524f20cf5627c55345bd3"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-x86_64_v4-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-x86_64_v4-unknown-linux-musl-freethreaded-install_only.tar.gz",
-          "sha256": "a67622c81971b6bc599014cf42cc3f584ccf72451b00d973e7d166348396672b"
+          "name": "cpython-3.16.0a3+20261215-x86_64_v4-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-x86_64_v4-unknown-linux-musl-freethreaded-install_only.tar.gz",
+          "sha256": "7337ea3e08e2f6056a1a32873936f3cc4be29e22d63f089f5e19e368d67b53af"
         },
         {
-          "name": "cpython-3.16.0a2+20261211-x86_64_v4-unknown-linux-musl-install_only.tar.gz",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.16.0a2%2B20261211-x86_64_v4-unknown-linux-musl-install_only.tar.gz",
-          "sha256": "3e3c5920e9748dfa0de0481d20d0dd9f7f99e160814486dd0555dd14adfca48d"
+          "name": "cpython-3.16.0a3+20261215-x86_64_v4-unknown-linux-musl-install_only.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.16.0a3%2B20261215-x86_64_v4-unknown-linux-musl-install_only.tar.gz",
+          "sha256": "49d6c6991bed5e60613fd1e9c2f703dfb679b2cdc2013ab7160ff8ce41abb3ad"
         }
       ]
     }
