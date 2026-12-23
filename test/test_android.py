@@ -664,6 +664,12 @@ def test_meson(tmp_path: Path, capfd: pytest.CaptureFixture[str]) -> None:
         ),
     ).generate(tmp_path)
 
+    # meson 1.13 passes -Werror=<x> flags that NDK flang 18 rejects
+    pyproject = tmp_path / "pyproject.toml"
+    pyproject.write_text(
+        pyproject.read_text().replace('["meson-python"]', '["meson-python", "meson<1.13"]')
+    )
+
     # Add a before-build script to download OpenBLAS.
     before_build = tmp_path / "cibw_before_build.sh"
     before_build.write_text(
