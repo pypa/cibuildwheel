@@ -84,9 +84,10 @@ def test_repair_wheel_command_structure(tmp_path: Path, repair_command: str) -> 
 
         wheel = Path(sys.argv[1])
         dest_dir = Path(sys.argv[2])
+        platform = wheel.stem.split("-")[-1]
 
         dest_dir.mkdir(parents=True, exist_ok=True)
-        shutil.copy(wheel, dest_dir / "spamrepaired-0.0.1-py-none-any.whl")
+        shutil.copy(wheel, dest_dir / f"spamrepaired-0.0.1-py2-none-{platform}.whl")
     """)
 
     # Combined test for repair wheel command formats (plain, {package}, {project})
@@ -101,4 +102,32 @@ def test_repair_wheel_command_structure(tmp_path: Path, repair_command: str) -> 
         single_python=True,
     )
 
-    assert result == ["spamrepaired-0.0.1-py-none-any.whl"]
+    assert len(result) == 1
+    assert result[0].startswith("spamrepaired-0.0.1-py2-none-")
+
+
+def test_repair_wheel_pure_python(tmp_path: Path, capfd: pytest.CaptureFixture[str]) -> None:
+    project_dir = tmp_path / "project"
+    project = test_projects.new_c_project()
+    project.files["repair.py"] = textwrap.dedent("""
+        import shutil
+        import sys
+        from pathlib import Path
+
+        dest_dir = Path(sys.argv[2])
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy(sys.argv[1], dest_dir / "spam-0.1.0-py3-none-any.whl")
+    """)
+    project.generate(project_dir)
+
+    with pytest.raises(subprocess.CalledProcessError):
+        utils.cibuildwheel_run(
+            project_dir,
+            add_env={
+                "CIBW_REPAIR_WHEEL_COMMAND": "python repair.py {wheel} {dest_dir}",
+                "CIBW_ARCHS": "native",
+            },
+            single_python=True,
+        )
+
+    assert "pure Python wheel was generated" in capfd.readouterr().err

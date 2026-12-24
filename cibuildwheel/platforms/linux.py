@@ -410,6 +410,9 @@ def build_in_container(
                 case too_many:
                     raise errors.RepairStepProducedMultipleWheelsError([p.name for p in too_many])
 
+            if repaired_wheel.name.endswith("none-any.whl"):
+                raise errors.NonPlatformWheelError()
+
             if repaired_wheel.name in {wheel.name for wheel in built_wheels}:
                 raise errors.AlreadyBuiltWheelError(repaired_wheel.name)
 
