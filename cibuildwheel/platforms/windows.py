@@ -412,13 +412,10 @@ def setup_python(
 class WindowsBuilder:
     """Steps to build one Windows wheel, invoked by runner.run_builds()."""
 
-    identifier: str
     build_options: BuildOptions
     config: PythonConfiguration
     tmp_dir: Path
     session_tmp_dir: Path
-    built_wheel_dir: Path
-    repaired_wheel_dir: Path
     env: dict[str, str]
     base_python: Path
     build_python: str
@@ -551,13 +548,10 @@ def setup_builder(
     env["CIBUILDWHEEL_BUILD_IDENTIFIER"] = config.identifier
 
     return WindowsBuilder(
-        identifier=config.identifier,
         build_options=build_options,
         config=config,
         tmp_dir=tmp_dir,
         session_tmp_dir=session_tmp_dir,
-        built_wheel_dir=tmp_dir / "built_wheel",
-        repaired_wheel_dir=tmp_dir / "repaired_wheel",
         env=env,
         base_python=base_python,
         build_python=build_python,

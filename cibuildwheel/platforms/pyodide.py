@@ -400,13 +400,10 @@ def get_python_configurations(
 class PyodideBuilder:
     """Steps to build one Pyodide wheel, invoked by runner.run_builds()."""
 
-    identifier: str
     build_options: BuildOptions
     config: PythonConfiguration
     tmp_dir: Path
     session_tmp_dir: Path
-    built_wheel_dir: Path
-    repaired_wheel_dir: Path
     env: dict[str, str]
     pip_version: str
 
@@ -416,7 +413,8 @@ class PyodideBuilder:
     def build_wheel(self) -> Path:
         build_options = self.build_options
 
-        self.built_wheel_dir.mkdir()
+        built_wheel_dir = runner.host_built_wheel_dir(self)
+        built_wheel_dir.mkdir()
 
         extra_flags = get_build_frontend_extra_flags(
             build_options.build_frontend,
@@ -432,11 +430,11 @@ class PyodideBuilder:
             "pyodide",
             "build",
             build_options.package_dir,
-            f"--outdir={self.built_wheel_dir}",
+            f"--outdir={built_wheel_dir}",
             *extra_flags,
             env=self.env,
         )
-        return runner.find_built_wheel(self.built_wheel_dir)
+        return runner.find_built_wheel(built_wheel_dir)
 
     def repair_wheel(self, built_wheel: Path) -> list[Path]:
         return runner.host_repair_wheel(self, built_wheel, env=self.env)
@@ -568,13 +566,10 @@ def setup_builder(
     env["_PYODIDE_EXTRA_MOUNTS"] = oldmounts + ":".join(extra_mounts)
 
     return PyodideBuilder(
-        identifier=config.identifier,
         build_options=build_options,
         config=config,
         tmp_dir=tmp_dir,
         session_tmp_dir=session_tmp_dir,
-        built_wheel_dir=tmp_dir / "built_wheel",
-        repaired_wheel_dir=tmp_dir / "repaired_wheel",
         env=env,
         pip_version=get_pip_version(env),
     )

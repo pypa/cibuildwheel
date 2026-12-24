@@ -452,13 +452,10 @@ def setup_python(
 class MacOSBuilder:
     """Steps to build one macOS wheel, invoked by runner.run_builds()."""
 
-    identifier: str
     build_options: BuildOptions
     config: PythonConfiguration
     tmp_dir: Path
     session_tmp_dir: Path
-    built_wheel_dir: Path
-    repaired_wheel_dir: Path
     env: dict[str, str]
     base_python: Path
     build_python: str
@@ -469,11 +466,11 @@ class MacOSBuilder:
 
     @property
     def config_is_arm64(self) -> bool:
-        return self.identifier.endswith("arm64")
+        return self.config.identifier.endswith("arm64")
 
     @property
     def config_is_universal2(self) -> bool:
-        return self.identifier.endswith("universal2")
+        return self.config.identifier.endswith("universal2")
 
     def before_build(self) -> None:
         runner.host_before_build(self, env=self.env)
@@ -518,7 +515,7 @@ class MacOSBuilder:
 
         for testing_arch in testing_archs:
             if self.config_is_universal2:
-                arch_specific_identifier = f"{self.identifier}:{testing_arch}"
+                arch_specific_identifier = f"{self.config.identifier}:{testing_arch}"
                 if not build_options.test_selector(arch_specific_identifier):
                     continue
 
@@ -678,13 +675,10 @@ def setup_builder(
     env["CIBUILDWHEEL_BUILD_IDENTIFIER"] = config.identifier
 
     return MacOSBuilder(
-        identifier=config.identifier,
         build_options=build_options,
         config=config,
         tmp_dir=tmp_dir,
         session_tmp_dir=session_tmp_dir,
-        built_wheel_dir=tmp_dir / "built_wheel",
-        repaired_wheel_dir=tmp_dir / "repaired_wheel",
         env=env,
         base_python=base_python,
         build_python=build_python,

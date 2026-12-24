@@ -133,7 +133,13 @@ def setup_target_python(config: PythonConfiguration, build_path: Path) -> Path:
 
 
 def setup_env(
-    config: PythonConfiguration, build_options: BuildOptions, build_path: Path, python_dir: Path
+    config: PythonConfiguration,
+    build_options: BuildOptions,
+    build_path: Path,
+    python_dir: Path,
+    *,
+    use_uv: bool,
+    pip: list[str],
 ) -> tuple[dict[str, str], dict[str, str]]:
     """
     Returns two environment dicts, both pointing at the same virtual environment:
@@ -142,7 +148,6 @@ def setup_env(
     * android_env, which uses the environment while simulating running on Android.
     """
     log.step("Setting up build environment...")
-    use_uv, pip = find_pip(build_options)
 
     # Create virtual environment
     python_exe = create_python_build_standalone_environment(
@@ -445,16 +450,6 @@ def glob1(base: Path, pattern: str) -> Path:
     return results[0]
 
 
-def find_pip(build_options: BuildOptions) -> tuple[bool, list[str]]:
-    use_uv = build_options.build_frontend.name in {"build[uv]", "uv"}
-    uv_path = find_uv()
-    if use_uv and uv_path is None:
-        msg = "uv not found"
-        raise errors.FatalError(msg)
-    pip = ["pip"] if not use_uv else [str(uv_path), "pip"]
-    return use_uv, pip
-
-
 @dataclass(frozen=True, kw_only=True)
 class AndroidBuilder:
     """Steps to build one Android wheel, invoked by runner.run_builds().
@@ -464,24 +459,27 @@ class AndroidBuilder:
     anything that must see the target's configuration.
     """
 
-    identifier: str
     build_options: BuildOptions
     config: PythonConfiguration
     tmp_dir: Path
     session_tmp_dir: Path
-    built_wheel_dir: Path
-    repaired_wheel_dir: Path
     python_dir: Path
     build_env: dict[str, str]
     android_env: dict[str, str]
+    use_uv: bool
+    uv_path: Path | None
+    pip: list[str]
 
     def pip_install_android(self, env: dict[str, str], target: Path, *args: PathOrStr) -> None:
-        use_uv, pip = find_pip(self.build_options)
         call(
-            *pip,
+            *self.pip,
             "install",
             "--only-binary=:all:",
-            *(["--python-platform", android_triplet(self.identifier)] if use_uv else []),
+            *(
+                ["--python-platform", android_triplet(self.config.identifier)]
+                if self.use_uv
+                else []
+            ),
             "--target",
             target,
             *args,
@@ -493,6 +491,16 @@ class AndroidBuilder:
 
     def build_wheel(self) -> Path:
         build_options = self.build_options
+        built_wheel_dir = runner.host_built_wheel_dir(self)
+        extra_flags = get_build_frontend_extra_flags(
+            build_options.build_frontend,
+            build_options.build_verbosity,
+            prepare_config_settings(
+                build_options.config_settings,
+                project=Path.cwd(),
+                package=build_options.package_dir,
+            ),
+        )
         match build_options.build_frontend.name:
             case "build" | "build[uv]":
                 call(
@@ -503,52 +511,35 @@ class AndroidBuilder:
                     "--wheel",
                     "--no-isolation",
                     "--skip-dependency-check",
-                    f"--outdir={self.built_wheel_dir}",
-                    *get_build_frontend_extra_flags(
-                        build_options.build_frontend,
-                        build_options.build_verbosity,
-                        prepare_config_settings(
-                            build_options.config_settings,
-                            project=Path.cwd(),
-                            package=build_options.package_dir,
-                        ),
-                    ),
+                    f"--outdir={built_wheel_dir}",
+                    *extra_flags,
                     env=self.android_env,
                 )
             case "uv":
-                uv_path = find_uv()
-                assert uv_path is not None
+                assert self.uv_path is not None
                 call(
-                    uv_path,
+                    self.uv_path,
                     "build",
                     f"--python={self.tmp_dir / 'venv' / 'bin' / 'python'}",
                     build_options.package_dir,
                     "--wheel",
                     "--no-build-isolation",
-                    f"--out-dir={self.built_wheel_dir}",
-                    *get_build_frontend_extra_flags(
-                        build_options.build_frontend,
-                        build_options.build_verbosity,
-                        prepare_config_settings(
-                            build_options.config_settings,
-                            project=Path.cwd(),
-                            package=build_options.package_dir,
-                        ),
-                    ),
+                    f"--out-dir={built_wheel_dir}",
+                    *extra_flags,
                     env=self.android_env,
                 )
             case x:
                 msg = f"Android requires the build frontend to be 'build' or 'uv', not {x!r}"
                 raise errors.FatalError(msg)
 
-        return glob1(self.built_wheel_dir, "*.whl")
+        return runner.find_built_wheel(built_wheel_dir)
 
     def repair_wheel(self, built_wheel: Path) -> list[Path]:
         ldpaths = ""
         if self.build_options.repair_command:
             # Tell auditwheel the locations of compiler libraries.
             toolchain = Path(self.android_env["CC"]).parent.parent
-            triplet = android_triplet(self.identifier)
+            triplet = android_triplet(self.config.identifier)
             ldpaths = ":".join(
                 str(glob1(toolchain, pattern))
                 for pattern in [
@@ -666,12 +657,11 @@ class AndroidBuilder:
 
 
 def install_xbuild_files(builder: AndroidBuilder) -> None:
-    _, pip = find_pip(builder.build_options)
     xbf_dir = builder.tmp_dir / "xbuild_files"
     xbf_dir.mkdir()
 
     for requirement in call(
-        *pip, "freeze", env=builder.build_env, capture_stdout=True
+        *builder.pip, "freeze", env=builder.build_env, capture_stdout=True
     ).splitlines():
         name, _, _ = requirement.strip().partition("==")
         xbuild_files = builder.build_options.xbuild_files.get(canonicalize_name(name), [])
@@ -695,21 +685,30 @@ def setup_builder(
     session_tmp_dir: Path,
 ) -> AndroidBuilder:
     """Install Python and prepare the build environments for one identifier."""
+    use_uv = build_options.build_frontend.name in {"build[uv]", "uv"}
+    uv_path = find_uv()
+    if use_uv and uv_path is None:
+        msg = "uv not found"
+        raise errors.FatalError(msg)
+    pip = ["pip"] if not use_uv else [str(uv_path), "pip"]
+
     tmp_dir.mkdir()
     python_dir = setup_target_python(config, tmp_dir)
-    build_env, android_env = setup_env(config, build_options, tmp_dir, python_dir)
+    build_env, android_env = setup_env(
+        config, build_options, tmp_dir, python_dir, use_uv=use_uv, pip=pip
+    )
 
     builder = AndroidBuilder(
-        identifier=config.identifier,
         build_options=build_options,
         config=config,
         tmp_dir=tmp_dir,
         session_tmp_dir=session_tmp_dir,
-        built_wheel_dir=tmp_dir / "built_wheel",
-        repaired_wheel_dir=tmp_dir / "repaired_wheel",
         python_dir=python_dir,
         build_env=build_env,
         android_env=android_env,
+        use_uv=use_uv,
+        uv_path=uv_path,
+        pip=pip,
     )
     install_xbuild_files(builder)
     return builder

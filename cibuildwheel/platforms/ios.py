@@ -2,7 +2,6 @@ from __future__ import annotations
 
 __lazy_modules__ = {
     "cibuildwheel",
-    "cibuildwheel.frontend",
     "cibuildwheel.logger",
     "cibuildwheel.platforms",
     "cibuildwheel.platforms.macos",
@@ -37,11 +36,6 @@ from filelock import FileLock
 from packaging.version import Version
 
 from cibuildwheel import errors
-from cibuildwheel.frontend import (
-    BuildFrontendName,
-    get_build_frontend_extra_flags,
-    prepare_config_settings,
-)
 from cibuildwheel.logger import log
 from cibuildwheel.platforms import runner
 from cibuildwheel.platforms.macos import install_cpython as install_build_cpython
@@ -62,6 +56,7 @@ if TYPE_CHECKING:
 
     from cibuildwheel.architecture import Architecture
     from cibuildwheel.environment import ParsedEnvironment
+    from cibuildwheel.frontend import BuildFrontendName
     from cibuildwheel.options import BuildOptions, Options
     from cibuildwheel.selector import BuildSelector
 
@@ -479,13 +474,10 @@ def setup_python(
 class IOSBuilder:
     """Steps to build one iOS wheel, invoked by runner.run_builds()."""
 
-    identifier: str
     build_options: BuildOptions
     config: PythonConfiguration
     tmp_dir: Path
     session_tmp_dir: Path
-    built_wheel_dir: Path
-    repaired_wheel_dir: Path
     env: dict[str, str]
     target_install_path: Path
 
@@ -493,54 +485,8 @@ class IOSBuilder:
         runner.host_before_build(self, env=self.env)
 
     def build_wheel(self) -> Path:
-        build_options = self.build_options
-        build_frontend = build_options.build_frontend
-
-        self.built_wheel_dir.mkdir()
-
-        extra_flags = get_build_frontend_extra_flags(
-            build_frontend,
-            build_options.build_verbosity,
-            prepare_config_settings(
-                build_options.config_settings,
-                project=Path.cwd(),
-                package=build_options.package_dir,
-            ),
-        )
-
-        match build_frontend.name:
-            case "pip":
-                # Path.resolve() is needed. Without it pip wheel may try to
-                # fetch package from pypi.org. See
-                # https://github.com/pypa/cibuildwheel/pull/369
-                call(
-                    "python",
-                    "-m",
-                    "pip",
-                    "wheel",
-                    build_options.package_dir.resolve(),
-                    f"--wheel-dir={self.built_wheel_dir}",
-                    "--no-deps",
-                    *extra_flags,
-                    env=self.env,
-                )
-            case "build":
-                call(
-                    "python",
-                    "-m",
-                    "build",
-                    build_options.package_dir,
-                    "--wheel",
-                    f"--outdir={self.built_wheel_dir}",
-                    *extra_flags,
-                    env=self.env,
-                )
-            case _:
-                # the other frontends were rejected in setup_builder() or option validation
-                msg = f"Unsupported build frontend {build_frontend.name!r} for iOS"
-                raise errors.FatalError(msg)
-
-        return runner.find_built_wheel(self.built_wheel_dir)
+        # the uv frontends were rejected in setup_builder()
+        return runner.host_build_wheel(self, env=self.env)
 
     def repair_wheel(self, built_wheel: Path) -> list[Path]:
         return runner.host_repair_wheel(self, built_wheel, env=self.env)
@@ -697,7 +643,7 @@ class IOSBuilder:
             # catches the first test command failure in the loop,
             # implementing short-circuiting
             log.step_end(success=False)
-            msg = f"Test suite failed on {self.identifier}"
+            msg = f"Test suite failed on {self.config.identifier}"
             raise errors.FatalError(msg) from None
 
         log.step_end()
@@ -741,13 +687,10 @@ def setup_builder(
     env["CIBUILDWHEEL_BUILD_IDENTIFIER"] = config.identifier
 
     return IOSBuilder(
-        identifier=config.identifier,
         build_options=build_options,
         config=config,
         tmp_dir=tmp_dir,
         session_tmp_dir=session_tmp_dir,
-        built_wheel_dir=tmp_dir / "built_wheel",
-        repaired_wheel_dir=tmp_dir / "repaired_wheel",
         env=env,
         target_install_path=target_install_path,
     )

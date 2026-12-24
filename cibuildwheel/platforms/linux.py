@@ -202,7 +202,6 @@ class LinuxBuilder:
     the container has finished.
     """
 
-    identifier: str
     build_options: BuildOptions
     config: PythonConfiguration
     container: OCIContainer
@@ -339,7 +338,7 @@ class LinuxBuilder:
 
         # the wheel lives in the container, but the audit tools run on the
         # host; copy it out to a temporary directory first
-        local_abi3audit_dir = self.local_tmp_dir / self.identifier / "audit"
+        local_abi3audit_dir = self.local_tmp_dir / self.config.identifier / "audit"
         local_abi3audit_dir.mkdir(parents=True, exist_ok=True)
         try:
             self.container.copy_out(self.repaired_wheel_dir, local_abi3audit_dir)
@@ -374,7 +373,7 @@ class LinuxBuilder:
         else:
             # Use embedded dependencies from virtualenv to ensure determinism
             venv_args = ["--no-periodic-update", "--pip=embed", "--no-setuptools"]
-            if "38" in self.identifier:
+            if "38" in self.config.identifier:
                 venv_args.append("--no-wheel")
             container.call(["python", "-m", "virtualenv", *venv_args, venv_dir], env=self.env)
 
@@ -500,7 +499,6 @@ def setup_builder(
             raise errors.FatalError(msg)
 
     return LinuxBuilder(
-        identifier=config.identifier,
         build_options=build_options,
         config=config,
         container=container,
@@ -554,26 +552,20 @@ def build_in_container(
         container.call(["sh", "-c", before_all_prepared], env=env)
 
     runner.run_builds(
-        [
-            runner.BuildSpec(
-                identifier=config.identifier,
-                setup=functools.partial(
-                    setup_builder,
-                    config=config,
-                    build_options=options.build_options(config.identifier),
-                    container=container,
-                    container_project_path=container_project_path,
-                    container_package_dir=container_package_dir,
-                    local_tmp_dir=local_tmp_dir,
-                ),
-            )
-            for config in platform_configs
-        ]
+        platform_configs,
+        lambda config: setup_builder(
+            config=config,
+            build_options=options.build_options(config.identifier),
+            container=container,
+            container_project_path=container_project_path,
+            container_package_dir=container_package_dir,
+            local_tmp_dir=local_tmp_dir,
+        ),
     )
 
     log.step("Copying wheels back to host...")
     # copy the output back into the host
-    container.copy_out(PurePosixPath("/output"), options.globals.output_dir)
+    container.copy_out(LinuxBuilder.container_output_dir, options.globals.output_dir)
     log.step_end()
 
 

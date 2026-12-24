@@ -3,15 +3,15 @@ The shared build loop, used by every platform module.
 
 Each platform defines a builder class implementing the Builder protocol, whose
 methods are the platform-specific steps of one wheel build. run_builds() takes
-a BuildSpec per build identifier and drives the steps in a fixed order:
+the Python configurations and a setup function, and drives the steps in a
+fixed order:
 
     setup -> before_build -> build_wheel -> repair_wheel -> audit_wheel
           -> test_wheel -> move_to_output -> cleanup
 
-A builder is only constructed once its environment is fully set up: each
-BuildSpec carries a setup function that does the work and returns the
-ready-to-use builder, so every attribute on a builder is set from the moment
-it exists.
+A builder is only constructed once its environment is fully set up: the
+setup function does the work and returns the ready-to-use builder, so every
+attribute on a builder is set from the moment it exists.
 
 run_builds() also owns everything that's identical across platforms: logging,
 reuse of compatible wheels, validation of the built/repaired wheels, the test
@@ -33,19 +33,16 @@ __lazy_modules__ = {
     "cibuildwheel.util.file",
     "cibuildwheel.util.helpers",
     "cibuildwheel.util.packaging",
-    "functools",
     "shutil",
     "subprocess",
 }
 
 import contextlib
-import dataclasses
-import functools
 import os
 import shutil
 import subprocess
 from pathlib import Path, PurePath
-from typing import Generic, Protocol, TypeVar, assert_never
+from typing import Protocol, TypeVar, assert_never
 
 from cibuildwheel import errors
 from cibuildwheel.audit import run_audit
@@ -65,7 +62,7 @@ if TYPE_CHECKING:
     from cibuildwheel.typing import GenericPythonConfiguration, PathOrStr
 
 PathT = TypeVar("PathT", bound=PurePath)
-ConfigT_contra = TypeVar("ConfigT_contra", bound="GenericPythonConfiguration", contravariant=True)
+ConfigT = TypeVar("ConfigT", bound="GenericPythonConfiguration")
 
 
 class Builder(Protocol[PathT]):
@@ -73,8 +70,8 @@ class Builder(Protocol[PathT]):
     The platform-specific steps to build one wheel (one build identifier).
 
     Builders are plain classes (typically frozen dataclasses) satisfying this
-    protocol structurally; they are created by a BuildSpec's setup function
-    with all their state already prepared. run_builds() calls the steps in a
+    protocol structurally; they are created by the setup function passed to
+    run_builds(), with all their state already prepared. run_builds() calls the steps in a
     fixed order. PathT is the type of the paths the wheels live at while
     building: Path on the host platforms, PurePosixPath inside the Linux
     container.
@@ -114,17 +111,6 @@ class Builder(Protocol[PathT]):
         """Remove this identifier's temporary files."""
 
 
-@dataclasses.dataclass(frozen=True, kw_only=True)
-class BuildSpec(Generic[PathT]):
-    """One wheel to build: its identifier, plus a setup function that installs
-    Python, prepares the build environment, and returns the builder that runs
-    the remaining steps. setup logs its own log.step()s and may leave the last
-    one open."""
-
-    identifier: str
-    setup: Callable[[], Builder[PathT]]
-
-
 class HostBuilder(Builder[Path], Protocol):
     """The state the shared host_*() step implementations need on a builder
     that builds directly on the host (every platform except Linux)."""
@@ -138,12 +124,6 @@ class HostBuilder(Builder[Path], Protocol):
         """Shared across identifiers; run_audit() reuses its venv between
         calls."""
 
-    @property
-    def built_wheel_dir(self) -> Path: ...
-
-    @property
-    def repaired_wheel_dir(self) -> Path: ...
-
 
 def host_before_build(builder: HostBuilder, *, env: dict[str, str]) -> None:
     assert builder.build_options.before_build is not None
@@ -153,6 +133,11 @@ def host_before_build(builder: HostBuilder, *, env: dict[str, str]) -> None:
         package=builder.build_options.package_dir,
     )
     shell(before_build_prepared, env=env)
+
+
+def host_built_wheel_dir(builder: HostBuilder) -> Path:
+    """Where the build frontend must write the wheel."""
+    return builder.tmp_dir / "built_wheel"
 
 
 def find_built_wheel(built_wheel_dir: Path) -> Path:
@@ -167,17 +152,18 @@ def host_build_wheel(
     builder: HostBuilder,
     *,
     env: dict[str, str],
-    build_python: str,
-    use_uv: bool,
-    uv_path: Path | None,
-    pip_version: str | None,
+    build_python: str | None = None,
+    use_uv: bool = False,
+    uv_path: Path | None = None,
+    pip_version: str | None = None,
 ) -> Path:
     """Build the wheel with pip, build, or uv — the frontends shared by the
     platforms that build with an ordinary Python install on the host."""
     build_options = builder.build_options
     build_frontend = build_options.build_frontend
 
-    builder.built_wheel_dir.mkdir()
+    built_wheel_dir = host_built_wheel_dir(builder)
+    built_wheel_dir.mkdir()
 
     extra_flags = get_build_frontend_extra_flags(
         build_frontend,
@@ -199,7 +185,7 @@ def host_build_wheel(
                 "pip",
                 "wheel",
                 build_options.package_dir.resolve(),
-                f"--wheel-dir={builder.built_wheel_dir}",
+                f"--wheel-dir={built_wheel_dir}",
                 "--no-deps",
                 *extra_flags,
                 env=env,
@@ -217,19 +203,20 @@ def host_build_wheel(
                 "build",
                 build_options.package_dir,
                 "--wheel",
-                f"--outdir={builder.built_wheel_dir}",
+                f"--outdir={built_wheel_dir}",
                 *extra_flags,
                 env=build_env,
             )
         case "uv":
             assert uv_path is not None
+            assert build_python is not None
             call(
                 uv_path,
                 "build",
                 f"--python={build_python}",
                 build_options.package_dir,
                 "--wheel",
-                f"--out-dir={builder.built_wheel_dir}",
+                f"--out-dir={built_wheel_dir}",
                 *extra_flags,
                 env=env,
             )
@@ -239,7 +226,7 @@ def host_build_wheel(
         case _:
             assert_never(build_frontend)
 
-    return find_built_wheel(builder.built_wheel_dir)
+    return find_built_wheel(built_wheel_dir)
 
 
 def host_repair_wheel(
@@ -249,20 +236,21 @@ def host_repair_wheel(
     env: dict[str, str],
     **extra_placeholders: PathOrStr,
 ) -> list[Path]:
-    builder.repaired_wheel_dir.mkdir(exist_ok=True)
+    repaired_wheel_dir = builder.tmp_dir / "repaired_wheel"
+    repaired_wheel_dir.mkdir(exist_ok=True)
     if builder.build_options.repair_command:
         repair_command_prepared = prepare_command(
             builder.build_options.repair_command,
             wheel=built_wheel,
-            dest_dir=builder.repaired_wheel_dir,
+            dest_dir=repaired_wheel_dir,
             package=builder.build_options.package_dir,
             project=".",
             **extra_placeholders,
         )
         shell(repair_command_prepared, env=env)
     else:
-        shutil.move(str(built_wheel), builder.repaired_wheel_dir)
-    return list(builder.repaired_wheel_dir.glob("*.whl"))
+        shutil.move(str(built_wheel), repaired_wheel_dir)
+    return list(repaired_wheel_dir.glob("*.whl"))
 
 
 def host_before_test(builder: HostBuilder, *, env: dict[str, str]) -> None:
@@ -297,22 +285,27 @@ def host_cleanup(builder: HostBuilder) -> None:
     shutil.rmtree(builder.tmp_dir, ignore_errors=True)
 
 
-def run_builds(specs: Sequence[BuildSpec[PathT]]) -> None:
-    """Build a wheel for each spec, in order."""
+def run_builds(configs: Sequence[ConfigT], setup: Callable[[ConfigT], Builder[PathT]]) -> None:
+    """Build a wheel for each configuration, in order.
+
+    setup installs Python, prepares the build environment, and returns the
+    builder that runs the remaining steps. It logs its own log.step()s and may
+    leave the last one open."""
     built_wheels: list[PathT] = []
 
-    for spec in specs:
-        log.build_start(spec.identifier)
+    for config in configs:
+        identifier = config.identifier
+        log.build_start(identifier)
 
-        builder = spec.setup()
+        builder = setup(config)
         build_options = builder.build_options
 
-        compatible_wheel = find_compatible_wheel(built_wheels, spec.identifier)
+        compatible_wheel = find_compatible_wheel(built_wheels, identifier)
         if compatible_wheel is not None:
             log.step_end()
             print(
                 f"\nFound previously built wheel {compatible_wheel.name}, that's compatible with "
-                f"{spec.identifier}. Skipping build step..."
+                f"{identifier}. Skipping build step..."
             )
             repaired_wheel = compatible_wheel
         else:
@@ -347,7 +340,7 @@ def run_builds(specs: Sequence[BuildSpec[PathT]]) -> None:
 
             builder.audit_wheel(repaired_wheel)
 
-        if build_options.test_command and build_options.test_selector(spec.identifier):
+        if build_options.test_command and build_options.test_selector(identifier):
             builder.test_wheel(repaired_wheel)
 
         output_wheel: Path | None = None
@@ -363,45 +356,27 @@ def run_builds(specs: Sequence[BuildSpec[PathT]]) -> None:
         log.build_end(output_wheel)
 
 
-class SetupBuilderFn(Protocol[ConfigT_contra]):
-    """The signature every host platform's setup_builder() shares."""
-
-    def __call__(
-        self,
-        config: ConfigT_contra,
-        build_options: BuildOptions,
-        tmp_dir: Path,
-        session_tmp_dir: Path,
-    ) -> Builder[Path]: ...
-
-
 def run_host_builds(
     options: Options,
-    python_configurations: Sequence[ConfigT_contra],
-    setup_builder: SetupBuilderFn[ConfigT_contra],
+    python_configurations: Sequence[ConfigT],
+    setup_builder: Callable[[ConfigT, BuildOptions, Path, Path], Builder[Path]],
     tmp_path: Path,
     *,
     env_defaults: Mapping[str, str] | None = None,
 ) -> None:
     """The whole build loop for platforms that build on the host: the
-    before-all command, then one BuildSpec per configuration wired to the
-    platform's setup_builder()."""
+    before-all command, then the build of each configuration with the
+    platform's setup_builder(config, build_options, tmp_dir, session_tmp_dir)."""
     with fatal_on_called_process_error():
         run_before_all(options, python_configurations, env_defaults=env_defaults)
         run_builds(
-            [
-                BuildSpec(
-                    identifier=config.identifier,
-                    setup=functools.partial(
-                        setup_builder,
-                        config=config,
-                        build_options=options.build_options(config.identifier),
-                        tmp_dir=tmp_path / config.identifier,
-                        session_tmp_dir=tmp_path,
-                    ),
-                )
-                for config in python_configurations
-            ]
+            python_configurations,
+            lambda config: setup_builder(
+                config,
+                options.build_options(config.identifier),
+                tmp_path / config.identifier,
+                tmp_path,
+            ),
         )
 
 
