@@ -40,7 +40,7 @@ from typing import assert_never
 from packaging.specifiers import SpecifierSet
 
 from cibuildwheel import errors
-from cibuildwheel.architecture import Architecture
+from cibuildwheel.architecture import PRETTY_NAMES, Architecture
 from cibuildwheel.environment import EnvironmentParseError, ParsedEnvironment, parse_environment
 from cibuildwheel.frontend import BuildFrontendConfig, BuildFrontendName, parse_config_settings
 from cibuildwheel.logger import log
@@ -54,7 +54,6 @@ from cibuildwheel.util.helpers import (
     parse_arbitrary_key_value_string,
     parse_key_value_string,
     strtobool,
-    unwrap,
 )
 from cibuildwheel.util.packaging import DependencyConstraints
 
@@ -1174,19 +1173,23 @@ class Options:
             )
 
     def check_for_invalid_configuration(self, identifiers: Iterable[str]) -> None:
-        if self.platform in {"macos", "windows"}:
-            before_all_values = {self.build_options(i).before_all for i in identifiers}
+        if self.platform != "linux":
+            before_all_by_value: dict[str, list[str]] = collections.defaultdict(list)
+            for identifier in identifiers:
+                before_all_by_value[self.build_options(identifier).before_all].append(identifier)
 
-            if len(before_all_values) > 1:
-                raise ValueError(
-                    unwrap(
-                        f"""
-                        before_all cannot be set to multiple values. On macOS and Windows,
-                        before_all is only run once, at the start of the build. before_all values
-                        are: {before_all_values!r}
-                        """
-                    )
+            if len(before_all_by_value) > 1:
+                values_summary = "; ".join(
+                    f"{value!r} ({', '.join(ids)})" for value, ids in before_all_by_value.items()
                 )
+                msg = (
+                    "before_all cannot be set to multiple values. "
+                    f"On {PRETTY_NAMES[self.platform]}, before_all is only run once, "
+                    f"at the start of the build. Conflicting values: {values_summary}. "
+                    f"Set `before-all` in `[tool.cibuildwheel.{self.platform}]` instead, "
+                    "or ensure any matching overrides select all builds for this run."
+                )
+                raise ValueError(msg)
 
     @functools.cached_property
     def defaults(self) -> Self:
