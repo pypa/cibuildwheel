@@ -158,7 +158,11 @@ def find_compatible_wheel(wheels: Sequence[T], identifier: str) -> T | None:
     for wheel in wheels:
         _, _, _, tags = parse_wheel_filename(wheel.name)
         for tag in tags:
-            if tag.abi == "abi3" and not free_threaded:
+            if tag.abi == "abi3t" and free_threaded:
+                # ABI3T wheels must start with cp3 for impl and tag
+                if not (interpreter.startswith("cp3") and tag.interpreter.startswith("cp3")):
+                    continue
+            elif tag.abi == "abi3" and not free_threaded:
                 # ABI3 wheels must start with cp3 for impl and tag
                 if not (interpreter.startswith("cp3") and tag.interpreter.startswith("cp3")):
                     continue
