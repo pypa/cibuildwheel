@@ -38,7 +38,7 @@ from cibuildwheel.oci_container import OCIContainer, OCIContainerEngineConfig, O
 from cibuildwheel.util import resources
 from cibuildwheel.util.file import ca_bundle_path, copy_test_sources
 from cibuildwheel.util.helpers import prepare_command, unwrap
-from cibuildwheel.util.packaging import find_compatible_wheel
+from cibuildwheel.util.packaging import assert_platform_wheel, find_compatible_wheel
 from cibuildwheel.venv import needs_pip_cert
 
 TYPE_CHECKING = False
@@ -386,8 +386,7 @@ def build_in_container(
             container.call(["rm", "-rf", repaired_wheel_dir])
             container.call(["mkdir", "-p", repaired_wheel_dir])
 
-            if built_wheel.name.endswith("none-any.whl"):
-                raise errors.NonPlatformWheelError()
+            assert_platform_wheel(built_wheel.name)
 
             if build_options.repair_command:
                 log.step("Repairing wheel...")
@@ -410,8 +409,7 @@ def build_in_container(
                 case too_many:
                     raise errors.RepairStepProducedMultipleWheelsError([p.name for p in too_many])
 
-            if repaired_wheel.name.endswith("none-any.whl"):
-                raise errors.NonPlatformWheelError()
+            assert_platform_wheel(repaired_wheel.name)
 
             if repaired_wheel.name in {wheel.name for wheel in built_wheels}:
                 raise errors.AlreadyBuiltWheelError(repaired_wheel.name)

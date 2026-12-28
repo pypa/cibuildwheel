@@ -19,7 +19,7 @@ from cibuildwheel.util.helpers import (
     unwrap,
     unwrap_preserving_paragraphs,
 )
-from cibuildwheel.util.packaging import find_compatible_wheel, is_abi3_wheel
+from cibuildwheel.util.packaging import assert_platform_wheel, find_compatible_wheel, is_abi3_wheel
 
 
 def test_format_safe() -> None:
@@ -607,3 +607,29 @@ class TestFormatCommandForDisplay:
     def test_accepts_paths(self) -> None:
         # PurePosixPath, so the expected string doesn't depend on the host OS
         assert format_command_for_display(["ls", PurePosixPath("/a b/c")]) == "ls '/a b/c'"
+
+
+@pytest.mark.parametrize(
+    "wheel_name",
+    [
+        "foo-1.0-py3-none-any.whl",
+        "foo-1.0-py2.py3-none-any.whl",
+        "foo-1.0-cp310-abi3-any.whl",
+        "foo-1.0-cp313-cp313-any.whl",
+    ],
+)
+def test_assert_platform_wheel_rejects_any(wheel_name: str) -> None:
+    with pytest.raises(errors.NonPlatformWheelError):
+        assert_platform_wheel(wheel_name)
+
+
+@pytest.mark.parametrize(
+    "wheel_name",
+    [
+        "foo-1.0-py3-none-win_amd64.whl",
+        "foo-1.0-cp310-abi3-macosx_11_0_arm64.whl",
+        "foo-1.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    ],
+)
+def test_assert_platform_wheel_accepts_platform(wheel_name: str) -> None:
+    assert_platform_wheel(wheel_name)

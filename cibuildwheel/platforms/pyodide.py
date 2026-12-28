@@ -55,7 +55,11 @@ from cibuildwheel.util.file import (
     remove_on_error,
 )
 from cibuildwheel.util.helpers import prepare_command, unwrap, unwrap_preserving_paragraphs
-from cibuildwheel.util.packaging import find_compatible_wheel, get_pip_version
+from cibuildwheel.util.packaging import (
+    assert_platform_wheel,
+    find_compatible_wheel,
+    get_pip_version,
+)
 from cibuildwheel.util.python_build_standalone import (
     PythonBuildStandaloneError,
     create_python_build_standalone_environment,
@@ -509,8 +513,7 @@ def build(options: Options, tmp_path: Path) -> None:
                 except StopIteration:
                     raise errors.BuildProducedNoWheelError() from None
 
-                if built_wheel.name.endswith("none-any.whl"):
-                    raise errors.NonPlatformWheelError()
+                assert_platform_wheel(built_wheel.name)
 
                 if build_options.repair_command:
                     log.step("Repairing wheel...")
@@ -532,8 +535,7 @@ def build(options: Options, tmp_path: Path) -> None:
                 except StopIteration:
                     raise errors.RepairStepProducedNoWheelError() from None
 
-                if repaired_wheel.name.endswith("none-any.whl"):
-                    raise errors.NonPlatformWheelError()
+                assert_platform_wheel(repaired_wheel.name)
 
                 if repaired_wheel.name in {wheel.name for wheel in built_wheels}:
                     raise errors.AlreadyBuiltWheelError(repaired_wheel.name)

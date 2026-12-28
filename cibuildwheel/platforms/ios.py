@@ -57,7 +57,7 @@ from cibuildwheel.util.file import (
     remove_on_error,
 )
 from cibuildwheel.util.helpers import prepare_command, unwrap_preserving_paragraphs
-from cibuildwheel.util.packaging import find_compatible_wheel
+from cibuildwheel.util.packaging import assert_platform_wheel, find_compatible_wheel
 from cibuildwheel.venv import constraint_flags, virtualenv
 
 TYPE_CHECKING = False
@@ -609,8 +609,7 @@ def build(options: Options, tmp_path: Path) -> None:
                 except StopIteration:
                     raise errors.BuildProducedNoWheelError() from None
 
-                if built_wheel.name.endswith("none-any.whl"):
-                    raise errors.NonPlatformWheelError()
+                assert_platform_wheel(built_wheel.name)
 
                 repaired_wheel_dir.mkdir()
                 if build_options.repair_command:
@@ -632,8 +631,7 @@ def build(options: Options, tmp_path: Path) -> None:
                 except StopIteration:
                     raise errors.RepairStepProducedNoWheelError() from None
 
-                if repaired_wheel.name.endswith("none-any.whl"):
-                    raise errors.NonPlatformWheelError()
+                assert_platform_wheel(repaired_wheel.name)
 
                 if repaired_wheel.name in {wheel.name for wheel in built_wheels}:
                     raise errors.AlreadyBuiltWheelError(repaired_wheel.name)

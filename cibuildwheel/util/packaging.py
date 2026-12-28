@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 __lazy_modules__ = {
+    "cibuildwheel",
     "cibuildwheel.util",
     "cibuildwheel.util.cmd",
     "cibuildwheel.util.helpers",
@@ -15,6 +16,7 @@ from typing import TypeVar
 
 from packaging.utils import parse_wheel_filename
 
+from cibuildwheel import errors
 from cibuildwheel.util import resources
 from cibuildwheel.util.cmd import call
 from cibuildwheel.util.helpers import parse_key_value_string, unwrap
@@ -197,3 +199,9 @@ def is_abi3_wheel(wheel_name: str) -> bool:
     """Check if a wheel uses the abi3 stable ABI based on its filename."""
     _, _, _, tags = parse_wheel_filename(wheel_name)
     return any(tag.abi == "abi3" for tag in tags)
+
+
+def assert_platform_wheel(wheel_name: str) -> None:
+    """Raise NonPlatformWheelError if the wheel has the `any` platform tag."""
+    if wheel_name.endswith("-any.whl"):
+        raise errors.NonPlatformWheelError()
