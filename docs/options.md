@@ -1069,7 +1069,7 @@ Platform-specific environment variables are also available:<br/>
     ```
 
     !!! note
-        cibuildwheel automatically runs [abi3audit](https://github.com/trailofbits/abi3audit) on abi3 wheels after the repair step. You no longer need to add it to your repair command manually.
+        cibuildwheel automatically runs [abi3audit](https://github.com/trailofbits/abi3audit) on abi3 and abi3t wheels after the repair step. You no longer need to add it to your repair command manually.
 
     In configuration files, you can use an inline array, and the items will be joined with `&&`.
 
@@ -1420,7 +1420,7 @@ Space-separated list of package dependencies required for the audit command.
 These are installed into an isolated environment before running the
 [`audit-command`](#audit-command).
 
-If no audit command is specified, or no audit is required (i.e. your project builds non-abi3 wheels and the command refers only to abi3 wheels), then the audit environment won't be created and this option is ignored.
+If no audit command is specified, or no audit is required (i.e. your project builds wheels that are neither abi3 nor abi3t and the command refers only to those wheels), then the audit environment won't be created and this option is ignored.
 
 If you leave this as the default, the versions of abi3audit and libraries are pinned according to [`dependency-versions`](#dependency-versions), even on Linux.
 
@@ -1458,7 +1458,7 @@ Default: `abi3audit --strict --report {abi3_wheel}`
 
 Run shell commands to verify your wheels once they are built. Multiple commands can be passed, they should be separated with ` && `. In each command, you must use one of the following placeholders:
 
-- `{abi3_wheel}`: if your build produces an [ABI3 wheel](https://docs.python.org/3/c-api/stable.html#limited-c-api), as determined by the presence of an ABI3 tag in the filename, the command is run and this placeholder is substituted for the wheel path.
+- `{abi3_wheel}`: if your build produces an [ABI3 wheel](https://docs.python.org/3/c-api/stable.html#limited-c-api), as determined by the presence of an `abi3` or `abi3t` tag in the filename, the command is run and this placeholder is substituted for the wheel path.
 - `{wheel}`: inserts the wheel path for all wheels that were built.
 
 #### Examples
