@@ -523,20 +523,22 @@ def test_unwrap_preserving_paragraphs() -> None:
 
 
 class TestIsAbi3Wheel:
-    def test_abi3_wheel(self) -> None:
-        assert is_abi3_wheel("foo-1.0-cp310-abi3-manylinux_2_28_x86_64.whl") is True
+    @pytest.mark.parametrize(
+        "wheel_name",
+        [
+            "foo-1.0-cp310-abi3-manylinux_2_28_x86_64.whl",
+            "foo-1.0-cp315-abi3t-manylinux_2_28_x86_64.whl",
+            "foo-1.0-cp315-abi3.abi3t-manylinux_2_28_x86_64.whl",
+        ],
+    )
+    def test_abi3_wheel(self, wheel_name: str) -> None:
+        assert is_abi3_wheel(wheel_name) is True
 
     def test_abi3_wheel_macos(self) -> None:
         assert is_abi3_wheel("foo-1.0-cp311-abi3-macosx_11_0_arm64.whl") is True
 
     def test_abi3_wheel_windows(self) -> None:
         assert is_abi3_wheel("foo-1.0-cp310-abi3-win_amd64.whl") is True
-
-    def test_abi3t_wheel(self) -> None:
-        assert is_abi3_wheel("foo-1.0-cp315-abi3t-manylinux_2_28_x86_64.whl") is True
-
-    def test_abi3_abi3t_wheel(self) -> None:
-        assert is_abi3_wheel("foo-1.0-cp315-abi3.abi3t-manylinux_2_28_x86_64.whl") is True
 
     def test_cpython_wheel(self) -> None:
         assert is_abi3_wheel("foo-1.0-cp310-cp310-manylinux_2_28_x86_64.whl") is False
