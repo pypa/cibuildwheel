@@ -532,6 +532,12 @@ class TestIsAbi3Wheel:
     def test_abi3_wheel_windows(self) -> None:
         assert is_abi3_wheel("foo-1.0-cp310-abi3-win_amd64.whl") is True
 
+    def test_abi3t_wheel(self) -> None:
+        assert is_abi3_wheel("foo-1.0-cp315-abi3t-manylinux_2_28_x86_64.whl") is True
+
+    def test_abi3_abi3t_wheel(self) -> None:
+        assert is_abi3_wheel("foo-1.0-cp315-abi3.abi3t-manylinux_2_28_x86_64.whl") is True
+
     def test_cpython_wheel(self) -> None:
         assert is_abi3_wheel("foo-1.0-cp310-cp310-manylinux_2_28_x86_64.whl") is False
 
