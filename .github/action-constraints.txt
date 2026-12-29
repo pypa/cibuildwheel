@@ -6,9 +6,15 @@ bashlex==0.18 \
     # via
     #   -r .github/action-requirements.txt
     #   cibuildwheel (pyproject.toml)
-bracex==3.2.4 \
+bracex==3.2.4 ; python_full_version < '3.11.5' \
     --hash=sha256:82e9e738b63fca213c33211d30b0b1ca330896a1091736e78da2c1bcda93ab30 \
     --hash=sha256:c1e67eb59f81445dee15b2c588b7c81352b697cfbd6c4931a2943ea6b71eb5ea
+    # via
+    #   -r .github/action-requirements.txt
+    #   cibuildwheel (pyproject.toml)
+bracex==3.4 ; python_full_version >= '3.11.5' \
+    --hash=sha256:75f1957b8ce1f673f3d39adcf2706436a8e8a380b631fdf3f4485fe25623f86f \
+    --hash=sha256:97b698bd66691da354db9b8886070376ca7d42b104de2b520c67d251eeffbff8
     # via
     #   -r .github/action-requirements.txt
     #   cibuildwheel (pyproject.toml)
@@ -24,7 +30,7 @@ certifi==2026.11.20 \
     # via
     #   -r .github/action-requirements.txt
     #   cibuildwheel (pyproject.toml)
-colorama==0.4.6 \
+colorama==0.4.6 ; os_name == 'nt' \
     --hash=sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44 \
     --hash=sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6
     # via build
@@ -34,9 +40,9 @@ dependency-groups==1.3.2 \
     # via
     #   -r .github/action-requirements.txt
     #   cibuildwheel (pyproject.toml)
-filelock==4.5.3 \
-    --hash=sha256:06886998a31a109eba424856c325ba935bc3a3d4c78e902b64a0179780f33ea9 \
-    --hash=sha256:d61a1ef06e7eb38e07eff592fc365bbb57e1811fc3f916cd571518a1f2743f60
+filelock==4.7.0 \
+    --hash=sha256:4683ff145006a0a568ae9ebcacedab5b7c36974ff1852beb8d24eb543b68769b \
+    --hash=sha256:e8bd243a446fc6d5b72beaf66ea9c8fe861b9c9282cd22866c41e9899182c076
     # via
     #   -r .github/action-requirements.txt
     #   cibuildwheel (pyproject.toml)
@@ -63,9 +69,9 @@ pathspec==1.1.1 \
     --hash=sha256:17db5ecd524104a120e173814c90367a96a98d07c45b2e10c2f3919fff91bf5a \
     --hash=sha256:a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189
     # via hatchling
-platformdirs==4.14.10 \
-    --hash=sha256:07e98f10d92bf06a67da3ed7c0ddaf972b44d2325294e42e63bf7ac56eb98207 \
-    --hash=sha256:4c3da89ceb5c706064290a7c1e38bda618f8efeeecb10b738312a35ed6d9e2f0
+platformdirs==4.16.0 \
+    --hash=sha256:95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef \
+    --hash=sha256:b1e850499b77dd0c1d949a34c72f54efa964c59e66eb94bcc9ea05ceeb33dc18
     # via
     #   -r .github/action-requirements.txt
     #   cibuildwheel (pyproject.toml)
@@ -85,24 +91,24 @@ trove-classifiers==2026.9.21.13 \
     --hash=sha256:0a9ebc8d4e2f3e8a22848c5258033035bec17a3012ac3fea16dbaa764489eb71 \
     --hash=sha256:8b1ff4f9c191b1040b71c37f1e445ab99732911e3cd91de52838453a854d7a17
     # via hatchling
-uv==0.13.15 \
-    --hash=sha256:114b5adf1558245b24950a50f5c32b4180efb3cf8ef290aac9aceeaa1406e123 \
-    --hash=sha256:3bf2627eccff964b5f1d191a080329dd6be5bcc49db3b4ea473137d2ace99e4c \
-    --hash=sha256:58264a947daa2a6da71cd7d63542c0cb3369e70aec905fa13d936d7c67c93b28 \
-    --hash=sha256:6183584b554ee33119f58fde4fb7b30bbabc31515a8b4f6bcc7933dc9810c97b \
-    --hash=sha256:7f8d136d62775710dbcf4b00b784ffbee59151d6f6a68e5dc832505290fb4086 \
-    --hash=sha256:7fd5fd8c55ca220f0ac2e2c97a63b13dbd2b6703029cc2ed994da258a2f17cf6 \
-    --hash=sha256:804740c0892c27476cc68577be22cc59f3d99ebf492321c3b4335fef656856d1 \
-    --hash=sha256:8371edf69bd7be041826550227e132f5506c0e736e1d04d67cdc07388bea1265 \
-    --hash=sha256:90cdd39dec3db716a6cfcc3b90747c380c47ec5b5996f3c68df472f58ec34e77 \
-    --hash=sha256:a88fbada2e3126d847e6eab938016893065d559124e79e4a8d5b13568dfe1e94 \
-    --hash=sha256:aa46ed611c3674aee73f439d4e926f5cb115b817e0324d690b069175209d272b \
-    --hash=sha256:ad07db18d9b73584fdd080232756121175c8444f09a1c2198c5652f5ff28a796 \
-    --hash=sha256:bbd4878429b85bce49ae1820e6e599a2d3d3ed165c832549190061cf8a8924c1 \
-    --hash=sha256:c3ca48aa0e7c8a9af3af6317f4e9c7be139df337a0bb3c6259512cc650f18680 \
-    --hash=sha256:c9cf76ec6509c43ec168c452364e0a4fca06d28ba4690bc21e1c5987ab446b49 \
-    --hash=sha256:cbcd4a8fac06e9877de0351aca0dc0a5960cbf4fb56a4033cdc294ffa5e63a18 \
-    --hash=sha256:cc51dc81a84f4213d005ba6f81e024da00b7e9ef9730c7f839c357b65ab8f9f1 \
-    --hash=sha256:d37000ac3b994aa02c162ebe64f12813da2295e37caee93662c634c18c1c7a3d \
-    --hash=sha256:f12244d8f89b2b6afa42e2c63ba8752f06592d3826bd9f8055e867009f1b03de
+uv==0.14.0 \
+    --hash=sha256:278b26679b8213678e50c675d44fe374086ae4451c10503021fba1745af1317f \
+    --hash=sha256:48006965143d897c13ea391911db5611305bddbfb87cd3703ee5ffe72515a471 \
+    --hash=sha256:5e0746cacd821e052f5563aaee7388d574cf8fa8668ba7af77982ec188e08570 \
+    --hash=sha256:6b062f795f4355ef7dd4a0591e59c1ec67d08ac040c5969af2e4c76459f13506 \
+    --hash=sha256:6e5b5b5e8672d29d7f1671354c8261093f797dabb6953ee16cd99c68f5048356 \
+    --hash=sha256:7f01a31d838fed17163de07fde05953ce0d24ecf435346973f7864a1905bfd25 \
+    --hash=sha256:8e0f49f43a6b8dffa1101e53543e751f8ef2b89e2554b820dfd556bc4a4ae3c3 \
+    --hash=sha256:adc18cc234df422e60094df19a0600bc53c62d212b37c63feef59b13fce75bf7 \
+    --hash=sha256:b7d4195bfbeb7c2024b12009654e2a7636deba35f876c79ce6edc1ae3100178c \
+    --hash=sha256:ba9580d7eb0a202728cbfbc727f3a67a56fcc148d81f3d5b7605e64782d7a16d \
+    --hash=sha256:bf2aa77b0798ddc74520593c4a89f37deca603761eec08a792587a934f42ecb3 \
+    --hash=sha256:db600d1278ae358b79cad74f956e1e147a9d234303dbf67c2749bb9f0446bb66 \
+    --hash=sha256:db8a184f9fce0f7934cdf2878230404cb089ea97661d2b61a7796e6bb6a94ba7 \
+    --hash=sha256:e6d4a62a6cde056f2cdafd725935f6891782578e28ae3779db1ad0bd37a70432 \
+    --hash=sha256:f16a8c333b11056609b5827f2ea7fe863fd73b6110cc8626bcb4ff1e848f34c5 \
+    --hash=sha256:f76bae0a3001c6e7ca7c123ee31f6c52038ede3ff49a65208c46c5ba30c0530b \
+    --hash=sha256:f8931a38a233d76dcd5ce36056d53d5e9cd3d68b0eecbd8a4efdf059abdd731c \
+    --hash=sha256:f995ddfbe13d7d9bd46ca922fba0166a983c322fba0b3ff3bdcf6e638eded0ac \
+    --hash=sha256:facb765f1064d5831935155ff350e181a691aeb57671edac3df03e4fc19c43ee
     # via cibuildwheel (pyproject.toml)

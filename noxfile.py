@@ -217,10 +217,6 @@ def update_action_constraints(session: nox.Session) -> None:
         f"--output-file={output_file}",
         env=env,
     )
-    # we want a constraint file rather than requirements, strip all markers
-    requirements_content = output_file.read_text()
-    requirements_content = re.sub(r"\s*;.*\\$", r" \\", requirements_content, flags=re.MULTILINE)
-    output_file.write_text(requirements_content)
 
 
 @nox.session(default=False, tags=["update"])

@@ -664,6 +664,12 @@ def test_meson(tmp_path: Path, capfd: pytest.CaptureFixture[str]) -> None:
         ),
     ).generate(tmp_path)
 
+    # meson 1.13 passes -Werror=<x> flags that NDK flang 18 rejects
+    pyproject = tmp_path / "pyproject.toml"
+    pyproject.write_text(
+        pyproject.read_text().replace('["meson-python"]', '["meson-python", "meson<1.13"]')
+    )
+
     # Add a before-build script to download OpenBLAS.
     before_build = tmp_path / "cibw_before_build.sh"
     before_build.write_text(
@@ -850,7 +856,8 @@ def test_maturin(tmp_path: Path, capfd: pytest.CaptureFixture[str]) -> None:
         """\
         [build-system]
         # maturin >= 1.11.0 is required for reliable Android cross-compilation support.
-        requires = ["maturin>=1.11.0,<2.0"]
+        # 1.17.0-1.17.2 fail with PYO3_CROSS_LIB_DIR: https://github.com/PyO3/maturin/issues/3446
+        requires = ["maturin>=1.11.0,<2.0,!=1.17.0,!=1.17.1,!=1.17.2"]
         build-backend = "maturin"
 
         [project]
