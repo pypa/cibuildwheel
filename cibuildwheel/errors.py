@@ -36,6 +36,7 @@ class NonPlatformWheelError(FatalError):
         message = textwrap.dedent(
             """
             Build failed because a pure Python wheel was generated.
+            The platform tag of the wheel is `any`.
 
             If you intend to build a pure-Python wheel, you don't need
             cibuildwheel - use `pip wheel .`, `pipx run build --wheel`, `uv

@@ -66,7 +66,7 @@ from cibuildwheel.util.file import (
     remove_on_error,
 )
 from cibuildwheel.util.helpers import prepare_command
-from cibuildwheel.util.packaging import find_compatible_wheel
+from cibuildwheel.util.packaging import assert_platform_wheel, find_compatible_wheel
 from cibuildwheel.util.python_build_standalone import create_python_build_standalone_environment
 from cibuildwheel.venv import constraint_flags, find_uv, virtualenv
 
@@ -649,8 +649,7 @@ def build_wheel(state: BuildState) -> Path:
             raise errors.FatalError(msg)
 
     built_wheel = glob1(built_wheel_dir, "*.whl")
-    if built_wheel.name.endswith("none-any.whl"):
-        raise errors.NonPlatformWheelError()
+    assert_platform_wheel(built_wheel.name)
     return built_wheel
 
 
@@ -693,8 +692,7 @@ def repair_wheel(state: BuildState, built_wheel: Path) -> Path:
         )
     repaired_wheel = repaired_wheels[0]
 
-    if repaired_wheel.name.endswith("none-any.whl"):
-        raise errors.NonPlatformWheelError()
+    assert_platform_wheel(repaired_wheel.name)
     return repaired_wheel
 
 
