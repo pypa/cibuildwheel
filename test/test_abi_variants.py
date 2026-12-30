@@ -2,17 +2,17 @@ from __future__ import annotations
 
 import textwrap
 
+import pytest
+
 from . import test_projects, utils
 
 TYPE_CHECKING = False
 if TYPE_CHECKING:
     from pathlib import Path
 
-    import pytest
-
 pyproject_toml = r"""
 [build-system]
-requires = ["setuptools", "wheel"]
+requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 """
 
@@ -25,9 +25,14 @@ limited_api_project = test_projects.new_c_project(
         IS_CPYTHON = sys.implementation.name == "cpython"
         Py_GIL_DISABLED = sysconfig.get_config_var("Py_GIL_DISABLED")
         CAN_USE_ABI3 = IS_CPYTHON and not Py_GIL_DISABLED
+        CAN_USE_ABI3T = IS_CPYTHON and Py_GIL_DISABLED and sys.version_info[:2] >= (3, 15)
         setup_options = {}
         extension_kwargs = {}
-        if CAN_USE_ABI3 and sys.version_info[:2] >= (3, 10):
+        if CAN_USE_ABI3T:
+            extension_kwargs["define_macros"] = [("Py_LIMITED_API", "0x030F0000"), ("Py_TARGET_ABI3T", "0x030F0000")]
+            extension_kwargs["py_limited_api"] = True
+            setup_options = {"bdist_wheel": {"py_limited_api": "cp315"}}
+        elif CAN_USE_ABI3 and sys.version_info[:2] >= (3, 10):
             extension_kwargs["define_macros"] = [("Py_LIMITED_API", "0x030A0000")]
             extension_kwargs["py_limited_api"] = True
             setup_options = {"bdist_wheel": {"py_limited_api": "cp310"}}
@@ -48,9 +53,10 @@ def test_abi3(tmp_path: Path) -> None:
     actual_wheels = utils.cibuildwheel_run(
         project_dir,
         add_env={
-            # free_threaded, GraalPy, and PyPy do not have a Py_LIMITED_API equivalent, just build one of those
+            # cp314t, GraalPy, and PyPy do not have a Py_LIMITED_API equivalent, just build one of those
             # pyodide uses cp314 (the latest stable version) which supports limited API / abi3
             # also limit the number of builds for test performance reasons
+            # TODO add cp316 / cp316t to ensure they're not built
             "CIBW_BUILD": (
                 "cp314-*"
                 if utils.get_platform() == "pyodide"
@@ -81,6 +87,33 @@ def test_abi3(tmp_path: Path) -> None:
                 "graalpy313-graalpy253_313_native",
             ],
         )
+
+    assert set(actual_wheels) == set(expected_wheels)
+
+
+@pytest.mark.skipif(utils.get_platform() == "pyodide", reason="not supported with pyodide")
+def test_abi3t(tmp_path: Path) -> None:
+    project_dir = tmp_path / "project"
+    limited_api_project.generate(project_dir)
+
+    # build the wheels
+    actual_wheels = utils.cibuildwheel_run(
+        project_dir,
+        add_env={
+            # TODO add cp316 / cp316t to ensure they're not built
+            "CIBW_BUILD": "cp315-* cp315t-*",
+            "CIBW_ENABLE": "all",
+        },
+    )
+
+    # check that the expected wheels are produced
+    expected_wheels = utils.expected_wheels(
+        "spam",
+        "0.1.0",
+        python_abi_tags=[
+            "cp315-abi3.abi3t",  # <-- ABI3T, works with 3.15+ (gil-enabled & freethreaded)
+        ],
+    )
 
     assert set(actual_wheels) == set(expected_wheels)
 

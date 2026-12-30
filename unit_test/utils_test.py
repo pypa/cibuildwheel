@@ -76,6 +76,8 @@ def test_prepare_command() -> None:
         ("foo-0.1-cp38-abi3-macosx_11_0_x86_64.whl", "cp310-macosx_x86_64"),
         ("foo-0.1-cp38-abi3-manylinux2014_x86_64.whl", "cp310-manylinux_x86_64"),
         ("foo-0.1-cp38-abi3-musllinux_1_1_x86_64.whl", "cp310-musllinux_x86_64"),
+        ("foo-0.1-cp315-abi3.abi3t-manylinux2014_x86_64.whl", "cp315-manylinux_x86_64"),
+        ("foo-0.1-cp315-abi3.abi3t-manylinux2014_x86_64.whl", "cp315t-manylinux_x86_64"),
         ("foo-0.1-py2.py3-none-win_amd64.whl", "cp310-win_amd64"),
         ("foo-0.1-py2.py3-none-win_amd64.whl", "pp310-win_amd64"),
         ("foo-0.1-py3-none-win_amd64.whl", "cp310-win_amd64"),
@@ -97,6 +99,8 @@ def test_find_compatible_wheel_found(wheel: str, identifier: str) -> None:
         ("foo-0.1-cp38-abi3-macosx_11_0_x86_64.whl", "cp310-macosx_universal2"),
         ("foo-0.1-cp38-abi3-manylinux2014_x86_64.whl", "cp310-musllinux_x86_64"),
         ("foo-0.1-cp38-abi3-musllinux_1_1_x86_64.whl", "cp310-manylinux_x86_64"),
+        ("foo-0.1-cp315-abi3t-manylinux2014_x86_64.whl", "cp315-manylinux_x86_64"),
+        ("foo-0.1-cp315-abi3-manylinux2014_x86_64.whl", "cp315t-manylinux_x86_64"),
         ("foo-0.1-py2-none-win_amd64.whl", "cp310-win_amd64"),
         ("foo-0.1-py38-none-win_amd64.whl", "cp37-win_amd64"),
         ("foo-0.1-py38-none-win_amd64.whl", "pp37-win_amd64"),
@@ -105,6 +109,31 @@ def test_find_compatible_wheel_found(wheel: str, identifier: str) -> None:
 )
 def test_find_compatible_wheel_not_found(wheel: str, identifier: str) -> None:
     assert find_compatible_wheel([PurePath(wheel)], identifier) is None
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.parametrize(
+    ("best", "other", "identifier"),
+    [
+        ("cp315-abi3.abi3t", "cp310-abi3", "cp315-win_amd64"),
+        ("cp310-abi3", "cp39-abi3", "cp314-win_amd64"),
+        ("cp310-abi3", "cp315-abi3.abi3t", "cp314-win_amd64"),
+        ("cp316-abi3t", "cp315-abi3.abi3t", "cp316t-win_amd64"),
+        ("cp310-abi3", "py3-none", "cp314-win_amd64"),
+        ("cp310-abi3", "py314-none", "cp314-win_amd64"),
+        ("py314-none", "py3-none", "cp314-win_amd64"),
+        ("py3-none", "py310-none", "cp314-win_amd64"),
+        ("py310-none", "py39-none", "cp314-win_amd64"),
+    ],
+)
+def test_find_compatible_wheel_best_tag(
+    best: str, other: str, identifier: str, reverse: bool
+) -> None:
+    wheels = [PurePath(f"foo-0.1-{tag}-win_amd64.whl") for tag in (best, other)]
+    expected = wheels[0]
+    if reverse:
+        wheels.reverse()
+    assert find_compatible_wheel(wheels, identifier) is expected
 
 
 def test_fix_ansi_codes_for_github_actions() -> None:

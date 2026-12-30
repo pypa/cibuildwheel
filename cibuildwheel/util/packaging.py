@@ -5,6 +5,7 @@ __lazy_modules__ = {
     "cibuildwheel.util",
     "cibuildwheel.util.cmd",
     "cibuildwheel.util.helpers",
+    "packaging.tags",
     "packaging.utils",
     "shlex",
 }
@@ -14,6 +15,12 @@ from dataclasses import dataclass, field
 from pathlib import Path, PurePath
 from typing import TypeVar
 
+from packaging.tags import (
+    Tag,
+    compatible_tags,
+    cpython_tags,
+    create_compatible_tags_selector,
+)
 from packaging.utils import parse_wheel_filename
 
 from cibuildwheel import errors
@@ -144,55 +151,55 @@ def get_pip_version(env: Mapping[str, str]) -> str:
 T = TypeVar("T", bound=PurePath)
 
 
+def _matches_platform(tag: Tag, platform: str) -> bool:
+    """Check if a wheel tag matches the platform part of a build identifier."""
+    if platform.startswith(("manylinux", "musllinux", "macosx", "android", "ios")):
+        # On these platforms the wheel tag includes a platform version number, which we
+        # should ignore.
+        os_, arch = platform.split("_", 1)
+        return tag.platform.startswith(os_) and tag.platform.endswith(f"_{arch}")
+    # Windows should exactly match
+    return tag.platform == platform
+
+
 def find_compatible_wheel(wheels: Sequence[T], identifier: str) -> T | None:
     """
     Finds a wheel with an abi3 or a none ABI tag in `wheels` compatible with the Python interpreter
-    specified by `identifier` that is previously built.
+    specified by `identifier` that is previously built. If several wheels are compatible, the one
+    pip would prefer is returned.
     """
 
     interpreter, platform = identifier.split("-", 1)
     interpreter = interpreter.split("_")[0]
-    free_threaded = interpreter.endswith("t")
-    if free_threaded:
-        interpreter = interpreter[:-1]
-    for wheel in wheels:
-        _, _, _, tags = parse_wheel_filename(wheel.name)
-        for tag in tags:
-            if tag.abi == "abi3" and not free_threaded:
-                # ABI3 wheels must start with cp3 for impl and tag
-                if not (interpreter.startswith("cp3") and tag.interpreter.startswith("cp3")):
-                    continue
-            elif tag.abi == "none":
-                # CPythonless wheels must include py3 tag
-                if tag.interpreter[:3] != "py3":
-                    continue
-            else:
-                # Other types of wheels are not detected, this is looking for previously built wheels.
-                continue
 
-            if tag.interpreter != "py3" and int(tag.interpreter[3:]) > int(interpreter[3:]):
-                # If a minor version number is given, it has to be lower than the current one.
-                continue
+    if platform.startswith("pyodide"):
+        # each Pyodide version has its own platform tag
+        return None
 
-            if platform.startswith(("manylinux", "musllinux", "macosx", "android", "ios")):
-                # On these platforms the wheel tag includes a platform version number, which we
-                # should ignore.
-                os_, arch = platform.split("_", 1)
-                if not tag.platform.startswith(os_):
-                    continue
-                if not tag.platform.endswith(f"_{arch}"):
-                    continue
-            elif platform.startswith("pyodide"):
-                # each Pyodide version has its own platform tag
-                continue
-            # Windows should exactly match
-            elif tag.platform != platform:
-                continue
+    version = (int(interpreter[2]), int(interpreter[3:].removesuffix("t")))
+    supported_tags = [
+        *(cpython_tags(version, [interpreter], [platform]) if interpreter.startswith("cp") else ()),
+        *compatible_tags(version, platforms=[platform]),
+    ]
+    # Only stable ABI and py3 wheels are reused, not version-specific (cpXY) ones.
+    selector = create_compatible_tags_selector(
+        tag
+        for tag in supported_tags
+        if tag.abi in {"abi3", "abi3t"} or tag.interpreter.startswith("py3")
+    )
 
-            # If all the filters above pass, then the wheel is a previously built compatible wheel.
-            return wheel
-
-    return None
+    tagged_wheels = (
+        (
+            wheel,
+            {
+                Tag(tag.interpreter, tag.abi, platform)
+                for tag in parse_wheel_filename(wheel.name)[-1]
+                if _matches_platform(tag, platform)
+            },
+        )
+        for wheel in wheels
+    )
+    return next(selector(tagged_wheels), None)
 
 
 def is_abi3_wheel(wheel_name: str) -> bool:

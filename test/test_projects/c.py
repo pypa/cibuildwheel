@@ -27,6 +27,27 @@ static PyMethodDef module_methods[] = {
     {NULL}  /* Sentinel */
 };
 
+#if PY_VERSION_HEX >= 0x030f0000
+PyABIInfo_VAR(abi_info);
+static PySlot _slots[] = {
+    PySlot_STATIC_DATA(Py_mod_abi, &abi_info),
+    PySlot_STATIC_DATA(Py_mod_name, "spam"),
+    PySlot_STATIC_DATA(Py_mod_methods, module_methods),
+    PySlot_SIZE(Py_mod_state_size, 0),
+    PySlot_UINT64(Py_mod_multiple_interpreters, Py_MOD_PER_INTERPRETER_GIL_SUPPORTED),
+    PySlot_UINT64(Py_mod_gil, Py_MOD_GIL_NOT_USED),
+    PySlot_END
+};
+
+PyMODEXPORT_FUNC PyModExport_spam(void) {
+    return _slots;
+}
+/* setuptools insists on exporting this function on Windows */
+/* https://github.com/pypa/setuptools/issues/5118 / https://github.com/pypa/distutils/issues/387 */
+PyMODINIT_FUNC PyInit_spam(void) {
+    return NULL;
+}
+#else
 PyMODINIT_FUNC PyInit_spam(void)
 {
     static struct PyModuleDef moduledef = {
@@ -34,4 +55,5 @@ PyMODINIT_FUNC PyInit_spam(void)
     };
     return PyModule_Create(&moduledef);
 }
+#endif
 """
