@@ -196,9 +196,9 @@ def find_compatible_wheel(wheels: Sequence[T], identifier: str) -> T | None:
 
 
 def is_abi3_wheel(wheel_name: str) -> bool:
-    """Check if a wheel uses the abi3 stable ABI based on its filename."""
+    """Check if a wheel uses the abi3 or abi3t stable ABI based on its filename."""
     _, _, _, tags = parse_wheel_filename(wheel_name)
-    return any(tag.abi == "abi3" for tag in tags)
+    return any(tag.abi in {"abi3", "abi3t"} for tag in tags)
 
 
 def assert_platform_wheel(wheel_name: str) -> None:

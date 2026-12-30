@@ -41,10 +41,15 @@ class TestNeedsAudit:
             is False
         )
 
-    def test_abi3_placeholder_matches_abi3(self) -> None:
-        assert needs_audit(
-            ["abi3audit {abi3_wheel}"], "example-1.0.0-cp38-abi3-manylinux_2_17_x86_64.whl"
-        )
+    @pytest.mark.parametrize(
+        "wheel_name",
+        [
+            "example-1.0.0-cp38-abi3-manylinux_2_17_x86_64.whl",
+            "example-1.0.0-cp315-abi3t-manylinux_2_28_x86_64.whl",
+        ],
+    )
+    def test_abi3_placeholder_matches_abi3(self, wheel_name: str) -> None:
+        assert needs_audit(["abi3audit {abi3_wheel}"], wheel_name)
 
     def test_mixed_commands_matches_if_any_applies(self) -> None:
         commands = ["abi3audit {abi3_wheel}", "twine check {wheel}"]

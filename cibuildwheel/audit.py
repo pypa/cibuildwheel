@@ -39,7 +39,7 @@ def run_audit(
     Creates a virtualenv (or reuses an existing one) and installs any
     audit requirements, then runs each audit command template against
     the wheel. Commands containing {abi3_wheel} are skipped for
-    non-abi3 wheels.
+    wheels that are neither abi3 nor abi3t.
     """
 
     if not needs_audit(build_options.audit_command, wheel.name):
@@ -141,7 +141,7 @@ def needs_audit(audit_commands: list[str], wheel_name: str) -> bool:
             return True
 
     if saw_abi3_placeholder:
-        print("No audit required for this wheel, as it is not abi3")
+        print("No audit required for this wheel, as it is not abi3 or abi3t")
     else:
         print("No audit configured")
 
