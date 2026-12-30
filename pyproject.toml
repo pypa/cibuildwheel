@@ -44,7 +44,7 @@ dependencies = [
     "dependency-groups>=1.2",
     "filelock",
     "humanize",
-    "packaging>=20.9",
+    "packaging>=26.1",
     "platformdirs",
 ]
 

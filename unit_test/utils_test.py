@@ -111,6 +111,31 @@ def test_find_compatible_wheel_not_found(wheel: str, identifier: str) -> None:
     assert find_compatible_wheel([PurePath(wheel)], identifier) is None
 
 
+@pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.parametrize(
+    ("best", "other", "identifier"),
+    [
+        ("cp315-abi3.abi3t", "cp310-abi3", "cp315-win_amd64"),
+        ("cp310-abi3", "cp39-abi3", "cp314-win_amd64"),
+        ("cp310-abi3", "cp315-abi3.abi3t", "cp314-win_amd64"),
+        ("cp316-abi3t", "cp315-abi3.abi3t", "cp316t-win_amd64"),
+        ("cp310-abi3", "py3-none", "cp314-win_amd64"),
+        ("cp310-abi3", "py314-none", "cp314-win_amd64"),
+        ("py314-none", "py3-none", "cp314-win_amd64"),
+        ("py3-none", "py310-none", "cp314-win_amd64"),
+        ("py310-none", "py39-none", "cp314-win_amd64"),
+    ],
+)
+def test_find_compatible_wheel_best_tag(
+    best: str, other: str, identifier: str, reverse: bool
+) -> None:
+    wheels = [PurePath(f"foo-0.1-{tag}-win_amd64.whl") for tag in (best, other)]
+    expected = wheels[0]
+    if reverse:
+        wheels.reverse()
+    assert find_compatible_wheel(wheels, identifier) is expected
+
+
 def test_fix_ansi_codes_for_github_actions() -> None:
     input = textwrap.dedent(
         """
