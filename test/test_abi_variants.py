@@ -103,7 +103,6 @@ def test_abi3t(tmp_path: Path) -> None:
             # TODO add cp316 / cp316t to ensure they're not built
             "CIBW_BUILD": "cp315-* cp315t-*",
             "CIBW_ENABLE": "all",
-            "CIBW_AUDIT_COMMAND": "",  # TODO remove once abi3t is supported, https://github.com/pypa/abi3audit/issues/215
         },
     )
 
