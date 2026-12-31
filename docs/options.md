@@ -474,6 +474,10 @@ Make sure you have an external uv on Windows and macOS, either by
 pre-installing it, or installing cibuildwheel with the `uv` extra, which is
 possible by manually passing `cibuildwheel[uv]` to installers or by using the
 `extras` option in the [cibuildwheel action](ci-services.md#github-actions).
+On macOS, avoid running `pip install uv` in [`before-all`](#before-all).
+For example, on GitHub Actions, use [`astral-sh/setup-uv`](https://github.com/astral-sh/setup-uv)
+before running cibuildwheel.
+
 uv currently does not support iOS or musllinux on s390x, ppc64le and riscv64.
 You can also use the `uv` backend directly; though currently multiple output
 files (from workspaces) are not supported.
@@ -786,6 +790,10 @@ Platform-specific environment variables also available:<br/>
 !!! note
 
     This command is executed in a different Python environment from the builds themselves. So you can't `pip install` a Python dependency in `before-all` and use it in the build. Instead, look at [`before-build`](#before-build), or, if your project uses pyproject.toml, the [build-system.requires](https://peps.python.org/pep-0518/#build-system-table) field.
+
+    On macOS, installing a new Python version during a build can replace the
+    system Python environment. Tools installed with `pip` in `before-all`
+    may then disappear from `PATH`.
 
 #### Examples
 
