@@ -777,8 +777,11 @@ On Windows and macOS, the version of Python available inside `before-all` is wha
     `bash scripts/prepare.sh`.
 
 This option has special behavior in the overrides section in `pyproject.toml`.
-On linux, overriding it triggers a new container launch. It cannot be overridden
-on macOS and Windows.
+On Linux, overriding it triggers a new container launch. On other platforms
+(macOS, Windows, iOS, Android, and Pyodide), `before-all` runs only once at the
+start of the build, so all selected builds in a run must resolve to the same
+`before-all` value. Use `[tool.cibuildwheel.<platform>]` to set a
+platform-wide `before-all` command.
 
 Platform-specific environment variables also available:<br/>
 `CIBW_BEFORE_ALL_MACOS` | `CIBW_BEFORE_ALL_WINDOWS` | `CIBW_BEFORE_ALL_LINUX` | `CIBW_BEFORE_ALL_ANDROID` | `CIBW_BEFORE_ALL_IOS` | `CIBW_BEFORE_ALL_PYODIDE`
