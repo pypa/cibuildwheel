@@ -321,6 +321,16 @@ def setup_env(
 def create_cmake_toolchain(
     config: PythonConfiguration, build_path: Path, python_dir: Path, build_env: dict[str, str]
 ) -> None:
+    ndk_version = re.search(
+        r"^ndk_version=([0-9]+)\.([0-9]+)",
+        (python_dir / "android-env.sh").read_text(encoding="UTF-8"),
+        re.MULTILINE,
+    )
+    if ndk_version is None:
+        msg = f"Could not determine NDK version from {python_dir / 'android-env.sh'}"
+        raise errors.FatalError(msg)
+    ndk_major, ndk_minor = ndk_version.groups()
+
     toolchain_path = build_path / "toolchain.cmake"
     build_env["CMAKE_TOOLCHAIN_FILE"] = str(toolchain_path)
     with open(toolchain_path, "w", encoding="UTF-8") as toolchain_file:
@@ -336,6 +346,13 @@ def create_cmake_toolchain(
 
                 # Inhibit all of CMake's own NDK handling code.
                 set(CMAKE_SYSTEM_VERSION 1)
+
+                # CMake's legacy NDK handling reads these to set
+                # CMAKE_ANDROID_NDK_VERSION. Without a version >= 22, its Clang
+                # support adds -fuse-ld=gold for LTO links, but current NDKs no
+                # longer ship gold.
+                set(ANDROID_NDK_MAJOR {ndk_major})
+                set(ANDROID_NDK_MINOR {ndk_minor})
 
                 # Tell CMake where to look for headers and libraries.
                 set(CMAKE_FIND_ROOT_PATH "{python_dir}/prefix")
